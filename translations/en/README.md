@@ -48,6 +48,14 @@ This is the English edition of the Chinese course. It is a **reading course**:
 
 - [Prompt injection and data security](appendices/prompt-injection-security.md)
 
+## If this course helps you
+
+If it saves you one pitfall, please consider starring the repository. Issues with chapter requests are welcome.
+
+- [GitHub repository](https://github.com/YuanCao1996/dsh-agent-course)
+- [v1.0.0 release](https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0)
+- [Online course](https://yuancao1996.github.io/dsh-agent-course/en/)
+
 ## Project
 
 The "project" in this course is Jinbao, an open-source game agent:
