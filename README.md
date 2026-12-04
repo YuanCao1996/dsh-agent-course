@@ -17,6 +17,15 @@
 
 ![DSH Agent Course 课程地图](assets/architecture/course-map.svg)
 
+## 从这里开始
+
+如果你是第一次来：
+
+- **想先看全貌**：[课程地图](course/00-course-map/README.md) · [视频导读](https://yuancao1996.github.io/dsh-agent-course/media.html)
+- **想写 DSH 插件**：[02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) → [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md)
+- **想做游戏 Agent**：[05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) → [16 游戏状态与 OCR](course/16-game-state-and-ocr/README.md) → [19 Capstone](course/19-capstone-safe-operation/README.md)
+- **想找引用/资料**：[参考文献索引](references/papers.md) · [高赞项目索引](references/projects.md)
+
 ## 先说明
 
 这是一套**阅读型课程**，不是可运行网站或 Notebook：
@@ -86,6 +95,14 @@
 - [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents)
 - [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents)
 - [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)
+
+## 如果这门课帮到你
+
+如果这套课程帮你少踩一个坑，欢迎 **Star**；也欢迎提 Issue 告诉我你希望补哪一章。
+
+- [GitHub 仓库](https://github.com/YuanCao1996/dsh-agent-course)
+- [v1.0.0 Release](https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0)
+- [在线课程](https://yuancao1996.github.io/dsh-agent-course/)
 
 ## 贡献与许可
 

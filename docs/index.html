@@ -34,7 +34,15 @@
 <p>24 秒视频/GIF 导读：<a href="https://yuancao1996.github.io/dsh-agent-course/media.html">课程导读</a></p>
 </blockquote>
 <p><img alt="DSH Agent Course 课程地图" src="assets/architecture/course-map.svg" /></p>
-<h2 id="_1">先说明</h2>
+<h2 id="_1">从这里开始</h2>
+<p>如果你是第一次来：</p>
+<ul>
+<li><strong>想先看全貌</strong>：<a href="chapters/00-course-map.html">课程地图</a> · <a href="https://yuancao1996.github.io/dsh-agent-course/media.html">视频导读</a></li>
+<li><strong>想写 DSH 插件</strong>：<a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a> → <a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a></li>
+<li><strong>想做游戏 Agent</strong>：<a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a> → <a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a> → <a href="chapters/19-capstone-safe-operation.html">19 Capstone</a></li>
+<li><strong>想找引用/资料</strong>：<a href="references-papers.html">参考文献索引</a> · <a href="references-projects.html">高赞项目索引</a></li>
+</ul>
+<h2 id="_2">先说明</h2>
 <p>这是一套<strong>阅读型课程</strong>，不是可运行网站或 Notebook：</p>
 <ul>
 <li>页面只负责讲解、引用和展示代码片段；</li>
@@ -43,7 +51,7 @@
 <p>学习方式是：</p>
 <pre><code class="language-text">读章节 → 看参考文献 → 对照本项目源码 → 记录问题 → 自己写代码
 </code></pre>
-<h2 id="_2">课程目录</h2>
+<h2 id="_3">课程目录</h2>
 <table>
 <thead>
 <tr>
@@ -166,17 +174,17 @@
 </tbody>
 </table>
 <p>附录与索引：<a href="references-papers.html">参考文献</a> · <a href="references-projects.html">高赞项目</a> · <a href="dsh-compatibility.html">DSH 兼容矩阵</a> · <a href="prompt-injection-security.html">Prompt Injection 与数据安全</a>。</p>
-<h2 id="_3">本项目</h2>
+<h2 id="_4">本项目</h2>
 <p>“本项目”指金宝开源游戏 Agent：</p>
 <p><strong>https://github.com/YuanCao1996/dsh-game-jinbao</strong></p>
 <p>它是独立桌面应用，不是 DSH 插件包；DSH 相关包主要作为运行时/依赖使用。课程会明确区分 DSH 通用插件机制与金宝自己的 Agent/数据/悬浮窗实现。</p>
-<h3 id="_4">项目数据流</h3>
+<h3 id="_5">项目数据流</h3>
 <p><img alt="金宝 Agent 与仿真数据流" src="assets/architecture/project-dataflow.svg" /></p>
-<h3 id="_5">离线回放截图</h3>
+<h3 id="_6">离线回放截图</h3>
 <p>下面是用真实对局录像 + fixture + 假 LCU/Live 回放时截取的悬浮窗效果。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。</p>
 <p><img alt="真实对局回放：悬浮窗与六件推荐" src="assets/screenshots/real-match-overlay.jpg" /></p>
 <p><img alt="真实对局回放全屏" src="assets/screenshots/real-match-replay.jpg" /></p>
-<h2 id="_6">参考与灵感</h2>
+<h2 id="_7">参考与灵感</h2>
 <ul>
 <li><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a></li>
 <li><a href="https://github.com/microsoft/generative-ai-for-beginners">microsoft/generative-ai-for-beginners</a></li>
@@ -184,7 +192,14 @@
 <li><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></li>
 <li><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></li>
 </ul>
-<h2 id="_7">贡献与许可</h2>
+<h2 id="_8">如果这门课帮到你</h2>
+<p>如果这套课程帮你少踩一个坑，欢迎 <strong>Star</strong>；也欢迎提 Issue 告诉我你希望补哪一章。</p>
+<ul>
+<li><a href="https://github.com/YuanCao1996/dsh-agent-course">GitHub 仓库</a></li>
+<li><a href="https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0">v1.0.0 Release</a></li>
+<li><a href="https://yuancao1996.github.io/dsh-agent-course/">在线课程</a></li>
+</ul>
+<h2 id="_9">贡献与许可</h2>
 <p>见 <a href="contributing.html">CONTRIBUTING.md</a>。MIT License。</p><h2 id="all-chapters">全部章节</h2><div class="chapter-grid"><a class="chapter-card" href="chapters/00-course-map.html"><span class="chapter-num">00</span><span class="chapter-name">00 课程地图与源码阅读方法</span><span class="chapter-arrow">→</span></a>
 <a class="chapter-card" href="chapters/01-what-is-agent.html"><span class="chapter-num">01</span><span class="chapter-name">01 Agent 是什么</span><span class="chapter-arrow">→</span></a>
 <a class="chapter-card" href="chapters/02-dsh-and-plugins.html"><span class="chapter-num">02</span><span class="chapter-name">02 DSH 与插件模型</span><span class="chapter-arrow">→</span></a>
