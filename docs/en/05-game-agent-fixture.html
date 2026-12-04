@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 Game Agent Fixture · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html" class="active">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="05-game-agent-fixture">05 Game Agent Fixture</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<blockquote>
+<p>Safety boundary: this chapter only covers fixture plus fake LCU/Live APIs. It does not connect to a real client.</p>
+</blockquote>
+<ul>
+<li>What are the observation, decision and execution loops of a game agent?</li>
+<li>Why use simulation before connecting a real client?</li>
+<li>How does Jinbao go from match data to advice?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Real LoL matches are non-repeatable, fast-moving and risky to automate. The safe path is:</p>
+<div class="mermaid">flowchart LR
+  R[Real recording] --> F[Fake LCU/Live]
+  F --> W[Controllable fixture window]
+  W --> P[Real product logic]
+  P --> E[Offline evaluation]
+</div>
+<p>The development harness is kept outside the product package:</p>
+<pre><code class="language-text">record-match.mjs  capture real match data and frames
+fake-client.mjs   replay LCU/Live from the timeline
+fixture.exe       controllable game window
+run-sim.mjs       fake client + fixture + real collector
+run-full.mjs      fake client + fixture + real main/overlay
+</code></pre>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.16291">Voyager</a> (2023-05)</li>
+<li><a href="https://arxiv.org/abs/2403.03186">Cradle</a> (2024-03)</li>
+<li><a href="https://arxiv.org/abs/2311.05997">JARVIS-1</a> (2023-11)</li>
+<li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a> (2026-11)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">~7.3k</td>
+<td>Skill library, curriculum, memory</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BAAI-Agents/Cradle">BAAI-Agents/Cradle</a></td>
+<td style="text-align: right;">~2.6k</td>
+<td>Screenshot/keyboard/mouse/reflection loop</td>
+</tr>
+<tr>
+<td><a href="https://github.com/CraftJarvis/JARVIS-1">CraftJarvis/JARVIS-1</a></td>
+<td style="text-align: right;">~417</td>
+<td>Multimodal memory and task decomposition</td>
+</tr>
+<tr>
+<td><a href="https://github.com/answers111/LOLPlay">answers111/LOLPlay</a></td>
+<td style="text-align: right;">~15</td>
+<td>LoL task definitions and scoring</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/MineDojo">MineDojo/MineDojo</a></td>
+<td style="text-align: right;">~2,286</td>
+<td>Open-world agent evaluation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>Jinbao's real product path is:</p>
+<pre><code class="language-text">collector.mjs -&gt; game-memory.js -&gt; lol-coaching-plan.js
+-&gt; cloud/local agent -&gt; auto-coach.mjs -&gt; overlay-state.mjs
+</code></pre>
+<p>The collector reads LCU phase/session data, Live Client API data and game frames. The coaching plan selects a stage, memory provides facts, the agent produces advice, and the overlay renders it. The simulation harness reuses the real collector, memory, coaching and overlay logic while replacing the game and APIs.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Bot/custom-game Live data may expose only the active player in <code>allPlayers</code>, leaving no enemy roster for replay.</li>
+<li>The fake Live API occupies port 2999 and conflicts with a real match.</li>
+<li>The fixture window must stay in the foreground, or screenshots and OCR capture the wrong window.</li>
+<li>Existing hover/selection animations in recorded frames can confuse <code>card-watch</code>; freezing frames or isolating highlights helps.</li>
+<li>Overlay scripts with syntax or encoding errors look like "no effect" but actually fail to parse.</li>
+<li>Simulation validates interfaces and regressions, not real-match win rate.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>The hard part of a game agent is stable collection, reproducible simulation and a verifiable action/evaluation loop, not just generating a sentence of advice.</p><div class="prevnext-row"><a class="prevnext prev" href="04-tool-use-and-react.html">← 04 Tool Use and ReAct</a><a class="prevnext next" href="06-context-engineering.html">06 Context Engineering →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

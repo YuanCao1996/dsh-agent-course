@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Your First DSH Plugin · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html" class="active">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="03-your-first-dsh-plugin">03 Your First DSH Plugin</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>What files make up a minimal DSH plugin?</li>
+<li>What do <code>package.json</code>, <code>cordis.patch.yml</code> and <code>index.js</code> do?</li>
+<li>Why is "installed" different from "capability actually works"?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Minimal bundle:</p>
+<pre><code class="language-text">my-plugin/
+├── package.json
+├── cordis.patch.yml
+└── index.js
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package.json</code></td>
+<td>Package name, exports, <code>dsh.bundle.patch</code>, optional <code>dsh.client</code></td>
+</tr>
+<tr>
+<td><code>cordis.patch.yml</code></td>
+<td>Inserts the plugin row into the DSH configuration</td>
+</tr>
+<tr>
+<td><code>index.js</code></td>
+<td>Host entry, usually exports <code>apply(ctx, config)</code></td>
+</tr>
+<tr>
+<td><code>client.js</code></td>
+<td>Optional client UI</td>
+</tr>
+<tr>
+<td><code>locale/*.json</code></td>
+<td>Title, description and detail document</td>
+</tr>
+<tr>
+<td><code>icon.svg</code></td>
+<td>Plugin icon</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li>DSH plugin development and host-plugin references.</li>
+<li>Official DSH decoration template.</li>
+<li><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a> (~3.2k stars)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></td>
+<td style="text-align: right;">~3.2k</td>
+<td>Full DSH plugin project structure</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/vscode-extension-samples">microsoft/vscode-extension-samples</a></td>
+<td style="text-align: right;">~10k</td>
+<td>Capability-oriented extension samples</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">~62k</td>
+<td>Extension configuration and examples</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>Jinbao has no plugin entry because it is not a DSH bundle. If its capabilities were pluginized, the boundary should be:</p>
+<pre><code class="language-text">Plugin provides: data/tools, commands, panels
+Plugin does not own: game capture, release/upgrade, real-client operation
+</code></pre>
+<p>Key package fields:</p>
+<pre><code class="language-json">{
+  &quot;dsh&quot;: {
+    &quot;bundle&quot;: { &quot;patch&quot;: &quot;./cordis.patch.yml&quot; },
+    &quot;client&quot;: {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;immediately&quot;: true,
+      &quot;inject&quot;: [&quot;@deepseek-ai/dsh-client-ui-conversation&quot;]
+    }
+  }
+}
+</code></pre>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>A UTF-8 file without a BOM can fail to parse in Windows PowerShell 5 when it contains Chinese text.</li>
+<li>Omitting locale/icon leaves the plugin with unreadable metadata or default artwork.</li>
+<li>Adding <code>client.js</code> but forgetting it in <code>files</code> breaks UI installation.</li>
+<li>Installation success does not prove slot registration; verify in a new session.</li>
+<li>Slot names can change between DSH versions.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>A DSH plugin is an installable bundle boundary with clear host/client responsibilities and an explicit post-install verification.</p><div class="prevnext-row"><a class="prevnext prev" href="02-dsh-and-plugins.html">← 02 DSH and the Plugin Model</a><a class="prevnext next" href="04-tool-use-and-react.html">04 Tool Use and ReAct →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

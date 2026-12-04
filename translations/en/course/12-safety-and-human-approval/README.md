@@ -1,0 +1,62 @@
+# 12 Safety and Human Approval
+
+## What this chapter answers
+
+- Why does "can act" not mean "should act automatically"?
+- Which actions require human confirmation?
+- Why does local simulation still need a safety boundary?
+
+## Core concepts
+
+```mermaid
+flowchart LR
+  P[Proposal] --> C{Policy check}
+  C -->|allow| A[Action]
+  C -->|block| H[Human review]
+  H --> A
+  A --> L[Audit log]
+```
+
+| Risk | Example | Mitigation |
+|---|---|---|
+| Account/compliance | Real-client automation | Prohibit |
+| Misoperation | Wrong target or purchase | Whitelist and confirmation |
+| Data | Credentials, chat, player names | Minimize and redact |
+| Cost | Infinite model loop | Budgets and step limits |
+| Explainability | Action without rationale | Record evidence |
+
+## References
+
+- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) (~28k stars)
+- [AutoGen](https://github.com/microsoft/autogen) (~62k stars)
+- [Shielded reinforcement learning survey](https://www.sciencedirect.com/science/article/pii/S2667305326001031) (2026)
+
+## High-star open-source projects
+
+| Project | Stars | What to borrow |
+|---|---:|---|
+| [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents) | ~28k | Human approval and recoverable execution |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | ~62k | Human-in-the-loop patterns |
+| [langfuse/langfuse](https://github.com/langfuse/langfuse) | ~38k | Auditing decisions and actions |
+
+## How this project does it
+
+Jinbao deliberately stays advice-only:
+
+- model output goes to speech and overlay, not to real client input;
+- no real-client keyboard/mouse automation;
+- fixture operations are local only;
+- the release package excludes simulation and automation tools.
+
+The simulation harness includes a real-client process check and aborts when one is running.
+
+## Pitfalls
+
+- Treating "local" as risk-free; custom games still run on Riot servers.
+- Copying real credentials into an isolated test directory for convenience.
+- Having no emergency stop when the agent loops.
+- Logging only successful actions, making incidents hard to reconstruct.
+
+## Summary
+
+Safety is least privilege, human confirmation, auditability and an emergency stop.

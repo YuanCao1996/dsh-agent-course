@@ -3,6 +3,8 @@
 > 从 0 到 1 学习 **Agent 开发** 与 **DeepSeek Harness（DSH）插件**。  
 > 面向：Agent 初学者、大学生、游戏玩家、DSH 插件开发者。
 
+**英文版：** [English edition](translations/en/README.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Chapters](https://img.shields.io/badge/chapters-20-blue)](course/README.md)
 [![GitHub Pages](https://img.shields.io/badge/Pages-online-brightgreen)](https://yuancao1996.github.io/dsh-agent-course/)

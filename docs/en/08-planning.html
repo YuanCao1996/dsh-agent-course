@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Planning and Task Decomposition · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html" class="active">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="08-planning-and-task-decomposition">08 Planning and Task Decomposition</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>How can a complex task be decomposed into executable stages?</li>
+<li>When should the agent plan, and when should it stay silent?</li>
+<li>How do we prevent duplicate, stale or contradictory plans?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Planning selects a stage, facts, tools and output, plus an expiry condition. It is not a long plan document.</p>
+<div class="mermaid">flowchart LR
+  T[Trigger] --> P[Stage plan]
+  P --> F[Facts]
+  F --> M[Model]
+  M --> V[Validity check]
+  V --> O[Output]
+</div>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Result</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate planning</td>
+<td>Contradictory build paths</td>
+<td>Record prior plan and skip unchanged states</td>
+</tr>
+<tr>
+<td>Stale plan</td>
+<td>Advice based on old state</td>
+<td>Validity window</td>
+</tr>
+<tr>
+<td>Over-detailed plan</td>
+<td>Model cannot execute</td>
+<td>Stage goals and constraints only</td>
+</tr>
+<tr>
+<td>Vague plan</td>
+<td>Low-value broadcast</td>
+<td>Bind to concrete facts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a> (2022-10)</li>
+<li><a href="https://arxiv.org/abs/2212.04088">LLM-Planner</a> (2022-12)</li>
+<li><a href="https://arxiv.org/abs/2209.07753">Code as Policies</a> (2022-09)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">~46k</td>
+<td>State graphs and conditional edges</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">~62k</td>
+<td>Task orchestration</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">~4.3k</td>
+<td>Interleaved planning and observation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p><code>lol-coaching-plan.js</code> defines stages such as <code>opening</code>, <code>purchase</code>, <code>death</code>, <code>postAugment</code>, <code>coordination</code> and <code>enemyChange</code>. <code>auto-coach.mjs</code> owns triggers, priority, deduplication, validity, backpressure and broadcast publishing.</p>
+<p>A plan should be a small state machine, not a paragraph the model must remember.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Replanning the six-item build on every purchase produces inconsistent paths.</li>
+<li>Using plans for a panel that is already closed.</li>
+<li>Triggering too often queues model requests and delays advice.</li>
+<li>Not recording the previous plan makes duplicate detection impossible.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Planning is a stage machine with facts, expiry and deduplication; plan length is not the goal.</p><div class="prevnext-row"><a class="prevnext prev" href="07-memory.html">← 07 Memory</a><a class="prevnext next" href="09-multi-agent.html">09 Multi-Agent Collaboration →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

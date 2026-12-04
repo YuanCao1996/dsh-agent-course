@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; }
   max-width: var(--max); margin: 0 auto; padding: 22px 34px 0;
   color: var(--muted); font-size: 13px;
 }
-.github { border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; color: var(--text); }
+.github { border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; color: var(--text); }\n.toplinks { display: flex; align-items: center; gap: 10px; }\n.lang { color: var(--green); border: 1px solid #2e4b3a; padding: 5px 10px; border-radius: 999px; font-size: 12px; }
 .markdown { max-width: var(--max); margin: 0 auto; padding: 26px 34px 40px; }
 .markdown h1 { font-size: 36px; line-height: 1.2; margin: 0 0 18px; letter-spacing: -.02em; }
 .markdown h2 { font-size: 24px; margin: 38px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }

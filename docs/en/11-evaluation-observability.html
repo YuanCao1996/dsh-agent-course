@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Evaluation, Regression and Observability · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html" class="active">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="11-evaluation-regression-and-observability">11 Evaluation, Regression and Observability</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>How do we measure agent quality?</li>
+<li>What do unit tests, screenshot regression and offline replay each cover?</li>
+<li>How do we locate whether a failure is data, model or UI?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<div class="mermaid">flowchart TB
+  U[Unit tests] --> R[Regression]
+  R --> S[Screenshot tests]
+  S --> O[Offline replay]
+  O --> M[Metrics]
+  M --> F[Fix]
+</div>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Tests</th>
+<th>Does not test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Pure functions and projections</td>
+<td>Real screenshots</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Critical paths do not break</td>
+<td>Model quality</td>
+</tr>
+<tr>
+<td>Screenshot</td>
+<td>OCR/UI/capture</td>
+<td>Decision correctness</td>
+</tr>
+<tr>
+<td>Offline replay</td>
+<td>End-to-end reproducibility</td>
+<td>Real-match win rate</td>
+</tr>
+<tr>
+<td>Production telemetry</td>
+<td>Latency, failures, cost</td>
+<td>Undefined metrics</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://github.com/openai/evals">OpenAI Evals</a> (~20k stars)</li>
+<li><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a> (~15k stars)</li>
+<li><a href="https://github.com/langfuse/langfuse">Langfuse</a> (~38k stars)</li>
+<li><a href="https://arxiv.org/abs/2308.03688">AgentBench</a> (2023-08)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/evals">openai/evals</a></td>
+<td style="text-align: right;">~20k</td>
+<td>Evaluation registry and runner</td>
+</tr>
+<tr>
+<td><a href="https://github.com/EleutherAI/lm-evaluation-harness">EleutherAI/lm-evaluation-harness</a></td>
+<td style="text-align: right;">~15k</td>
+<td>Standardized model evaluation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langfuse/langfuse">langfuse/langfuse</a></td>
+<td style="text-align: right;">~38k</td>
+<td>Traces, cost and latency</td>
+</tr>
+<tr>
+<td><a href="https://github.com/THUDM/AgentBench">THUDM/AgentBench</a></td>
+<td style="text-align: right;">~3.8k</td>
+<td>Multi-environment agent evaluation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>Jinbao uses evaluation capture, overlay-state assertions, Node tests, screenshot regression and runtime timeline logs. The two important project commands are:</p>
+<pre><code class="language-bash">npm run test:regression
+npm run test:screens
+</code></pre>
+<p>These are project verification commands, not runnable examples for this course.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Claiming real functionality passed because unit tests passed.</li>
+<li>Screenshot regression missing negative or abnormal-window cases.</li>
+<li>Recording only successes, not failures and context.</li>
+<li>Measuring model latency but not whether the user saw the broadcast.</li>
+<li>Having no fixed fixture, so results are not reproducible.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Evaluate in layers: function correctness, pipeline reproducibility, screenshot regression and production observability.</p><div class="prevnext-row"><a class="prevnext prev" href="10-rag-and-knowledge.html">← 10 RAG and Knowledge</a><a class="prevnext next" href="12-safety-and-human-approval.html">12 Safety and Human Approval →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

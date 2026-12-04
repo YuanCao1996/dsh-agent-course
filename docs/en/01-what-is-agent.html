@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 What Is an Agent? · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html" class="active">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="01-what-is-an-agent">01 What Is an Agent?</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>How is an agent different from a longer prompt?</li>
+<li>How do observation, decision, action and feedback form a loop?</li>
+<li>What are the differences between Tool, Context and Memory?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>An agent is a loop, not just a larger prompt:</p>
+<div class="mermaid">flowchart LR
+  O[Observation] --> D[Decision]
+  D --> A[Action]
+  A --> O2[New Observation]
+  O2 --> D
+</div>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool</td>
+<td>An external capability the agent can call</td>
+<td>Treating model text as an executed result</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Everything sent to the model in one turn</td>
+<td>Treating it as permanent memory</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Information persisted across turns</td>
+<td>Assuming it is automatically in context</td>
+</tr>
+</tbody>
+</table>
+<p>Every agent needs a stopping condition: enough information, a step limit, an unrecoverable error, or a human stop.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a> (2022-10)</li>
+<li><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a> (2023-04)</li>
+<li><a href="https://arxiv.org/abs/2401.03568">Agent AI survey</a> (2024-01)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">~4.3k</td>
+<td>Thought / Action / Observation loop</td>
+</tr>
+<tr>
+<td><a href="https://github.com/joonspk-research/generative_agents">joonspk-research/generative_agents</a></td>
+<td style="text-align: right;">~22k</td>
+<td>Memory stream, reflection and planning</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">~7.3k</td>
+<td>LLM planning plus a skill library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>Jinbao implements the loop with explicit modules:</p>
+<pre><code class="language-text">collector.mjs -&gt; game-memory.js -&gt; lol-coaching-plan.js
+-&gt; cloud-agent.mjs / local-agent.mjs -&gt; auto-coach.mjs -&gt; overlay-state.mjs
+</code></pre>
+<p>The collector observes LCU, Live Client API and game frames. The coaching plan selects a stage and facts. The cloud or local agent produces advice. The overlay displays the result. Current product behavior is advice-only; fixture actions are restricted to local simulation.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Treating candidate augments as owned augments leads to wrong build advice.</li>
+<li>Attributing a teammate's augment to the player because both use the same champion.</li>
+<li>Assuming more context is always better; prompts have budgets and hard limits.</li>
+<li>Omitting stopping conditions causes repeated model calls and duplicate broadcasts.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>The core of an agent is a closed loop with explicit tools, memory boundaries and verifiable stop conditions.</p><div class="prevnext-row"><a class="prevnext prev" href="00-course-map.html">← 00 Course Map and Source Reading</a><a class="prevnext next" href="02-dsh-and-plugins.html">02 DSH and the Plugin Model →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

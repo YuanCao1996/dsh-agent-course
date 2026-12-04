@@ -1,0 +1,51 @@
+# DSH Agent Course (English edition)
+
+> A reading-first course for **agent development** and **DeepSeek Harness (DSH) plugins**.  
+> For beginners, university students, game players and plugin developers.
+
+[中文版](../../README.md) · [GitHub](https://github.com/YuanCao1996/dsh-agent-course) · [Online course](https://yuancao1996.github.io/dsh-agent-course/)
+
+## About this edition
+
+This is the English edition of the Chinese course. It is a **reading course**:
+
+- the GitHub Pages site explains concepts; it does not run code;
+- there are no runnable examples, exercises or self-tests;
+- every chapter includes references, high-star open-source projects, project implementation notes, pitfalls, and code/diagrams/tables.
+
+## Chapters
+
+| Chapter | Topic |
+|---|---|
+| [00](course/00-course-map/README.md) | Course map and source reading |
+| [01](course/01-what-is-agent/README.md) | What is an agent |
+| [02](course/02-dsh-and-plugins/README.md) | DSH and the plugin model |
+| [03](course/03-first-dsh-plugin/README.md) | Your first DSH plugin |
+| [04](course/04-tool-use-and-react/README.md) | Tool use and ReAct |
+| [05](course/05-game-agent-fixture/README.md) | Game agent fixture |
+| [06](course/06-context-engineering/README.md) | Context engineering |
+| [07](course/07-memory/README.md) | Memory |
+| [08](course/08-planning/README.md) | Planning and decomposition |
+| [09](course/09-multi-agent/README.md) | Multi-agent collaboration |
+| [10](course/10-rag-and-knowledge/README.md) | RAG and knowledge |
+| [11](course/11-evaluation-observability/README.md) | Evaluation and observability |
+| [12](course/12-safety-and-human-approval/README.md) | Safety and human approval |
+| [13](course/13-plugin-ui/README.md) | Plugin UI |
+| [14](course/14-plugin-config-lifecycle/README.md) | Plugin config and lifecycle |
+| [15](course/15-plugin-testing-release/README.md) | Plugin testing and release |
+| [16](course/16-game-state-and-ocr/README.md) | Game state and OCR |
+| [17](course/17-skill-library-action-dsl/README.md) | Skill library and Action DSL |
+| [18](course/18-offline-replay-evaluation/README.md) | Offline replay and evaluation |
+| [19](course/19-capstone-safe-operation/README.md) | Capstone: safe operation |
+
+## Project
+
+The "project" in this course is Jinbao, an open-source game agent:
+
+https://github.com/YuanCao1996/dsh-game-jinbao
+
+It is a standalone desktop application, not a DSH plugin bundle. The course keeps the DSH plugin mechanism and Jinbao's application architecture separate.
+
+## License
+
+MIT

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 Offline Replay and Evaluation · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html" class="active">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a></nav><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="18-offline-replay-and-evaluation">18 Offline Replay and Evaluation</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>How can a real recording reproduce a match?</li>
+<li>How do fake LCU/Live and fixture work together?</li>
+<li>What can offline replay prove, and what can it not?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<div class="mermaid">flowchart LR
+  R[Recording] --> F[Fake LCU/Live]
+  F --> X[Fixture window]
+  X --> P[Product]
+  P --> L[Logs/report]
+  L --> E[Evaluate]
+</div>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeline.jsonl</code></td>
+<td>LCU/Live/frame timeline</td>
+</tr>
+<tr>
+<td>Fake client</td>
+<td>Replays LCU/Live</td>
+</tr>
+<tr>
+<td>Fixture</td>
+<td>Displays recorded frames</td>
+</tr>
+<tr>
+<td>Collector</td>
+<td>Real product data collection</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Offer/pick/phase/screenshot assertions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a> (2021-06)</li>
+<li><a href="https://arxiv.org/abs/2006.04779">CQL</a> (2020-06)</li>
+<li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a> (2026-11)</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kzl/decision-transformer">kzl/decision-transformer</a></td>
+<td style="text-align: right;">~2.8k</td>
+<td>Offline sequence policy</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aviralkumar2907/CQL">aviralkumar2907/CQL</a></td>
+<td style="text-align: right;">~495</td>
+<td>Offline RL baseline</td>
+</tr>
+<tr>
+<td><a href="https://github.com/answers111/LOLPlay">answers111/LOLPlay</a></td>
+<td style="text-align: right;">~15</td>
+<td>Task and automated scoring</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>The development harness lives outside the product in <code>.tmp/jinbao-sim</code>:</p>
+<ul>
+<li><code>record-match.mjs</code>: recording</li>
+<li><code>fake-client.mjs</code>: fake LCU/Live</li>
+<li><code>fixture.exe</code>: controllable window</li>
+<li><code>run-sim.mjs</code>: collector loop</li>
+<li><code>run-full.mjs</code>: real main/overlay loop</li>
+</ul>
+<p>A replay can assert the augment offer, picked augment, phase and screenshots.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Recordings may contain only the active player and no enemy roster.</li>
+<li>Fake Live port 2999 conflicts with a real match.</li>
+<li>The fixture is not foreground, producing black frames.</li>
+<li>Wrong speed or offset misses the card window.</li>
+<li>Using replay results to claim real-match win-rate improvement.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Offline replay proves pipeline reproducibility and recognition/decision regression; it cannot replace real-match outcome validation.</p><div class="prevnext-row"><a class="prevnext prev" href="17-skill-library-action-dsl.html">← 17 Skill Library and Action DSL</a><a class="prevnext next" href="19-capstone-safe-operation.html">19 Capstone: Safe Operation →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
