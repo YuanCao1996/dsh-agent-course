@@ -117,3 +117,22 @@ a:hover { text-decoration: underline; }
   .markdown h1 { font-size: 30px; }
   .hero-title { font-size: 34px !important; }
 }
+
+.search-box { margin: 14px 6px 4px; }
+.search-box input {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: #0b1724; color: var(--text);
+  font-size: 13px; outline: none;
+}
+.search-box input:focus { border-color: var(--accent); }
+#search-results { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+#search-results a { font-size: 12.5px; color: #c5d3e3; padding: 5px 8px; border-radius: 6px; }
+#search-results a:hover { background: #16263a; text-decoration: none; }
+.toc {
+  border: 1px solid var(--border); background: #101d2b; border-radius: 12px;
+  padding: 12px 14px; margin: 0 0 22px; display: flex; flex-direction: column; gap: 4px;
+}
+.toc-title { color: var(--muted); font-size: 11px; letter-spacing: .12em; margin-bottom: 2px; }
+.toc a { font-size: 13px; color: #c5d3e3; }
+.toc a.toc-h3 { padding-left: 14px; font-size: 12.5px; color: #9fb0c7; }
+.toc a:hover { color: var(--accent); text-decoration: none; }

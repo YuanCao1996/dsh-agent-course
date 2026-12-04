@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考文献索引 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="index.html">课程首页</a><a href="course.html">课程总览</a><a href="learning-paths.html">学习路径</a><a href="glossary.html">术语表</a><a href="references-papers.html" class="active">参考文献索引</a><a href="references-projects.html">高赞项目索引</a><a href="dsh-compatibility.html">DSH 兼容矩阵</a><a href="chapter-template.html">章节模板</a><a href="chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="chapters/06-context-engineering.html">06 上下文工程</a><a href="chapters/07-memory.html">07 记忆</a><a href="chapters/08-planning.html">08 规划与任务分解</a><a href="chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="chapters/13-plugin-ui.html">13 插件 UI</a><a href="chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="chapters/20-agent-design-patterns.html">20 Agent 设计模式</a><a href="security.html">安全边界</a><a href="contributing.html">贡献指南</a><a href="changelog.html">更新记录</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="_1">参考文献索引</h1>
+<blockquote>
+<p>按主题整理，Star/日期为课程编写时的公开信息，引用前请自行复核。</p>
+</blockquote>
+<h2 id="agent">Agent 总览与架构</h2>
+<table>
+<thead>
+<tr>
+<th>论文/文章</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.03568">Agent AI: Surveying the Horizons of Multimodal Interaction</a></td>
+<td>2024-01</td>
+<td>多模态 Agent 全景</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.11432">A Survey on LLM-based Autonomous Agents</a></td>
+<td>2023-08</td>
+<td>Agent 模块拆解</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.07864">The Rise and Potential of Large Language Model Based Agents</a></td>
+<td>2023-09</td>
+<td>Agent 社会与工具</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></td>
+<td>2024-12</td>
+<td>工作流与 Agent 模式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reasoning-tool-use">Reasoning / Tool Use</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2210.03629">ReAct</a></td>
+<td>2022-10</td>
+<td>推理与行动交替</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2302.04761">Toolformer</a></td>
+<td>2023-02</td>
+<td>工具调用学习</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2209.07753">Code as Policies</a></td>
+<td>2022-09</td>
+<td>用代码表达动作</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.11366">Reflexion</a></td>
+<td>2023-03</td>
+<td>失败反思</td>
+</tr>
+</tbody>
+</table>
+<h2 id="context-memory-planning">Context / Memory / Planning</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a></td>
+<td>2023-07</td>
+<td>长上下文利用</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.08560">MemGPT</a></td>
+<td>2023-10</td>
+<td>分层记忆</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a></td>
+<td>2023-04</td>
+<td>记忆流与反思</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2212.04088">LLM-Planner</a></td>
+<td>2022-12</td>
+<td>具身任务规划</td>
+</tr>
+</tbody>
+</table>
+<h2 id="multi-agent">Multi-Agent</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+<td>2023-08</td>
+<td>多 Agent 对话框架</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.17760">CAMEL</a></td>
+<td>2023-03</td>
+<td>角色协作</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rag-knowledge">RAG / Knowledge</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2005.11401">RAG</a></td>
+<td>2020-05</td>
+<td>检索增强生成基础</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.16130">GraphRAG</a></td>
+<td>2024-04</td>
+<td>图结构知识检索</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evaluation-safety">Evaluation / Safety</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.03688">AgentBench</a></td>
+<td>2023-08</td>
+<td>多环境 Agent 评测</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2410.07166">Embodied Agent Interface</a></td>
+<td>2024-10</td>
+<td>具身决策评测</td>
+</tr>
+<tr>
+<td><a href="https://www.sciencedirect.com/science/article/pii/S2667305326001031">Shielded Reinforcement Learning survey</a></td>
+<td>2026</td>
+<td>安全约束</td>
+</tr>
+</tbody>
+</table>
+<h2 id="game-agents-simulation">Game Agents / Simulation</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2305.16291">Voyager</a></td>
+<td>2023-05</td>
+<td>技能库与自动课程</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.03186">Cradle</a></td>
+<td>2024-03</td>
+<td>通用电脑控制</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2311.05997">JARVIS-1</a></td>
+<td>2023-11</td>
+<td>多模态记忆</td>
+</tr>
+<tr>
+<td><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a></td>
+<td>2026-11</td>
+<td>LoL 实时视觉 Agent</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2206.08853">MineDojo</a></td>
+<td>2022-06</td>
+<td>开放世界 Agent 评测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="offline-learning">Offline Learning</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>时间</th>
+<th>为什么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a></td>
+<td>2021-06</td>
+<td>序列决策建模</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2006.04779">CQL</a></td>
+<td>2020-06</td>
+<td>离线 RL</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2110.06169">IQL</a></td>
+<td>2021-10</td>
+<td>离线 RL 简化实现</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

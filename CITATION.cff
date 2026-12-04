@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this course, please cite it as below."
+title: "DSH Agent Course: Agent Development and DeepSeek Harness Plugins"
+authors:
+  - family-names: "Cao"
+    given-names: "Yuan"
+    alias: "YuanCao1996"
+year: 2026
+url: "https://github.com/YuanCao1996/dsh-agent-course"
+license: MIT

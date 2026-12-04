@@ -22,5 +22,12 @@
 - [17 技能库与 Action DSL](17-skill-library-action-dsl/README.md)
 - [18 离线回放与评测](18-offline-replay-evaluation/README.md)
 - [19 Capstone：从建议到安全操作](19-capstone-safe-operation/README.md)
+- [20 Agent 设计模式](20-agent-design-patterns/README.md)
+
+## 附录与索引
+
+- [参考文献索引](../references/papers.md)
+- [高赞开源项目索引](../references/projects.md)
+- [DSH 兼容矩阵](../appendices/dsh-compatibility.md)
 
 每章结构见 [../templates/chapter-template.md](../templates/chapter-template.md)。

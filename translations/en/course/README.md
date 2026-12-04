@@ -1,6 +1,6 @@
 # English Course Index
 
-All 20 chapters are available:
+All 21 chapters are available:
 
 - [00 Course Map and Source Reading](00-course-map/README.md)
 - [01 What Is an Agent?](01-what-is-agent/README.md)
@@ -22,3 +22,4 @@ All 20 chapters are available:
 - [17 Skill Library and Action DSL](17-skill-library-action-dsl/README.md)
 - [18 Offline Replay and Evaluation](18-offline-replay-evaluation/README.md)
 - [19 Capstone: Safe Operation](19-capstone-safe-operation/README.md)
+- [20 Agent Design Patterns](20-agent-design-patterns/README.md)

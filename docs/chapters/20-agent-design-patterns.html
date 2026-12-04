@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 Agent 设计模式 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../references-papers.html">参考文献索引</a><a href="../references-projects.html">高赞项目索引</a><a href="../dsh-compatibility.html">DSH 兼容矩阵</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../chapters/20-agent-design-patterns.html" class="active">20 Agent 设计模式</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="20-agent">20 Agent 设计模式</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>Agent 常见的设计模式有哪些？</li>
+<li>什么时候该用工作流，什么时候该用自主 Agent？</li>
+<li>本项目实际用了哪些模式？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用：</p>
+<div class="mermaid">flowchart TB
+  A[Prompt chaining] --> B[Routing]
+  B --> C[Parallelization]
+  C --> D[Orchestrator-workers]
+  D --> E[Evaluator-optimizer]
+</div>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适合</th>
+<th>不适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt chaining</td>
+<td>步骤固定、可拆分</td>
+<td>需要动态探索</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>输入类型明确</td>
+<td>类别边界模糊</td>
+</tr>
+<tr>
+<td>Parallelization</td>
+<td>子任务独立</td>
+<td>子任务强依赖</td>
+</tr>
+<tr>
+<td>Orchestrator-workers</td>
+<td>任务可动态拆解</td>
+<td>简单单步任务</td>
+</tr>
+<tr>
+<td>Evaluator-optimizer</td>
+<td>有明确评价标准</td>
+<td>评价成本过高</td>
+</tr>
+<tr>
+<td>ReAct</td>
+<td>需要边做边看</td>
+<td>高风险、不可逆动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先问：这个任务真的需要 Agent 吗？</strong> 固定流程用工作流往往更便宜、更稳定。</p>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>（2024-12）</li>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>（2022-10）</li>
+<li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">约 46k</td>
+<td>节点、条件边、状态图</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>多 Agent 编排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></td>
+<td style="text-align: right;">约 28k</td>
+<td>工程原则与人类审批</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">约 4.3k</td>
+<td>推理/行动交替</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝的主链路更接近<strong>固定阶段路由 + 单 Agent 生成 + 规则校验</strong>：</p>
+<ul>
+<li><code>lol-coaching-plan.js</code>：阶段路由（opening / purchase / death / postAugment 等）</li>
+<li><code>auto-coach.mjs</code>：触发、优先级、去重、validity、backpressure</li>
+<li><code>cloud-agent.mjs</code> / <code>local-agent.mjs</code>：生成建议</li>
+<li><code>overlay-state.mjs</code>：展示结果</li>
+</ul>
+<p>没有采用“自主 Agent 自由规划 + 多工具循环”，原因是：</p>
+<ul>
+<li>对局状态变化快，固定阶段更可控；</li>
+<li>建议必须可解释、可去重；</li>
+<li>真实操作被限制在 fixture。</li>
+</ul>
+<h3 id="_6">选型表</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>本项目的选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阶段明确</td>
+<td>工作流 + 阶段路由</td>
+</tr>
+<tr>
+<td>需要模型判断</td>
+<td>单次 Agent 调用</td>
+</tr>
+<tr>
+<td>需要防重复</td>
+<td>规则去重</td>
+</tr>
+<tr>
+<td>需要操作</td>
+<td>先不做，只在 fixture 验证</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>为了“Agent 感”引入多步自主循环，结果延迟和重复播报都上升。</li>
+<li>路由分类太细，状态一变化就找不到合适阶段。</li>
+<li>没有 evaluator，错误建议直接播出。</li>
+<li>把工作流硬说成 Agent，架构和成本都失真。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>模式选择的标准是<strong>可预测性、成本、可验证性</strong>，不是“越自主越先进”。</p><div class="prevnext-row"><a class="prevnext prev" href="19-capstone-safe-operation.html">← 19 Capstone：从建议到安全操作</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

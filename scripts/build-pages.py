@@ -1,0 +1,222 @@
+# -*- coding: utf-8 -*-
+import os, re, shutil, html, json
+import markdown
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+ASSETS = os.path.join(DOCS, "assets")
+
+chapter_dirs = sorted(
+    d for d in os.listdir(os.path.join(ROOT, "course"))
+    if os.path.isdir(os.path.join(ROOT, "course", d))
+)
+chapters = []
+for slug in chapter_dirs:
+    path = os.path.join(ROOT, "course", slug, "README.md")
+    if not os.path.exists(path):
+        continue
+    text = open(path, encoding="utf-8").read()
+    title = next((line[2:].strip() for line in text.splitlines() if line.startswith("# ")), slug)
+    chapters.append({"slug": slug, "title": title, "path": path})
+
+if os.path.exists(DOCS):
+    shutil.rmtree(DOCS)
+os.makedirs(os.path.join(DOCS, "chapters"), exist_ok=True)
+os.makedirs(ASSETS, exist_ok=True)
+if os.path.exists(ASSETS):
+    shutil.rmtree(ASSETS)
+shutil.copytree(os.path.join(ROOT, "assets"), ASSETS)
+open(os.path.join(DOCS, ".nojekyll"), "w", encoding="utf-8").write("")
+
+md = markdown.Markdown(extensions=["extra", "tables", "fenced_code", "toc", "sane_lists"])
+
+def rewrite_links(text, prefix, page_kind):
+    def repl(m):
+        target = m.group(1)
+        if re.match(r"^(https?:|mailto:|#)", target):
+            return m.group(0)
+        if target == "translations/en/README.md":
+            return "](" + prefix + "en/index.html)"
+        if target == "course/README.md":
+            return "](" + prefix + "course.html)"
+        # chapter links
+        mm = re.search(r"(?:\.\./)*([a-z0-9-]+)/README\.md$", target)
+        if mm:
+            slug = mm.group(1)
+            return "](" + (prefix + "chapters/" + slug + ".html" if page_kind == "root" else slug + ".html") + ")"
+        # root-relative docs
+        base_map = {
+            "../../learning-paths.md": prefix + "learning-paths.html",
+            "../../glossary.md": prefix + "glossary.html",
+            "../../templates/chapter-template.md": prefix + "chapter-template.html",
+            "../../SECURITY.md": prefix + "security.html",
+            "../learning-paths.md": prefix + "learning-paths.html",
+            "../glossary.md": prefix + "glossary.html",
+            "../templates/chapter-template.md": prefix + "chapter-template.html",
+            "../SECURITY.md": prefix + "security.html",
+            "learning-paths.md": prefix + "learning-paths.html",
+            "glossary.md": prefix + "glossary.html",
+            "CONTRIBUTING.md": prefix + "contributing.html",
+            "SECURITY.md": prefix + "security.html",
+            "CHANGELOG.md": prefix + "changelog.html",
+            "../templates/chapter-template.md": prefix + "chapter-template.html",
+            "references/papers.md": prefix + "references-papers.html",
+            "references/projects.md": prefix + "references-projects.html",
+            "appendices/dsh-compatibility.md": prefix + "dsh-compatibility.html",
+            "../references/papers.md": prefix + "references-papers.html",
+            "../references/projects.md": prefix + "references-projects.html",
+            "../appendices/dsh-compatibility.md": prefix + "dsh-compatibility.html",
+        }
+        if target in base_map:
+            return "](" + base_map[target] + ")"
+        if target.startswith("assets/"):
+            return "](" + prefix + target + ")"
+        if target.startswith("../../assets/"):
+            return "](" + prefix + target[6:] + ")"
+        return m.group(0)
+    return re.sub(r"\]\(([^)]+)\)", repl, text)
+
+def mermaidize(html_text):
+    pattern = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
+    return pattern.sub(lambda m: '<div class="mermaid">' + html.unescape(m.group(1)) + '</div>', html_text)
+
+def render(markdown_text, prefix, page_kind):
+    md.reset()
+    text = rewrite_links(markdown_text, prefix, page_kind)
+    return mermaidize(md.convert(text))
+
+def sidebar(prefix, active=None):
+    links = [
+        ("index.html", "课程首页"),
+        ("course.html", "课程总览"),
+        ("learning-paths.html", "学习路径"),
+        ("glossary.html", "术语表"),
+        ("references-papers.html", "参考文献索引"),
+        ("references-projects.html", "高赞项目索引"),
+        ("dsh-compatibility.html", "DSH 兼容矩阵"),
+        ("chapter-template.html", "章节模板"),
+    ]
+    links += [("chapters/" + c["slug"] + ".html", c["title"]) for c in chapters]
+    links += [("security.html", "安全边界"), ("contributing.html", "贡献指南"), ("changelog.html", "更新记录")]
+    out = ['<aside class="sidebar">']
+    out.append('<div class="brand"><a href="' + prefix + 'index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div>')
+    out.append('<div class="nav-label">课程导航</div><nav class="nav">')
+    for href, label in links:
+        cls = ' class="active"' if active == href else ''
+        out.append(f'<a href="{prefix}{href}"{cls}>{html.escape(label)}</a>')
+    out.append('</nav>')
+    out.append('<div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div>')
+    out.append('<div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>')
+    return "".join(out)
+
+def page_html(title, content, prefix, active=None, description="DSH Agent Course"):
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} · DSH Agent Course</title>
+<meta name="description" content="{html.escape(description)}">
+<link rel="stylesheet" href="{prefix}assets/style.css">
+</head>
+<body data-root="{prefix}">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+{sidebar(prefix, active)}
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="{prefix}index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="{prefix}en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+{content}
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="{prefix}assets/search.js"></script>
+<script src="{prefix}assets/site.js"></script>
+</body>
+</html>
+"""
+
+# --- landing ---
+readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+landing_body = render(readme, "", "root")
+landing_body = re.sub(r'<h1([^>]*)>', r'<h1\1 class="hero-title">', landing_body, count=1)
+landing_body = f'<section class="hero">{landing_body.split("</h1>", 1)[0]}</h1></section>' + landing_body.split("</h1>", 1)[1]
+cards = "\n".join(
+    f'<a class="chapter-card" href="chapters/{c["slug"]}.html"><span class="chapter-num">{c["slug"][:2]}</span><span class="chapter-name">{html.escape(c["title"])}</span><span class="chapter-arrow">→</span></a>'
+    for c in chapters
+)
+landing_content = landing_body + f'<h2 id="all-chapters">全部章节</h2><div class="chapter-grid">{cards}</div>'
+open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(
+    page_html("课程首页", landing_content, "", "index.html", "从 0 到 1 学习 Agent 开发与 DSH 插件")
+)
+
+# --- course overview ---
+course_md = open(os.path.join(ROOT, "course", "README.md"), encoding="utf-8").read()
+open(os.path.join(DOCS, "course.html"), "w", encoding="utf-8").write(
+    page_html("课程总览", render(course_md, "", "root"), "", "course.html")
+)
+
+# --- chapters ---
+for index, c in enumerate(chapters):
+    text = open(c["path"], encoding="utf-8").read()
+    content = render(text, "../", "chapter")
+    prev_link = next_link = ""
+    if index > 0:
+        prev_link = f'<a class="prevnext prev" href="{chapters[index-1]["slug"]}.html">← {html.escape(chapters[index-1]["title"])}</a>'
+    if index + 1 < len(chapters):
+        next_link = f'<a class="prevnext next" href="{chapters[index+1]["slug"]}.html">{html.escape(chapters[index+1]["title"])} →</a>'
+    content += f'<div class="prevnext-row">{prev_link}{next_link}</div>'
+    open(os.path.join(DOCS, "chapters", c["slug"] + ".html"), "w", encoding="utf-8").write(
+        page_html(c["title"], content, "../", "chapters/" + c["slug"] + ".html")
+    )
+
+# --- search index ---
+search_items = []
+for c in chapters:
+    raw = open(c["path"], encoding="utf-8").read()
+    headings = [line[2:].strip() for line in raw.splitlines() if line.startswith("## ")]
+    body = re.sub(r"```.*?```", " ", raw, flags=re.S)
+    body = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", body)
+    body = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", body)
+    body = re.sub(r"[#>*_`|-]", " ", body)
+    body = re.sub(r"\s+", " ", body).strip()[:2400]
+    search_items.append({
+        "title": c["title"],
+        "url": "chapters/" + c["slug"] + ".html",
+        "headings": headings,
+        "text": body,
+    })
+open(os.path.join(DOCS, "search-index.json"), "w", encoding="utf-8").write(json.dumps(search_items, ensure_ascii=False))
+
+# --- simple pages ---
+simple = [
+    ("learning-paths", "学习路径", "learning-paths.md"),
+    ("glossary", "术语表", "glossary.md"),
+    ("security", "安全边界", "SECURITY.md"),
+    ("contributing", "贡献指南", "CONTRIBUTING.md"),
+    ("changelog", "更新记录", "CHANGELOG.md"),
+    ("chapter-template", "章节模板", "templates/chapter-template.md"),
+    ("references-papers", "参考文献索引", "references/papers.md"),
+    ("references-projects", "高赞项目索引", "references/projects.md"),
+    ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
+]
+for slug, title, rel in simple:
+    path = os.path.join(ROOT, rel)
+    text = open(path, encoding="utf-8").read()
+    content = render(text, "", "root")
+    open(os.path.join(DOCS, slug + ".html"), "w", encoding="utf-8").write(
+        page_html(title, content, "", slug + ".html")
+    )
+
+# --- copy raw text for discovery ---
+for name in ["llms.txt", "LICENSE"]:
+    shutil.copyfile(os.path.join(ROOT, name), os.path.join(DOCS, name))
+print("built docs:", len(chapters) + 7, "html pages")

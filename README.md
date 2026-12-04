@@ -50,6 +50,9 @@
 | [17 技能库与 Action DSL](course/17-skill-library-action-dsl/README.md) | 动作空间、校验、审计 | ✅ |
 | [18 离线回放与评测](course/18-offline-replay-evaluation/README.md) | fixture/假 API/报告 | ✅ |
 | [19 Capstone：从建议到安全操作](course/19-capstone-safe-operation/README.md) | 分级、里程碑、安全边界 | ✅ |
+| [20 Agent 设计模式](course/20-agent-design-patterns/README.md) | 工作流、路由、编排、评估器 | ✅ |
+
+附录与索引：[参考文献](references/papers.md) · [高赞项目](references/projects.md) · [DSH 兼容矩阵](appendices/dsh-compatibility.md)。
 
 ## 本项目
 
