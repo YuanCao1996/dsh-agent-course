@@ -5,6 +5,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Chapters](https://img.shields.io/badge/chapters-20-blue)](course/README.md)
+[![GitHub Pages](https://img.shields.io/badge/Pages-online-brightgreen)](https://yuancao1996.github.io/dsh-agent-course/)
+
+> **在线阅读：** https://yuancao1996.github.io/dsh-agent-course/
 
 ![DSH Agent Course 课程地图](assets/architecture/course-map.svg)
 
