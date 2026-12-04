@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt injection and data security · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="prompt-injection-security.html" class="active">Prompt injection and data security</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a><a href="20-agent-design-patterns.html">20 Agent Design Patterns</a><a href="21-mcp-and-tool-protocols.html">21 MCP and Tool Protocols</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="Search chapters…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="appendix-a-prompt-injection-and-data-security">Appendix A: Prompt Injection and Data Security</h1>
+<h2 id="what-this-appendix-answers">What this appendix answers</h2>
+<ul>
+<li>What is prompt injection, and why is it different from a jailbreak?</li>
+<li>Which inputs in a game agent are untrusted?</li>
+<li>What does this project already protect, and what is still missing?</li>
+</ul>
+<h2 id="threat-model">Threat model</h2>
+<p>Agent inputs come from more than the user:</p>
+<ul>
+<li>Game data: player names, chat, summoner names, item/augment text</li>
+<li>Screenshots/OCR: card titles, panel labels, chat box</li>
+<li>External knowledge: web pages, guides, search results</li>
+<li>Tool results: API responses, file contents, plugin descriptions</li>
+<li>Plugins/skills: third-party servers, skills, templates</li>
+</ul>
+<div class="mermaid">flowchart LR
+  U[Untrusted data] --> B[Trust boundary]
+  B --> S[Sanitize / label]
+  S --> C[Context]
+  C --> M[Model]
+  M --> V[Validate output]
+  V --> O[Overlay / tool call]
+</div>
+<h3 id="direct-vs-indirect-injection">Direct vs indirect injection</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>User says "ignore previous rules"</td>
+<td>The user is the attacker</td>
+</tr>
+<tr>
+<td>Indirect</td>
+<td>Instructions hidden in a web page, chat or tool result</td>
+<td>The user may not know</td>
+</tr>
+<tr>
+<td>Tool poisoning</td>
+<td>Tool description/result contains malicious instructions</td>
+<td>The model treats tool output as context</td>
+</tr>
+<tr>
+<td>Data exfiltration</td>
+<td>Model is tricked into sending context or credentials out</td>
+<td>Needs egress/tool controls</td>
+</tr>
+</tbody>
+</table>
+<h3 id="four-risks-that-matter-most-here">Four risks that matter most here</h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Entry point</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat/player-name injection</td>
+<td>LCU / screenshot / OCR</td>
+<td>Model leaves the coaching task</td>
+</tr>
+<tr>
+<td>Knowledge/web injection</td>
+<td>Search tools, guide data</td>
+<td>Wrong advice is broadcast</td>
+</tr>
+<tr>
+<td>OCR misread</td>
+<td>Card titles, item names</td>
+<td>False facts enter context</td>
+</tr>
+<tr>
+<td>Output injection</td>
+<td>Markdown/HTML, overlay text</td>
+<td>UI injection or user deception</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2302.12173">Not what you've signed up for: Indirect Prompt Injection</a> (2023-02)</li>
+<li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></li>
+<li><a href="https://simonwillison.net/2022/Sep/12/prompt-injection/">Simon Willison: Prompt injection attacks against GPT-3</a> (2022-09)</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NVIDIA/NeMo-Guardrails">NVIDIA/NeMo-Guardrails</a></td>
+<td style="text-align: right;">~7.6k</td>
+<td>Conversation rails, input/output validation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/guardrails-ai/guardrails">guardrails-ai/guardrails</a></td>
+<td style="text-align: right;">~7.7k</td>
+<td>Structured output validation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/presidio">microsoft/presidio</a></td>
+<td style="text-align: right;">~12k</td>
+<td>PII detection and redaction</td>
+</tr>
+<tr>
+<td><a href="https://github.com/meta-llama/PurpleLlama">meta-llama/PurpleLlama</a></td>
+<td style="text-align: right;">~4.5k</td>
+<td>Llama Guard safety classification</td>
+</tr>
+<tr>
+<td><a href="https://github.com/protectai/rebuff">protectai/rebuff</a></td>
+<td style="text-align: right;">~1.5k</td>
+<td>Prompt-injection detection ideas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<h3 id="existing-controls">Existing controls</h3>
+<ul>
+<li>The product produces advice only; it does not operate the real client.</li>
+<li>Simulation actions are fixture-only and guard against a running real client.</li>
+<li>Model output never becomes mouse/keyboard commands directly.</li>
+<li>Item and augment names are validated against local vocabularies.</li>
+<li>Context is trimmed by field; raw logs are not dumped into the prompt.</li>
+<li>The overlay renders structured state, not model-generated code.</li>
+</ul>
+<h3 id="gaps">Gaps</h3>
+<ul>
+<li>No formal input/output guardrails.</li>
+<li>Chat, player names and OCR text lack a unified redaction layer.</li>
+<li>Search results have no provenance or trust score.</li>
+<li>No tool permission model or network egress control.</li>
+<li>No prompt-injection red-team dataset.</li>
+</ul>
+<h3 id="recommended-defense-order">Recommended defense order</h3>
+<pre><code class="language-text">1. Label provenance: system / game / ocr / web / tool / user
+2. Separate and escape: untrusted content is data, not instructions
+3. Validate input: length, charset, JSON schema
+4. Validate output: allowlists, name checks, no URLs/commands
+5. Isolate execution: least privilege, egress restrictions
+6. Require approval: writes, outbound data, real client
+7. Audit: input source, model output, final action
+</code></pre>
+<h3 id="illustrative-snippets">Illustrative snippets</h3>
+<pre><code class="language-js">const context = [
+  { role: 'system', content: SYSTEM_RULES },
+  { role: 'user', content: `&lt;untrusted_game_data&gt;\n${text}\n&lt;/untrusted_game_data&gt;` },
+]
+</code></pre>
+<pre><code class="language-js">if (!ALLOWED_ACTIONS.has(advice.type)) return null
+</code></pre>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Believing "the system prompt says ignore malicious instructions" is enough; indirect injection never passes through the user.</li>
+<li>Putting OCR/chat text into the prompt as facts without provenance labels.</li>
+<li>Validating model text but not the final UI/Markdown rendering.</li>
+<li>Following instructions embedded in tool results.</li>
+<li>Logging full context that contains player data or secrets.</li>
+<li>Storing API keys in plugin config that gets synced or shared.</li>
+<li>Defending only at the model layer without executor allowlists.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Prompt injection is not solved by one instruction. Effective defenses combine provenance, least privilege, output validation, execution isolation, human approval and audit.</p>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

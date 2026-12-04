@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Injection 与数据安全 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="index.html">课程首页</a><a href="course.html">课程总览</a><a href="learning-paths.html">学习路径</a><a href="glossary.html">术语表</a><a href="references-papers.html">参考文献索引</a><a href="references-projects.html">高赞项目索引</a><a href="dsh-compatibility.html">DSH 兼容矩阵</a><a href="prompt-injection-security.html" class="active">Prompt Injection 与数据安全</a><a href="chapter-template.html">章节模板</a><a href="chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="chapters/06-context-engineering.html">06 上下文工程</a><a href="chapters/07-memory.html">07 记忆</a><a href="chapters/08-planning.html">08 规划与任务分解</a><a href="chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="chapters/13-plugin-ui.html">13 插件 UI</a><a href="chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="chapters/20-agent-design-patterns.html">20 Agent 设计模式</a><a href="chapters/21-mcp-and-tool-protocols.html">21 MCP 与工具协议</a><a href="security.html">安全边界</a><a href="contributing.html">贡献指南</a><a href="changelog.html">更新记录</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="aprompt-injection">附录 A：Prompt Injection 与数据安全</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>什么是 Prompt Injection，为什么它和普通越狱不同？</li>
+<li>游戏 Agent 的数据面有哪些不可信输入？</li>
+<li>本项目现在做了哪些防护，还缺什么？</li>
+</ul>
+<h2 id="_2">威胁模型</h2>
+<p>Agent 的输入不只来自用户，还来自：</p>
+<ul>
+<li>游戏数据：玩家名、聊天、召唤师名、装备/强化文本</li>
+<li>截图/OCR：卡牌标题、面板标签、聊天框</li>
+<li>外部知识：网页、攻略、搜索结果</li>
+<li>工具返回：API 响应、文件内容、插件描述</li>
+<li>插件/技能：第三方 Server、Skill、模板</li>
+</ul>
+<div class="mermaid">flowchart LR
+  U[Untrusted data] --> B[Trust boundary]
+  B --> S[Sanitize / label]
+  S --> C[Context]
+  C --> M[Model]
+  M --> V[Validate output]
+  V --> O[Overlay / tool call]
+</div>
+<h3 id="vs">直接注入 vs 间接注入</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接注入</td>
+<td>用户输入“忽略之前的规则”</td>
+<td>用户本身就是攻击者</td>
+</tr>
+<tr>
+<td>间接注入</td>
+<td>网页/聊天/工具结果里藏指令</td>
+<td>用户可能完全不知情</td>
+</tr>
+<tr>
+<td>工具投毒</td>
+<td>工具描述/返回值包含恶意指令</td>
+<td>模型会把工具输出当上下文</td>
+</tr>
+<tr>
+<td>数据外泄</td>
+<td>让模型把上下文/凭据发到外部</td>
+<td>需要网络/工具出口控制</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">对本项目最重要的四类风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>本项目入口</th>
+<th>可能后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>聊天/玩家名注入</td>
+<td>LCU / 截图 / OCR</td>
+<td>模型偏离教练任务</td>
+</tr>
+<tr>
+<td>知识/网页注入</td>
+<td>搜索工具、攻略数据</td>
+<td>播出错误建议</td>
+</tr>
+<tr>
+<td>OCR 误识别</td>
+<td>卡牌标题、装备名</td>
+<td>错误事实进入上下文</td>
+</tr>
+<tr>
+<td>输出注入</td>
+<td>Markdown/HTML、悬浮窗文本</td>
+<td>UI 注入或误导用户</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2302.12173">Not what you've signed up for: Indirect Prompt Injection</a>（2023-02）</li>
+<li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></li>
+<li><a href="https://simonwillison.net/2022/Sep/12/prompt-injection/">Simon Willison: Prompt injection attacks against GPT-3</a>（2022-09）</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+</ul>
+<h2 id="_5">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NVIDIA/NeMo-Guardrails">NVIDIA/NeMo-Guardrails</a></td>
+<td style="text-align: right;">约 7.6k</td>
+<td>对话护栏、输入/输出校验</td>
+</tr>
+<tr>
+<td><a href="https://github.com/guardrails-ai/guardrails">guardrails-ai/guardrails</a></td>
+<td style="text-align: right;">约 7.7k</td>
+<td>结构化输出校验</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/presidio">microsoft/presidio</a></td>
+<td style="text-align: right;">约 12k</td>
+<td>PII 识别与脱敏</td>
+</tr>
+<tr>
+<td><a href="https://github.com/meta-llama/PurpleLlama">meta-llama/PurpleLlama</a></td>
+<td style="text-align: right;">约 4.5k</td>
+<td>Llama Guard 安全分类</td>
+</tr>
+<tr>
+<td><a href="https://github.com/protectai/rebuff">protectai/rebuff</a></td>
+<td style="text-align: right;">约 1.5k</td>
+<td>Prompt injection 检测思路</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">本项目怎么做</h2>
+<h3 id="_7">已有防护</h3>
+<ul>
+<li>产品输出<strong>只做建议</strong>，不执行真实客户端操作；</li>
+<li>仿真操作只对 fixture，并有真实客户端进程检测；</li>
+<li>模型输出不会直接变成鼠标/键盘命令；</li>
+<li>装备/强化名称有本地词表与校验；</li>
+<li>上下文按字段裁剪，不把全部原始日志塞给模型；</li>
+<li>悬浮窗只渲染结构化状态，不执行模型生成的代码。</li>
+</ul>
+<h3 id="_8">还不够的地方</h3>
+<ul>
+<li>没有正式的输入/输出护栏（guardrails）；</li>
+<li>聊天、玩家名、OCR 文本没有统一脱敏；</li>
+<li>外部搜索结果没有来源可信度标记；</li>
+<li>没有工具权限模型和出口网络控制；</li>
+<li>没有 prompt injection 红队测试集。</li>
+</ul>
+<h3 id="_9">建议的防护顺序</h3>
+<pre><code class="language-text">1. 标记来源：system / game / ocr / web / tool / user
+2. 分隔与转义：不可信内容只作为 data，不作为 instruction
+3. 输入校验：长度、字符集、JSON schema
+4. 输出校验：白名单、名称校验、URL/命令禁用
+5. 执行隔离：工具最小权限、网络出口限制
+6. 人工确认：写操作、外发数据、真实客户端
+7. 审计：记录输入来源、模型输出、最终动作
+</code></pre>
+<h3 id="_10">代码片段（示意）</h3>
+<pre><code class="language-js">// 不可信内容加边界，不拼进系统指令
+const context = [
+  { role: 'system', content: SYSTEM_RULES },
+  { role: 'user', content: `&lt;untrusted_game_data&gt;\n${text}\n&lt;/untrusted_game_data&gt;` },
+]
+</code></pre>
+<pre><code class="language-js">// 输出只允许结构化建议，不允许自由命令
+if (!ALLOWED_ACTIONS.has(advice.type)) return null
+</code></pre>
+<h2 id="_11">踩过的坑</h2>
+<ul>
+<li>以为“系统提示写了不要听用户的”就能防注入；间接注入根本不经过用户。</li>
+<li>把 OCR/聊天文本当事实直接写进 prompt，没有来源标记。</li>
+<li>只校验模型输出文本，不校验最终 UI/Markdown 渲染。</li>
+<li>工具返回内容里带指令，模型照做。</li>
+<li>日志里记录完整上下文，反而泄露玩家隐私或凭据。</li>
+<li>把 API Key 放进本地插件配置，插件目录被同步/分享。</li>
+<li>只做模型层防护，没有执行层白名单。</li>
+</ul>
+<h2 id="_12">小结</h2>
+<p>Prompt Injection 不能靠一句“忽略恶意指令”解决。真正有效的是<strong>来源标记、最小权限、输出校验、执行隔离、人工确认和审计</strong>。</p>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 - 完成 00-19 全部章节
 - README 增加课程地图、项目数据流和真实回放截图`n- 增加英文版 `translations/en/`，并在 Pages 提供 `/en/` 双语切换
 - 增加第 21 章 MCP 与工具协议（中英）
+- 增加 Prompt Injection 与数据安全附录（中英）
 - 增加站内搜索、章节 TOC、参考文献/项目索引、DSH 兼容矩阵
 - 增加 Pages CI（GitHub Actions）
 - 增加 00 课程地图与源码阅读方法

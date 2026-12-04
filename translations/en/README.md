@@ -40,6 +40,10 @@ This is the English edition of the Chinese course. It is a **reading course**:
 | [20](course/20-agent-design-patterns/README.md) | Agent design patterns |
 | [21](course/21-mcp-and-tool-protocols/README.md) | MCP and tool protocols |
 
+## Appendices
+
+- [Prompt injection and data security](appendices/prompt-injection-security.md)
+
 ## Project
 
 The "project" in this course is Jinbao, an open-source game agent:

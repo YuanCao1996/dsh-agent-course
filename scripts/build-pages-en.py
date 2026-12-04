@@ -30,6 +30,8 @@ def rewrite(text):
             return "](learning-paths.html)"
         if target == "glossary.md":
             return "](glossary.html)"
+        if target == "appendices/prompt-injection-security.md":
+            return "](prompt-injection-security.html)"
         mm = re.search(r"(?:\.\./)*([a-z0-9-]+)/README\.md$", target)
         if mm:
             return "](" + mm.group(1) + ".html)"
@@ -54,6 +56,7 @@ def sidebar(prefix="", active=None):
         ("course.html", "Course overview"),
         ("learning-paths.html", "Learning paths"),
         ("glossary.html", "Glossary"),
+        ("prompt-injection-security.html", "Prompt injection and data security"),
     ] + [(c["slug"] + ".html", c["title"]) for c in chapters]
     out = ['<aside class="sidebar">']
     out.append('<div class="brand"><a href="' + prefix + 'index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div>')
@@ -153,6 +156,7 @@ open(os.path.join(OUT, "search-index.json"), "w", encoding="utf-8").write(json.d
 for slug, title, rel in [
     ("learning-paths", "Learning paths", "learning-paths.md"),
     ("glossary", "Glossary", "glossary.md"),
+    ("prompt-injection-security", "Prompt injection and data security", "appendices/prompt-injection-security.md"),
 ]:
     open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8").write(
         page(title, render(open(os.path.join(SRC, rel), encoding="utf-8").read()), slug + ".html")

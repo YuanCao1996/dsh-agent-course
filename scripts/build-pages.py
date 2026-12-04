@@ -66,6 +66,8 @@ def rewrite_links(text, prefix, page_kind):
             "../references/papers.md": prefix + "references-papers.html",
             "../references/projects.md": prefix + "references-projects.html",
             "../appendices/dsh-compatibility.md": prefix + "dsh-compatibility.html",
+            "appendices/prompt-injection-security.md": prefix + "prompt-injection-security.html",
+            "../appendices/prompt-injection-security.md": prefix + "prompt-injection-security.html",
         }
         if target in base_map:
             return "](" + base_map[target] + ")"
@@ -94,6 +96,7 @@ def sidebar(prefix, active=None):
         ("references-papers.html", "参考文献索引"),
         ("references-projects.html", "高赞项目索引"),
         ("dsh-compatibility.html", "DSH 兼容矩阵"),
+        ("prompt-injection-security.html", "Prompt Injection 与数据安全"),
         ("chapter-template.html", "章节模板"),
     ]
     links += [("chapters/" + c["slug"] + ".html", c["title"]) for c in chapters]
@@ -207,6 +210,7 @@ simple = [
     ("references-papers", "参考文献索引", "references/papers.md"),
     ("references-projects", "高赞项目索引", "references/projects.md"),
     ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
+    ("prompt-injection-security", "Prompt Injection 与数据安全", "appendices/prompt-injection-security.md"),
 ]
 for slug, title, rel in simple:
     path = os.path.join(ROOT, rel)
