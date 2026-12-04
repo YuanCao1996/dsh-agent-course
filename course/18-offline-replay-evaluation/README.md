@@ -1,0 +1,73 @@
+# 18 离线回放与评测
+
+## 本章要回答什么
+
+- 如何用真实录像复现一局？
+- 假 LCU/Live 和 fixture 如何协作？
+- 离线回放能证明什么、不能证明什么？
+
+## 概念与问题
+
+```mermaid
+flowchart LR
+  R[Recording] --> F[Fake LCU/Live]
+  F --> X[Fixture window]
+  X --> P[Product]
+  P --> L[Logs/report]
+  L --> E[Evaluate]
+```
+
+| 组件 | 作用 |
+|---|---|
+| `timeline.jsonl` | LCU/Live/帧时间线 |
+| fake client | 回放 LCU/Live |
+| fixture | 显示真实帧 |
+| collector | 真实产品采集 |
+| report | offer/pick/phase/截图 |
+
+## 参考文献
+
+- [Decision Transformer](https://arxiv.org/abs/2106.01345)（2021-06）
+- [CQL](https://arxiv.org/abs/2006.04779)（2020-06）
+- [LOLPlay](https://export.arxiv.org/pdf/2611.03685)（2026-11）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [kzl/decision-transformer](https://github.com/kzl/decision-transformer) | 约 2.8k | 离线序列策略 |
+| [aviralkumar2907/CQL](https://github.com/aviralkumar2907/CQL) | 约 495 | 离线 RL 基线 |
+| [answers111/LOLPlay](https://github.com/answers111/LOLPlay) | 约 15 | 任务与自动评分 |
+
+## 本项目怎么做
+
+开发用仿真环境在仓库外 `.tmp/jinbao-sim`：
+
+- `record-match.mjs`：录制
+- `fake-client.mjs`：假 LCU/Live
+- `fixture.exe`：可控窗口
+- `run-sim.mjs`：collector 闭环
+- `run-full.mjs`：真实 main/overlay 闭环
+
+### 一次回放的输出
+
+```json
+{
+  "ok": true,
+  "offer": ["家园卫士", "炼狱龙魂", "山脉龙魂"],
+  "picked": "炼狱龙魂",
+  "phase": "InProgress"
+}
+```
+
+## 踩过的坑
+
+- 录制只有 activePlayer，回放没有敌方五人。
+- 假 Live 2999 与真实对局冲突。
+- fixture 不在前台导致黑帧。
+- 回放速度/偏移设置错误，错过卡牌窗口。
+- 用回放结果声称“真实胜率提升”。
+
+## 小结
+
+离线回放能证明**链路可复现、识别/决策可回归**；不能替代真实对局效果验证。

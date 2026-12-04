@@ -10,7 +10,6 @@
 这是一套**阅读型课程**，不是可运行网站或 Notebook：
 
 - 页面只负责讲解、引用和展示代码片段；
-- 不提供“点击运行”的示例；
 - 每章都附 **参考文献、高赞开源项目、本项目实现、踩坑记录、代码/图示/表格**。
 
 学习方式是：
@@ -19,41 +18,38 @@
 读章节 → 看参考文献 → 对照本项目源码 → 记录问题 → 自己写代码
 ```
 
-## 适合谁
-
-| 人群 | 建议路径 | 目标 |
-|---|---|---|
-| 游戏玩家 / 非开发者 | A | 看懂 Agent 与游戏 Agent 的整体结构 |
-| Agent 初学者 / 大学生 | B | 建立 Agent 开发知识体系 |
-| DSH 插件开发者 | C | 理解 DSH 插件模型并知道去哪里看真实实现 |
-| 游戏 Agent 开发者 | D | 理解游戏数据、决策、执行与评测闭环 |
-
-详见 [learning-paths.md](learning-paths.md)。
-
 ## 课程目录
 
 | 章节 | 内容 | 状态 |
 |---|---|---|
-| [00 课程地图与源码阅读方法](course/00-course-map/README.md) | 课程结构、项目地图、如何读源码 | ✅ |
-| [01 Agent 是什么](course/01-what-is-agent/README.md) | 观察-思考-行动、工具、上下文、记忆 | ✅ |
-| [02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) | Harness、Profile、Bundle、Patch、Host/Client | ✅ |
-| [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md) | 插件包结构、入口、安装与验证 | ✅ |
-| [04 工具调用与 ReAct](course/04-tool-use-and-react/README.md) | Tool schema、Observation、循环、终止 | ✅ |
-| [05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) | 假 LCU/Live、可控窗口、回放、评测 | ✅ |
-
-后续计划：上下文工程、记忆、规划、多 Agent、RAG、评测、插件 UI、发布、游戏 Agent Capstone。  
-路线图见 [course/README.md](course/README.md)。
+| [00 课程地图与源码阅读方法](course/00-course-map/README.md) | 项目地图、源码阅读顺序 | ✅ |
+| [01 Agent 是什么](course/01-what-is-agent/README.md) | 循环、Tool、Context、Memory | ✅ |
+| [02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) | Profile/Bundle/Patch/Host/Client | ✅ |
+| [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md) | 包结构、入口、安装验证 | ✅ |
+| [04 工具调用与 ReAct](course/04-tool-use-and-react/README.md) | Tool schema、Observation、终止 | ✅ |
+| [05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) | 假 LCU/Live、可控窗口、回放 | ✅ |
+| [06 上下文工程](course/06-context-engineering/README.md) | 上下文取舍、预算、结构化事实 | ✅ |
+| [07 记忆](course/07-memory/README.md) | 对局快照、跨局记忆、隔离 | ✅ |
+| [08 规划与任务分解](course/08-planning/README.md) | 阶段、触发、去重、过期 | ✅ |
+| [09 多 Agent 协作](course/09-multi-agent/README.md) | 分工、共享状态、成本 | ✅ |
+| [10 RAG 与知识库](course/10-rag-and-knowledge/README.md) | 数据版本、检索、校验 | ✅ |
+| [11 评测、回归与可观测性](course/11-evaluation-observability/README.md) | 单测/截图/回放/线上 | ✅ |
+| [12 安全与人工审批](course/12-safety-and-human-approval/README.md) | 动作分级、白名单、审计 | ✅ |
+| [13 插件 UI](course/13-plugin-ui/README.md) | slot、Client、渲染验证 | ✅ |
+| [14 插件配置与生命周期](course/14-plugin-config-lifecycle/README.md) | Config、ctx.effect、热更新 | ✅ |
+| [15 插件测试与发布](course/15-plugin-testing-release/README.md) | 打包、文件校验、发布 | ✅ |
+| [16 游戏状态与 OCR](course/16-game-state-and-ocr/README.md) | LCU/Live/截图/OCR | ✅ |
+| [17 技能库与 Action DSL](course/17-skill-library-action-dsl/README.md) | 动作空间、校验、审计 | ✅ |
+| [18 离线回放与评测](course/18-offline-replay-evaluation/README.md) | fixture/假 API/报告 | ✅ |
+| [19 Capstone：从建议到安全操作](course/19-capstone-safe-operation/README.md) | 分级、里程碑、安全边界 | ✅ |
 
 ## 本项目
 
-课程中的“本项目”指金宝开源游戏 Agent：
+“本项目”指金宝开源游戏 Agent：
 
 **https://github.com/YuanCao1996/dsh-game-jinbao**
 
-它是一个独立桌面应用，不是 DSH 插件包；DSH 相关包主要作为运行时/依赖使用。课程会明确区分：
-
-- DSH 的通用插件机制；
-- 金宝自己的 Agent、工具、数据与悬浮窗实现。
+它是独立桌面应用，不是 DSH 插件包；DSH 相关包主要作为运行时/依赖使用。课程会明确区分 DSH 通用插件机制与金宝自己的 Agent/数据/悬浮窗实现。
 
 ## 参考与灵感
 

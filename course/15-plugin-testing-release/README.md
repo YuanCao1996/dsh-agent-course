@@ -1,0 +1,71 @@
+# 15 插件测试与发布
+
+## 本章要回答什么
+
+- 插件如何验证“打包后仍可用”？
+- 版本、兼容性、文件清单如何管理？
+- 发布包和开发目录为什么表现不同？
+
+## 概念与问题
+
+```mermaid
+flowchart LR
+  D[Dev dir] --> P[Pack]
+  P --> V[Verify files]
+  V --> I[Install]
+  I --> R[Runtime verify]
+  R --> T[Tag/release]
+```
+
+| 检查 | 目的 |
+|---|---|
+| `files` / packed list | 运行时文件是否齐全 |
+| manifest/version | 版本与兼容性 |
+| install | 安装流程是否通过 |
+| new session | 代码是否真正加载 |
+| uninstall/upgrade | 清理与替换 |
+
+## 参考文献
+
+- DSH 官方插件文档：`references/plugin-development.md`、`references/plugin-details.md`
+- [semantic-release](https://github.com/semantic-release/semantic-release)（约 24k star）
+- [changesets](https://github.com/changesets/changesets)（约 13k star）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [semantic-release/semantic-release](https://github.com/semantic-release/semantic-release) | 约 24k | 自动版本与发布流程 |
+| [changesets/changesets](https://github.com/changesets/changesets) | 约 13k | 变更集、版本与 changelog |
+| [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) | 约 3.2k | DSH 插件 release-notes/兼容性文件 |
+
+## 本项目怎么做
+
+金宝有独立发布流程：
+
+- 版本 tag 形如 `v0.3.82-standalone-preview.1`
+- GitHub Release 附完整包、应用层包、补丁包
+- 发布前跑全量回归 + 截图回归
+- 安装器/更新器做签名与清单校验
+
+### 发布检查表
+
+| 项 | 检查 |
+|---|---|
+| 代码干净 | 干净 worktree |
+| 测试 | regression + screens |
+| 版本 | 不与已有 tag 冲突 |
+| 文件 | 安装包/附件齐全 |
+| 回滚 | 失败可退回上一版 |
+
+## 踩过的坑
+
+- 开发目录能跑，打包后缺文件。
+- 版本号被其他分支占用。
+- 只传主包，漏了 app/patch 附件。
+- 发布前只跑相关测试，不跑全量回归。
+- 安装包签名失败，但日志被忽略。
+
+## 小结
+
+发布不是“打个 tag”，而是**可复现构建 + 全量测试 + 文件校验 + 回滚方案**。

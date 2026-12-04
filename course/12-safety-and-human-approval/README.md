@@ -1,0 +1,71 @@
+# 12 安全与人工审批
+
+## 本章要回答什么
+
+- 为什么“能操作”不等于“应该自动操作”？
+- 哪些动作必须人工确认？
+- 本地仿真为什么仍然需要安全边界？
+
+## 概念与问题
+
+```mermaid
+flowchart LR
+  P[Proposal] --> C{Policy check}
+  C -->|allow| A[Action]
+  C -->|block| H[Human review]
+  H --> A
+  A --> L[Audit log]
+```
+
+风险分类：
+
+| 风险 | 例子 | 策略 |
+|---|---|---|
+| 账号/合规 | 真实客户端自动操作 | 禁止 |
+| 误操作 | 点错目标、买错装备 | 白名单/确认 |
+| 数据 | 凭据、聊天、玩家名 | 最小化/脱敏 |
+| 成本 | 无限循环调用模型 | 预算/步数 |
+| 可解释性 | 无法说明为什么执行 | 记录依据 |
+
+## 参考文献
+
+- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)（约 28k star）
+- [AutoGen human-in-the-loop](https://github.com/microsoft/autogen)（约 62k star）
+- [Shielded Reinforcement Learning survey](https://www.sciencedirect.com/science/article/pii/S2667305326001031)（2026）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents) | 约 28k | 人类审批、工具边界、可恢复执行 |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | 约 62k | Human-in-the-loop 模式 |
+| [langfuse/langfuse](https://github.com/langfuse/langfuse) | 约 38k | 动作与决策审计 |
+
+## 本项目怎么做
+
+金宝目前坚持“建议而非真实操作”：
+
+- 模型输出只进入播报/悬浮窗；
+- 没有真实客户端键鼠自动化；
+- 仿真操作只对 fixture；
+- 设置中提供播报/语音/展示开关；
+- 发布包不包含仿真/自动操作工具。
+
+### 安全闸门
+
+```text
+真实客户端检测
+  → 存在则拒绝启动仿真
+  → 不存在才允许 fixture + 假 API
+```
+
+## 踩过的坑
+
+- “本地”被误解为“无风险”：自定义局仍在服务器上。
+- 为了测试方便，把真实凭据复制到隔离目录。
+- 没有急停/关闭开关，模型循环时无法立即停止。
+- 只记录成功动作，事故后无法还原。
+
+## 小结
+
+安全的核心是**最小权限、人工确认、可审计、可停止**；不是“模型很聪明”就可以放开。

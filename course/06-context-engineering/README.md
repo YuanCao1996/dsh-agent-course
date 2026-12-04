@@ -1,0 +1,91 @@
+# 06 上下文工程
+
+## 本章要回答什么
+
+- 上下文里到底该放什么、不该放什么？
+- 结构化上下文和“把日志全塞进去”有什么区别？
+- 超长上下文为什么会被拒绝或变慢？
+
+## 概念与问题
+
+Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是**取舍**：
+
+```mermaid
+flowchart LR
+  S[State] --> C[Compact facts]
+  E[Events] --> W[Window]
+  K[Knowledge] --> R[Retrieved rows]
+  C --> P[Prompt]
+  W --> P
+  R --> P
+  P --> M[Model]
+```
+
+常见组成：
+
+| 组成 | 放什么 | 不放什么 |
+|---|---|---|
+| 系统提示 | 角色、规则、边界 | 具体对局流水账 |
+| 当前事实 | 英雄、装备、强化、敌人 | 全部历史日志 |
+| 事件窗口 | 最近关键事件 | 所有击杀/购买 |
+| 知识 | 与当前问题相关的资料 | 整本攻略 |
+
+## 参考文献
+
+- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)（2023-07）
+- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)（约 28k star，事实 2024/2025）
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)（2024-12）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents) | 约 28k | 把上下文、工具、人类审批拆成工程原则 |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 约 46k | 状态图与上下文传递 |
+| [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | 约 82k | context engineering 课程章节 |
+
+## 本项目怎么做
+
+`tools/cloud-desktop/cloud-agent.mjs` 不是把原始日志发出去，而是构造：
+
+- `current_match_state`
+- `equipment_decision`
+- `client_context`
+- `facts`
+
+`tools/dsh-coach-server/lib/lol-coaching-plan.js` 再把事实压成 `compact`：
+
+```js
+const compact = {
+  ...facts,
+  recentEvents: (facts.recentEvents ?? []).slice(-6),
+  triggeringObservations: (facts.triggeringObservations ?? []).slice(-3),
+  enemies: (facts.enemies ?? []).slice(0, 5),
+}
+```
+
+### 上下文预算
+
+`auto-coach.mjs` 使用 `fitPromptBudget` 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。
+
+## 踩过的坑
+
+- 把所有对局日志塞进 prompt：延迟上升，关键事实被淹没。
+- 候选强化和已拥有强化没分开：模型会误判。
+- 敌方装备缺失时，模型容易编造威胁；应显式标记“未知”。
+- 只做长度裁剪不做字段裁剪：保留了很多无关事件，仍会超限。
+- 上下文变化后继续使用旧回复：需要 validity 校验。
+
+## 代码/表格
+
+| 上下文层 | 本项目的载体 |
+|---|---|
+| 本轮事实 | `current_match_state` |
+| 出装事实 | `equipment_decision` |
+| 历史事件 | `game-memory.js` + event window |
+| 知识 | 本地知识快照 + 搜索工具 |
+| 规则 | 系统提示 + 阶段任务 |
+
+## 小结
+
+上下文工程不是“更长”，而是**更相关、更结构化、更可验证**。
