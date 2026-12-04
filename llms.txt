@@ -1,0 +1,10 @@
+# DSH Agent Course
+
+Chinese course for learning agent development and DeepSeek Harness (DSH) plugins.
+
+- README: README.md
+- Learning paths: learning-paths.md
+- Chapters: course/
+- Examples: examples/
+- Glossary: glossary.md
+- Security boundary: SECURITY.md
