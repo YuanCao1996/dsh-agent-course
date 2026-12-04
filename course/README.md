@@ -1,6 +1,6 @@
 # 课程目录
 
-全部章节已完成（00-19）。
+全部章节已完成（00-21）。
 
 - [00 课程地图与源码阅读方法](00-course-map/README.md)
 - [01 Agent 是什么](01-what-is-agent/README.md)
@@ -23,6 +23,7 @@
 - [18 离线回放与评测](18-offline-replay-evaluation/README.md)
 - [19 Capstone：从建议到安全操作](19-capstone-safe-operation/README.md)
 - [20 Agent 设计模式](20-agent-design-patterns/README.md)
+- [21 MCP 与工具协议](21-mcp-and-tool-protocols/README.md)
 
 ## 附录与索引
 

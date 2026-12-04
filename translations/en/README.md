@@ -38,6 +38,7 @@ This is the English edition of the Chinese course. It is a **reading course**:
 | [18](course/18-offline-replay-evaluation/README.md) | Offline replay and evaluation |
 | [19](course/19-capstone-safe-operation/README.md) | Capstone: safe operation |
 | [20](course/20-agent-design-patterns/README.md) | Agent design patterns |
+| [21](course/21-mcp-and-tool-protocols/README.md) | MCP and tool protocols |
 
 ## Project
 

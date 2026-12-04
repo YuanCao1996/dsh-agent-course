@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 MCP 与工具协议 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../references-papers.html">参考文献索引</a><a href="../references-projects.html">高赞项目索引</a><a href="../dsh-compatibility.html">DSH 兼容矩阵</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../chapters/20-agent-design-patterns.html">20 Agent 设计模式</a><a href="../chapters/21-mcp-and-tool-protocols.html" class="active">21 MCP 与工具协议</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="21-mcp">21 MCP 与工具协议</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>MCP 解决什么问题，和普通 function calling 有什么区别？</li>
+<li>Host、Client、Server、Tool、Resource、Prompt 各是什么？</li>
+<li>本项目的工具接口离 MCP 还有多远？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>Agent 接工具的历史问题是 <strong>M×N 集成</strong>：M 个模型/宿主，N 个工具，每个组合都要单独适配。协议的目标是把它收敛成 <strong>M+N</strong>。</p>
+<p>MCP（Model Context Protocol）是一个基于 JSON-RPC 的开放协议：</p>
+<div class="mermaid">flowchart LR
+  H[Host] --> C1[MCP Client]
+  C1 <--> S1[MCP Server A]
+  H --> C2[MCP Client]
+  C2 <--> S2[MCP Server B]
+</div>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>Agent 宿主，管理会话、权限和模型</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Host 内的协议连接器，一个 Server 一个 Client</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>暴露工具、资源或提示词</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>可调用动作，有输入/输出 schema</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>可读取的数据，例如文件、状态快照</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>可复用的提示词模板</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mcp">MCP 的三种能力</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>适合</th>
+<th>本项目对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>查询、计算、执行动作</td>
+<td>教练查询/回复、回放控制</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>只读数据</td>
+<td>对局快照、装备/强化数据</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>可复用提示词</td>
+<td>阶段任务模板</td>
+</tr>
+</tbody>
+</table>
+<h3 id="function-calling-dsh-tools">和 function calling / DSH tools 的区别</h3>
+<table>
+<thead>
+<tr>
+<th>协议/机制</th>
+<th>层级</th>
+<th>解决什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI function calling</td>
+<td>模型 API</td>
+<td>模型如何输出工具调用</td>
+</tr>
+<tr>
+<td>DSH tools</td>
+<td>Harness</td>
+<td>宿主如何注册、执行、暴露工具</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>跨应用协议</td>
+<td>不同 Host 与不同 Server 如何互操作</td>
+</tr>
+<tr>
+<td>JSON-RPC</td>
+<td>传输层消息格式</td>
+<td>请求、响应、错误、通知</td>
+</tr>
+</tbody>
+</table>
+<p>MCP 不替代 function calling：模型仍然输出“调用哪个工具、参数是什么”，MCP 负责把调用送到外部 Server。</p>
+<h3 id="tool">一个 Tool 的契约</h3>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;get_match_state&quot;,
+  &quot;description&quot;: &quot;Return the current match state summary.&quot;,
+  &quot;inputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {&quot;matchId&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    &quot;required&quot;: [&quot;matchId&quot;]
+  }
+}
+</code></pre>
+<p>一个可用的工具契约至少要有：</p>
+<ul>
+<li>唯一名称和清晰描述；</li>
+<li>输入/输出 schema；</li>
+<li>错误语义；</li>
+<li>是否有副作用；</li>
+<li>权限与超时；</li>
+<li>幂等/重试策略。</li>
+</ul>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol specification</a>（官方规范）</li>
+<li><a href="https://www.anthropic.com/news/model-context-protocol">Anthropic: Introducing the Model Context Protocol</a>（2024-11）</li>
+<li><a href="https://www.jsonrpc.org/specification">JSON-RPC 2.0 specification</a></li>
+<li><a href="https://platform.openai.com/docs/guides/function-calling">OpenAI function calling</a>（官方文档）</li>
+<li>DSH MCP 连接文档（以本机 DSH 安装版本为准）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a></td>
+<td style="text-align: right;">约 93k</td>
+<td>官方参考 Server 集合</td>
+</tr>
+<tr>
+<td><a href="https://github.com/punkpeye/awesome-mcp-servers">punkpeye/awesome-mcp-servers</a></td>
+<td style="text-align: right;">约 99k</td>
+<td>MCP Server 生态索引</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/python-sdk">modelcontextprotocol/python-sdk</a></td>
+<td style="text-align: right;">约 25k</td>
+<td>Python SDK 与 Server 实现</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langchain-mcp-adapters">langchain-ai/langchain-mcp-adapters</a></td>
+<td style="text-align: right;">约 3.6k</td>
+<td>MCP 工具接入 LangChain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>目前金宝<strong>没有 MCP Server/Client 实现</strong>（公开仓库中未检索到 MCP 代码）。它使用的是自己的教练服务和 DSH 运行时：</p>
+<ul>
+<li><code>tools/dsh-coach-server/lib/index.js</code>：HTTP/SSE 教练服务与工具入口</li>
+<li><code>tools/cloud-desktop/cloud-agent.mjs</code>：云端 Agent 上下文</li>
+<li><code>tools/dsh-coach-server/lib/game-memory.js</code>：对局快照</li>
+<li>DSH 运行时包：会话、工具、LLM 调用</li>
+</ul>
+<h3 id="mcp_1">如果要 MCP 化</h3>
+<pre><code class="language-text">对局快照 → MCP Resource
+装备/强化查询 → MCP Tool（只读）
+教练回复 → MCP Tool（有副作用，需人工确认）
+阶段提示词 → MCP Prompt
+</code></pre>
+<p>安全边界：</p>
+<ul>
+<li>不暴露真实客户端键鼠操作；</li>
+<li>不把游戏账号凭据放进 MCP Server；</li>
+<li>写操作必须有人工审批/白名单；</li>
+<li>本地 Server 不应默认监听公网。</li>
+</ul>
+<h3 id="_6">代码片段（示意）</h3>
+<pre><code class="language-js">// 说明性片段：注册一个只读工具
+server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) =&gt; {
+  return { content: [{ type: 'text', text: JSON.stringify(await memory.current(matchId)) }] }
+})
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>把 <code>console.log</code> 写到 stdout，stdio 传输的 JSON-RPC 被日志污染。</li>
+<li>Server 版本升级后工具 schema 变化，Client 没有能力协商/版本检查。</li>
+<li>工具描述被当成可信内容，实际可能包含 prompt injection。</li>
+<li>工具输出过大，挤占上下文或触发传输限制。</li>
+<li>写操作没有幂等键，超时重试导致重复执行。</li>
+<li>本地 HTTP/SSE Server 监听 <code>0.0.0.0</code>，把工具暴露到局域网。</li>
+<li>工具名重复或语义模糊，模型选错工具。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>MCP 的价值是<strong>标准化的工具/资源边界</strong>。引入前先问：现有工具接口是否已经足够？引入后要补的是版本、权限、审计和错误语义，而不只是“多一个协议”。</p><div class="prevnext-row"><a class="prevnext prev" href="20-agent-design-patterns.html">← 20 Agent 设计模式</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

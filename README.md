@@ -6,7 +6,7 @@
 **英文版：** [English edition](translations/en/README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Chapters](https://img.shields.io/badge/chapters-20-blue)](course/README.md)
+[![Chapters](https://img.shields.io/badge/chapters-22-blue)](course/README.md)
 [![GitHub Pages](https://img.shields.io/badge/Pages-online-brightgreen)](https://yuancao1996.github.io/dsh-agent-course/)
 
 > **在线阅读：** https://yuancao1996.github.io/dsh-agent-course/
@@ -51,6 +51,7 @@
 | [18 离线回放与评测](course/18-offline-replay-evaluation/README.md) | fixture/假 API/报告 | ✅ |
 | [19 Capstone：从建议到安全操作](course/19-capstone-safe-operation/README.md) | 分级、里程碑、安全边界 | ✅ |
 | [20 Agent 设计模式](course/20-agent-design-patterns/README.md) | 工作流、路由、编排、评估器 | ✅ |
+| [21 MCP 与工具协议](course/21-mcp-and-tool-protocols/README.md) | MCP、JSON-RPC、工具契约、权限 | ✅ |
 
 附录与索引：[参考文献](references/papers.md) · [高赞项目](references/projects.md) · [DSH 兼容矩阵](appendices/dsh-compatibility.md)。
 

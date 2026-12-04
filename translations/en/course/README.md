@@ -1,6 +1,6 @@
 # English Course Index
 
-All 21 chapters are available:
+All 22 chapters are available:
 
 - [00 Course Map and Source Reading](00-course-map/README.md)
 - [01 What Is an Agent?](01-what-is-agent/README.md)
@@ -23,3 +23,4 @@ All 21 chapters are available:
 - [18 Offline Replay and Evaluation](18-offline-replay-evaluation/README.md)
 - [19 Capstone: Safe Operation](19-capstone-safe-operation/README.md)
 - [20 Agent Design Patterns](20-agent-design-patterns/README.md)
+- [21 MCP and Tool Protocols](21-mcp-and-tool-protocols/README.md)

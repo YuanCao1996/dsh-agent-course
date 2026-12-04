@@ -1,0 +1,137 @@
+# 21 MCP 与工具协议
+
+## 本章要回答什么
+
+- MCP 解决什么问题，和普通 function calling 有什么区别？
+- Host、Client、Server、Tool、Resource、Prompt 各是什么？
+- 本项目的工具接口离 MCP 还有多远？
+
+## 概念与问题
+
+Agent 接工具的历史问题是 **M×N 集成**：M 个模型/宿主，N 个工具，每个组合都要单独适配。协议的目标是把它收敛成 **M+N**。
+
+MCP（Model Context Protocol）是一个基于 JSON-RPC 的开放协议：
+
+```mermaid
+flowchart LR
+  H[Host] --> C1[MCP Client]
+  C1 <--> S1[MCP Server A]
+  H --> C2[MCP Client]
+  C2 <--> S2[MCP Server B]
+```
+
+| 角色 | 作用 |
+|---|---|
+| Host | Agent 宿主，管理会话、权限和模型 |
+| Client | Host 内的协议连接器，一个 Server 一个 Client |
+| Server | 暴露工具、资源或提示词 |
+| Tool | 可调用动作，有输入/输出 schema |
+| Resource | 可读取的数据，例如文件、状态快照 |
+| Prompt | 可复用的提示词模板 |
+
+### MCP 的三种能力
+
+| 能力 | 适合 | 本项目对应 |
+|---|---|---|
+| Tools | 查询、计算、执行动作 | 教练查询/回复、回放控制 |
+| Resources | 只读数据 | 对局快照、装备/强化数据 |
+| Prompts | 可复用提示词 | 阶段任务模板 |
+
+### 和 function calling / DSH tools 的区别
+
+| 协议/机制 | 层级 | 解决什么 |
+|---|---|---|
+| OpenAI function calling | 模型 API | 模型如何输出工具调用 |
+| DSH tools | Harness | 宿主如何注册、执行、暴露工具 |
+| MCP | 跨应用协议 | 不同 Host 与不同 Server 如何互操作 |
+| JSON-RPC | 传输层消息格式 | 请求、响应、错误、通知 |
+
+MCP 不替代 function calling：模型仍然输出“调用哪个工具、参数是什么”，MCP 负责把调用送到外部 Server。
+
+### 一个 Tool 的契约
+
+```json
+{
+  "name": "get_match_state",
+  "description": "Return the current match state summary.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {"matchId": {"type": "string"}},
+    "required": ["matchId"]
+  }
+}
+```
+
+一个可用的工具契约至少要有：
+
+- 唯一名称和清晰描述；
+- 输入/输出 schema；
+- 错误语义；
+- 是否有副作用；
+- 权限与超时；
+- 幂等/重试策略。
+
+## 参考文献
+
+- [Model Context Protocol specification](https://modelcontextprotocol.io/)（官方规范）
+- [Anthropic: Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)（2024-11）
+- [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specification)
+- [OpenAI function calling](https://platform.openai.com/docs/guides/function-calling)（官方文档）
+- DSH MCP 连接文档（以本机 DSH 安装版本为准）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | 约 93k | 官方参考 Server 集合 |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | 约 99k | MCP Server 生态索引 |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 约 25k | Python SDK 与 Server 实现 |
+| [langchain-ai/langchain-mcp-adapters](https://github.com/langchain-ai/langchain-mcp-adapters) | 约 3.6k | MCP 工具接入 LangChain |
+
+## 本项目怎么做
+
+目前金宝**没有 MCP Server/Client 实现**（公开仓库中未检索到 MCP 代码）。它使用的是自己的教练服务和 DSH 运行时：
+
+- `tools/dsh-coach-server/lib/index.js`：HTTP/SSE 教练服务与工具入口
+- `tools/cloud-desktop/cloud-agent.mjs`：云端 Agent 上下文
+- `tools/dsh-coach-server/lib/game-memory.js`：对局快照
+- DSH 运行时包：会话、工具、LLM 调用
+
+### 如果要 MCP 化
+
+```text
+对局快照 → MCP Resource
+装备/强化查询 → MCP Tool（只读）
+教练回复 → MCP Tool（有副作用，需人工确认）
+阶段提示词 → MCP Prompt
+```
+
+安全边界：
+
+- 不暴露真实客户端键鼠操作；
+- 不把游戏账号凭据放进 MCP Server；
+- 写操作必须有人工审批/白名单；
+- 本地 Server 不应默认监听公网。
+
+### 代码片段（示意）
+
+```js
+// 说明性片段：注册一个只读工具
+server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) => {
+  return { content: [{ type: 'text', text: JSON.stringify(await memory.current(matchId)) }] }
+})
+```
+
+## 踩过的坑
+
+- 把 `console.log` 写到 stdout，stdio 传输的 JSON-RPC 被日志污染。
+- Server 版本升级后工具 schema 变化，Client 没有能力协商/版本检查。
+- 工具描述被当成可信内容，实际可能包含 prompt injection。
+- 工具输出过大，挤占上下文或触发传输限制。
+- 写操作没有幂等键，超时重试导致重复执行。
+- 本地 HTTP/SSE Server 监听 `0.0.0.0`，把工具暴露到局域网。
+- 工具名重复或语义模糊，模型选错工具。
+
+## 小结
+
+MCP 的价值是**标准化的工具/资源边界**。引入前先问：现有工具接口是否已经足够？引入后要补的是版本、权限、审计和错误语义，而不只是“多一个协议”。

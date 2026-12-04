@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 MCP and Tool Protocols · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a><a href="20-agent-design-patterns.html">20 Agent Design Patterns</a><a href="21-mcp-and-tool-protocols.html" class="active">21 MCP and Tool Protocols</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="Search chapters…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="21-mcp-and-tool-protocols">21 MCP and Tool Protocols</h1>
+<h2 id="what-this-chapter-answers">What this chapter answers</h2>
+<ul>
+<li>What problem does MCP solve, and how is it different from plain function calling?</li>
+<li>What are Host, Client, Server, Tool, Resource and Prompt?</li>
+<li>How far is this project's tool interface from MCP?</li>
+</ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Tool integration used to be an M×N problem: M models/hosts and N tools, with a custom adapter for each pair. A protocol aims to make it M+N.</p>
+<p>MCP (Model Context Protocol) is an open, JSON-RPC-based protocol:</p>
+<div class="mermaid">flowchart LR
+  H[Host] --> C1[MCP Client]
+  C1 <--> S1[MCP Server A]
+  H --> C2[MCP Client]
+  C2 <--> S2[MCP Server B]
+</div>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>Agent runtime: sessions, permissions, model</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Protocol connector inside the host, one per server</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Exposes tools, resources or prompts</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Callable action with an input/output schema</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Readable data such as files or state snapshots</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Reusable prompt template</td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-mcp-capabilities">Three MCP capabilities</h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Good for</th>
+<th>In this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>Queries, computation, actions</td>
+<td>Coach queries/replies, replay control</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Read-only data</td>
+<td>Match snapshots, item/augment data</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>Reusable templates</td>
+<td>Stage prompts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mcp-vs-function-calling-vs-dsh-tools">MCP vs function calling vs DSH tools</h3>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Layer</th>
+<th>Solves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI function calling</td>
+<td>Model API</td>
+<td>How the model emits a tool call</td>
+</tr>
+<tr>
+<td>DSH tools</td>
+<td>Harness</td>
+<td>How the host registers and executes tools</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Cross-application protocol</td>
+<td>How hosts and servers interoperate</td>
+</tr>
+<tr>
+<td>JSON-RPC</td>
+<td>Message format</td>
+<td>Requests, responses, errors, notifications</td>
+</tr>
+</tbody>
+</table>
+<p>MCP does not replace function calling: the model still chooses a tool and arguments; MCP carries the call to an external server.</p>
+<h3 id="a-tool-contract">A tool contract</h3>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;get_match_state&quot;,
+  &quot;description&quot;: &quot;Return the current match state summary.&quot;,
+  &quot;inputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {&quot;matchId&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    &quot;required&quot;: [&quot;matchId&quot;]
+  }
+}
+</code></pre>
+<p>At minimum: unique name, clear description, input/output schema, error semantics, side-effect declaration, permissions and timeout, and an idempotency/retry policy.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol specification</a></li>
+<li><a href="https://www.anthropic.com/news/model-context-protocol">Anthropic: Introducing the Model Context Protocol</a> (2024-11)</li>
+<li><a href="https://www.jsonrpc.org/specification">JSON-RPC 2.0 specification</a></li>
+<li><a href="https://platform.openai.com/docs/guides/function-calling">OpenAI function calling</a></li>
+<li>DSH MCP documentation for the installed version</li>
+</ul>
+<h2 id="high-star-open-source-projects">High-star open-source projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Stars</th>
+<th>What to borrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a></td>
+<td style="text-align: right;">~93k</td>
+<td>Official reference servers</td>
+</tr>
+<tr>
+<td><a href="https://github.com/punkpeye/awesome-mcp-servers">punkpeye/awesome-mcp-servers</a></td>
+<td style="text-align: right;">~99k</td>
+<td>MCP server ecosystem index</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/python-sdk">modelcontextprotocol/python-sdk</a></td>
+<td style="text-align: right;">~25k</td>
+<td>Python SDK and server implementation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langchain-mcp-adapters">langchain-ai/langchain-mcp-adapters</a></td>
+<td style="text-align: right;">~3.6k</td>
+<td>MCP tools in LangChain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-project-does-it">How this project does it</h2>
+<p>Jinbao has <strong>no MCP server/client implementation</strong> in the public repository. It uses its own coach service and DSH runtime:</p>
+<ul>
+<li><code>tools/dsh-coach-server/lib/index.js</code>: HTTP/SSE coach service and tool entry points</li>
+<li><code>tools/cloud-desktop/cloud-agent.mjs</code>: cloud-agent context</li>
+<li><code>tools/dsh-coach-server/lib/game-memory.js</code>: match snapshots</li>
+<li>DSH runtime packages: sessions, tools, LLM calls</li>
+</ul>
+<p>If it were MCP-enabled:</p>
+<pre><code class="language-text">Match snapshot -&gt; MCP Resource
+Item/augment lookup -&gt; read-only MCP Tool
+Coach reply -&gt; MCP Tool with side effects and human approval
+Stage prompt -&gt; MCP Prompt
+</code></pre>
+<p>Safety boundary: do not expose real-client input automation, do not put account credentials in an MCP server, require approval/whitelists for writes, and do not expose a local server on a public interface by default.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Writing logs to stdout breaks JSON-RPC over stdio.</li>
+<li>Server upgrades change tool schemas without capability/version checks.</li>
+<li>Tool descriptions can carry prompt injection.</li>
+<li>Oversized tool outputs consume context or hit transport limits.</li>
+<li>Side-effecting tools without idempotency keys duplicate work on retry.</li>
+<li>A local HTTP/SSE server bound to <code>0.0.0.0</code> exposes tools to the LAN.</li>
+<li>Duplicate or vague tool names cause wrong tool selection.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>MCP standardizes tool/resource boundaries. Before adopting it, ask whether the existing interface is enough; after adopting it, add versioning, permissions, auditing and error semantics.</p><div class="prevnext-row"><a class="prevnext prev" href="20-agent-design-patterns.html">← 20 Agent Design Patterns</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

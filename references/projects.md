@@ -39,6 +39,15 @@
 | [answers111/LOLPlay](https://github.com/answers111/LOLPlay) | 15 | LoL 任务与评测 |
 | [MineDojo/MineDojo](https://github.com/MineDojo/MineDojo) | 2,286 | 开放世界评测 |
 
+## MCP / 工具协议
+
+| 项目 | Star | 可借鉴 |
+|---|---:|---|
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | 93k | 官方参考 Server |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | 99k | MCP 生态索引 |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 25k | Python SDK |
+| [langchain-ai/langchain-mcp-adapters](https://github.com/langchain-ai/langchain-mcp-adapters) | 3.6k | MCP 接入 LangChain |
+
 ## 评测 / 可观测性
 
 | 项目 | Star | 可借鉴 |
