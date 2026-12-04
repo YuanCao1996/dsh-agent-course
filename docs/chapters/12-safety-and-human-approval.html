@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 安全与人工审批 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html" class="active">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="12">12 安全与人工审批</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>为什么“能操作”不等于“应该自动操作”？</li>
+<li>哪些动作必须人工确认？</li>
+<li>本地仿真为什么仍然需要安全边界？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  P[Proposal] --> C{Policy check}
+  C -->|allow| A[Action]
+  C -->|block| H[Human review]
+  H --> A
+  A --> L[Audit log]
+</div>
+<p>风险分类：</p>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>例子</th>
+<th>策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号/合规</td>
+<td>真实客户端自动操作</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>误操作</td>
+<td>点错目标、买错装备</td>
+<td>白名单/确认</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>凭据、聊天、玩家名</td>
+<td>最小化/脱敏</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>无限循环调用模型</td>
+<td>预算/步数</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>无法说明为什么执行</td>
+<td>记录依据</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star）</li>
+<li><a href="https://github.com/microsoft/autogen">AutoGen human-in-the-loop</a>（约 62k star）</li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2667305326001031">Shielded Reinforcement Learning survey</a>（2026）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></td>
+<td style="text-align: right;">约 28k</td>
+<td>人类审批、工具边界、可恢复执行</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>Human-in-the-loop 模式</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langfuse/langfuse">langfuse/langfuse</a></td>
+<td style="text-align: right;">约 38k</td>
+<td>动作与决策审计</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝目前坚持“建议而非真实操作”：</p>
+<ul>
+<li>模型输出只进入播报/悬浮窗；</li>
+<li>没有真实客户端键鼠自动化；</li>
+<li>仿真操作只对 fixture；</li>
+<li>设置中提供播报/语音/展示开关；</li>
+<li>发布包不包含仿真/自动操作工具。</li>
+</ul>
+<h3 id="_6">安全闸门</h3>
+<pre><code class="language-text">真实客户端检测
+  → 存在则拒绝启动仿真
+  → 不存在才允许 fixture + 假 API
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>“本地”被误解为“无风险”：自定义局仍在服务器上。</li>
+<li>为了测试方便，把真实凭据复制到隔离目录。</li>
+<li>没有急停/关闭开关，模型循环时无法立即停止。</li>
+<li>只记录成功动作，事故后无法还原。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>安全的核心是<strong>最小权限、人工确认、可审计、可停止</strong>；不是“模型很聪明”就可以放开。</p><div class="prevnext-row"><a class="prevnext prev" href="11-evaluation-observability.html">← 11 评测、回归与可观测性</a><a class="prevnext next" href="13-plugin-ui.html">13 插件 UI →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

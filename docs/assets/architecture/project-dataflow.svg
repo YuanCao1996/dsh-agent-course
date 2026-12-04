@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0b1521; }
+      .title { font-size: 30px; font-weight: 700; fill: #f5f7fb; }
+      .sub { font-size: 15px; fill: #9fb0c7; }
+      .box { fill: #172435; stroke: #35506b; stroke-width: 1.4; rx: 12; }
+      .boxTitle { font-size: 16px; font-weight: 700; fill: #f2f6fb; }
+      .boxText { font-size: 12.5px; fill: #a9b9cc; }
+      .arrow { stroke: #5b7898; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #4f6b89; stroke-width: 1.4; stroke-dasharray: 6 6; fill: none; marker-end: url(#arrow); }
+      .lane { font-size: 13px; font-weight: 700; fill: #8fa3ba; letter-spacing: 1px; }
+      .tag { font-size: 12px; fill: #7ee787; }
+      .warn { font-size: 12px; fill: #ffa657; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7898"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="700"/>
+  <text x="50" y="52" class="title">金宝 · Agent 与仿真数据流</text>
+  <text x="50" y="78" class="sub">真实应用走 LCU/Live + 采集；本地仿真用 fixture + 假 API；两者共用同一套 collector / memory / coaching / overlay 逻辑。</text>
+
+  <text x="50" y="120" class="lane">数据源</text>
+  <rect x="50" y="138" width="230" height="92" class="box"/>
+  <text x="68" y="166" class="boxTitle">真实客户端</text>
+  <text x="68" y="188" class="boxText">LCU：阶段 / 选人 / session</text>
+  <text x="68" y="207" class="boxText">Live API：allgamedata</text>
+
+  <rect x="320" y="138" width="230" height="92" class="box"/>
+  <text x="338" y="166" class="boxTitle">仿真数据源</text>
+  <text x="338" y="188" class="boxText">真实录像 timeline.jsonl</text>
+  <text x="338" y="207" class="boxText">fake-client：假 LCU/Live(:2999)</text>
+
+  <rect x="590" y="138" width="230" height="92" class="box"/>
+  <text x="608" y="166" class="boxTitle">画面</text>
+  <text x="608" y="188" class="boxText">真实游戏窗口截图</text>
+  <text x="608" y="207" class="boxText">fixture：可控帧 / 高亮</text>
+
+  <text x="50" y="280" class="lane">采集与状态</text>
+  <rect x="50" y="298" width="770" height="104" class="box"/>
+  <text x="68" y="326" class="boxTitle">collector.mjs</text>
+  <text x="68" y="348" class="boxText">LCU 轮询 + Live 快照 + 窗口截图 / OCR / card-watch</text>
+  <text x="68" y="368" class="boxText">输出：state / events / augment offer / equipment</text>
+  <text x="68" y="388" class="boxText">注意：多源交叉验证；OCR 是观察，不是事实本身</text>
+
+  <text x="870" y="280" class="lane">记忆</text>
+  <rect x="870" y="298" width="280" height="104" class="box"/>
+  <text x="888" y="326" class="boxTitle">game-memory.js</text>
+  <text x="888" y="348" class="boxText">对局快照 / 事件窗口 / 装备变化</text>
+  <text x="888" y="368" class="boxText">按 game + match 隔离</text>
+  <text x="888" y="388" class="boxText">避免把日志当记忆</text>
+
+  <text x="50" y="450" class="lane">决策</text>
+  <rect x="50" y="468" width="360" height="104" class="box"/>
+  <text x="68" y="496" class="boxTitle">lol-coaching-plan.js</text>
+  <text x="68" y="518" class="boxText">opening / purchase / death / postAugment</text>
+  <text x="68" y="538" class="boxText">阶段 facts + 约束 + 过期条件</text>
+  <text x="68" y="558" class="boxText">避免重复规划、避免候选当已拥有</text>
+
+  <rect x="450" y="468" width="330" height="104" class="box"/>
+  <text x="468" y="496" class="boxTitle">cloud-agent.mjs / local-agent.mjs</text>
+  <text x="468" y="518" class="boxText">压缩上下文：current_match_state</text>
+  <text x="468" y="538" class="boxText">equipment_decision / client_context</text>
+  <text x="468" y="558" class="boxText">模型只做建议，不直接点鼠标</text>
+
+  <rect x="820" y="468" width="330" height="104" class="box"/>
+  <text x="838" y="496" class="boxTitle">auto-coach.mjs</text>
+  <text x="838" y="518" class="boxText">触发 / 优先级 / 去重 / backpressure</text>
+  <text x="838" y="538" class="boxText">validity 校验 + 播报发布</text>
+  <text x="838" y="558" class="boxText">coach_broadcasts.jsonl</text>
+
+  <text x="50" y="612" class="lane">输出</text>
+  <rect x="50" y="630" width="500" height="48" class="box"/>
+  <text x="68" y="660" class="boxTitle" style="font-size:14px">overlay-state.mjs → 悬浮窗：推荐装备 / 强化排名 / 教练播报</text>
+  <rect x="580" y="630" width="570" height="48" class="box"/>
+  <text x="598" y="660" class="boxTitle" style="font-size:14px">开发仿真：record / fake-client / fixture / run-sim / run-full（不进产品包）</text>
+
+  <!-- arrows -->
+  <path d="M 280 184 L 320 184" class="arrow"/>
+  <path d="M 550 184 L 590 184" class="arrow"/>
+  <path d="M 435 230 L 435 298" class="arrow"/>
+  <path d="M 705 230 L 705 298" class="arrow"/>
+  <path d="M 820 350 L 870 350" class="arrow"/>
+  <path d="M 435 402 L 435 468" class="arrow"/>
+  <path d="M 870 402 L 870 468" class="arrow"/>
+  <path d="M 410 520 L 450 520" class="arrow"/>
+  <path d="M 780 520 L 820 520" class="arrow"/>
+  <path d="M 180 572 L 180 630" class="arrow"/>
+  <path d="M 985 572 L 985 630" class="arrow"/>
+
+  <text x="50" y="696" class="warn">安全边界：真实客户端只读采集；不做真实客户端自动操作。fixture / 假 API 仅本地开发验证。</text>
+</svg>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 插件测试与发布 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html" class="active">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="15">15 插件测试与发布</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>插件如何验证“打包后仍可用”？</li>
+<li>版本、兼容性、文件清单如何管理？</li>
+<li>发布包和开发目录为什么表现不同？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  D[Dev dir] --> P[Pack]
+  P --> V[Verify files]
+  V --> I[Install]
+  I --> R[Runtime verify]
+  R --> T[Tag/release]
+</div>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>files</code> / packed list</td>
+<td>运行时文件是否齐全</td>
+</tr>
+<tr>
+<td>manifest/version</td>
+<td>版本与兼容性</td>
+</tr>
+<tr>
+<td>install</td>
+<td>安装流程是否通过</td>
+</tr>
+<tr>
+<td>new session</td>
+<td>代码是否真正加载</td>
+</tr>
+<tr>
+<td>uninstall/upgrade</td>
+<td>清理与替换</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li>DSH 官方插件文档：<code>references/plugin-development.md</code>、<code>references/plugin-details.md</code></li>
+<li><a href="https://github.com/semantic-release/semantic-release">semantic-release</a>（约 24k star）</li>
+<li><a href="https://github.com/changesets/changesets">changesets</a>（约 13k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/semantic-release/semantic-release">semantic-release/semantic-release</a></td>
+<td style="text-align: right;">约 24k</td>
+<td>自动版本与发布流程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/changesets/changesets">changesets/changesets</a></td>
+<td style="text-align: right;">约 13k</td>
+<td>变更集、版本与 changelog</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></td>
+<td style="text-align: right;">约 3.2k</td>
+<td>DSH 插件 release-notes/兼容性文件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝有独立发布流程：</p>
+<ul>
+<li>版本 tag 形如 <code>v0.3.82-standalone-preview.1</code></li>
+<li>GitHub Release 附完整包、应用层包、补丁包</li>
+<li>发布前跑全量回归 + 截图回归</li>
+<li>安装器/更新器做签名与清单校验</li>
+</ul>
+<h3 id="_6">发布检查表</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码干净</td>
+<td>干净 worktree</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>regression + screens</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>不与已有 tag 冲突</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>安装包/附件齐全</td>
+</tr>
+<tr>
+<td>回滚</td>
+<td>失败可退回上一版</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>开发目录能跑，打包后缺文件。</li>
+<li>版本号被其他分支占用。</li>
+<li>只传主包，漏了 app/patch 附件。</li>
+<li>发布前只跑相关测试，不跑全量回归。</li>
+<li>安装包签名失败，但日志被忽略。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>发布不是“打个 tag”，而是<strong>可复现构建 + 全量测试 + 文件校验 + 回滚方案</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="14-plugin-config-lifecycle.html">← 14 插件配置与生命周期</a><a class="prevnext next" href="16-game-state-and-ocr.html">16 游戏状态与 OCR →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

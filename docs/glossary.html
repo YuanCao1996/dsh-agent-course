@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="index.html">课程首页</a><a href="course.html">课程总览</a><a href="learning-paths.html">学习路径</a><a href="glossary.html" class="active">术语表</a><a href="chapter-template.html">章节模板</a><a href="chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="chapters/06-context-engineering.html">06 上下文工程</a><a href="chapters/07-memory.html">07 记忆</a><a href="chapters/08-planning.html">08 规划与任务分解</a><a href="chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="chapters/13-plugin-ui.html">13 插件 UI</a><a href="chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="security.html">安全边界</a><a href="contributing.html">贡献指南</a><a href="changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="_1">术语表</h1>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>能观察环境、决策、执行动作、根据反馈继续行动的智能体</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Agent 看到的状态：文本、结构化数据、截图、工具结果</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Agent 执行的动作：回答、调用工具、点击按钮</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Agent 可调用的外部能力，通常有 JSON Schema 参数</td>
+</tr>
+<tr>
+<td>ReAct</td>
+<td>Reasoning + Acting：想、做、看结果、继续</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>本轮送给模型的全部信息</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>跨轮或跨任务保存的信息</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>承载 Agent 的宿主运行时，DSH 是其中一种</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>DSH 的用户配置与插件安装环境</td>
+</tr>
+<tr>
+<td>Bundle</td>
+<td>插件文件 + <code>cordis.patch.yml</code> + <code>package.json</code> 的安装单元</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>插件在 DSH 进程侧运行的部分</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>插件在浏览器 UI 侧运行的部分</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td><code>cordis.patch.yml</code>，声明插件如何插入 DSH 配置</td>
+</tr>
+<tr>
+<td>Fixture</td>
+<td>可控仿真环境，例如假游戏窗口 + 假 API</td>
+</tr>
+<tr>
+<td>Action DSL</td>
+<td>受限、可校验的动作描述，避免模型直接输出任意操作</td>
+</tr>
+<tr>
+<td>LCU</td>
+<td>League Client Update API，英雄联盟客户端本地接口</td>
+</tr>
+<tr>
+<td>Live Client API</td>
+<td>对局中本地数据接口，默认端口 2999</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

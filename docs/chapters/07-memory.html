@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 记忆 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html" class="active">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="07">07 记忆</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>Context、Memory、日志三者有什么区别？</li>
+<li>对局记忆应该保存什么？</li>
+<li>跨对局记忆为什么更容易出隐私和污染问题？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart TB
+  L[Raw logs] --> S[Snapshot]
+  S --> C[Current context]
+  S --> M[Memory store]
+  M --> C
+</div>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>生命周期</th>
+<th>本项目的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始日志</td>
+<td>整局/长期</td>
+<td><code>logs/lol-live-*.jsonl</code></td>
+</tr>
+<tr>
+<td>对局快照</td>
+<td>当前对局</td>
+<td><code>game-memory.js</code></td>
+</tr>
+<tr>
+<td>当前上下文</td>
+<td>单次请求</td>
+<td><code>cloud-agent.mjs</code></td>
+</tr>
+<tr>
+<td>跨局记忆</td>
+<td>多局</td>
+<td>用户记忆/偏好（需明确授权）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a>（2023-10）</li>
+<li><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a>（2023-04）</li>
+<li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/joonspk-research/generative_agents">joonspk-research/generative_agents</a></td>
+<td style="text-align: right;">约 22k</td>
+<td>记忆流、反思、计划</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">约 7.3k</td>
+<td>技能记忆与跨任务复用</td>
+</tr>
+<tr>
+<td><a href="https://github.com/CraftJarvis/JARVIS-1">CraftJarvis/JARVIS-1</a></td>
+<td style="text-align: right;">约 417</td>
+<td>多模态记忆增强</td>
+</tr>
+<tr>
+<td><a href="https://github.com/letta-ai/letta">letta-ai/letta</a></td>
+<td style="text-align: right;">约 20k</td>
+<td>分层记忆系统实践</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p><code>tools/dsh-coach-server/lib/game-memory.js</code> 负责：</p>
+<ul>
+<li>保存对局快照</li>
+<li>读取最近事实</li>
+<li>提供事件窗口</li>
+<li>为云 Agent 提供 <code>currentFacts</code></li>
+</ul>
+<p><code>tools/dsh-onboarding/overlay-state.mjs</code> 负责把状态投影成悬浮窗视图；它不是模型记忆，而是显示层状态。</p>
+<h3 id="_6">代码片段</h3>
+<pre><code class="language-js">async currentFacts(game, match) {
+  const [current, saved] = await Promise.all([load(game, match), preferences(game)])
+  return { current, preferences: saved.slice(-6) }
+}
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>把日志当记忆：每次重新解析，慢且容易读到旧局。</li>
+<li>对局结束后仍用旧快照：需要 matchId 和结束状态校验。</li>
+<li>跨局记忆污染：上一局的英雄/强化被带到下一局。</li>
+<li>记忆里存隐私数据：玩家名、聊天、账号信息要脱敏。</li>
+<li>只写不读：记忆没有检索入口，等于没有。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>记忆的价值在于<strong>可检索、可过期、可隔离</strong>；不是把更多文本永久保存。</p><div class="prevnext-row"><a class="prevnext prev" href="06-context-engineering.html">← 06 上下文工程</a><a class="prevnext next" href="08-planning.html">08 规划与任务分解 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

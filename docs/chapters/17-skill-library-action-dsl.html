@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 技能库与 Action DSL · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html" class="active">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="17-action-dsl">17 技能库与 Action DSL</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>为什么不让模型直接输出鼠标坐标？</li>
+<li>技能库应该怎么设计？</li>
+<li>Action DSL 如何校验、回滚和审计？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  P[Planner] --> D[Action DSL]
+  D --> V[Validator]
+  V --> E[Executor]
+  E --> O[Observation]
+  O --> P
+</div>
+<table>
+<thead>
+<tr>
+<th>设计</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由文本坐标</td>
+<td>不可校验、易误点</td>
+</tr>
+<tr>
+<td>自由 shell</td>
+<td>权限过大</td>
+</tr>
+<tr>
+<td>技能名 + 参数</td>
+<td>可校验、可审计</td>
+</tr>
+<tr>
+<td>技能组合</td>
+<td>表达力强但需编排</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
+<li><a href="https://arxiv.org/abs/2403.03186">Cradle</a>（2024-03）</li>
+<li><a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>（2022-09）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">约 7.3k</td>
+<td>技能库、技能复用、自动课程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BAAI-Agents/Cradle">BAAI-Agents/Cradle</a></td>
+<td style="text-align: right;">约 2.6k</td>
+<td>感知-规划-执行-反思</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google-research/google-research">google-research/google-research</a></td>
+<td style="text-align: right;">约 40k</td>
+<td>Code as Policies 子目录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝当前<strong>不执行真实游戏动作</strong>，只做建议。仿真环境里的操作也仅针对 fixture。</p>
+<h3 id="action-dsl">Action DSL 建议</h3>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buy&quot;,
+  &quot;item&quot;: &quot;三相之力&quot;
+}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;move&quot;,
+  &quot;target&quot;: {&quot;x&quot;: 1200, &quot;y&quot;: 700},
+  &quot;durationMs&quot;: 800
+}
+</code></pre>
+<p>校验层应检查：</p>
+<ul>
+<li>动作是否在白名单</li>
+<li>目标是否在窗口/地图范围</li>
+<li>当前状态是否允许</li>
+<li>频率/预算是否超限</li>
+</ul>
+<h2 id="_6">踩过的坑</h2>
+<ul>
+<li>坐标没有做分辨率/窗口缩放。</li>
+<li>技能参数没有类型校验。</li>
+<li>动作执行失败没有回滚/重试策略。</li>
+<li>只记录动作，不记录执行结果。</li>
+<li>把真实客户端当 fixture 测试，越过安全边界。</li>
+</ul>
+<h2 id="_7">小结</h2>
+<p>Action DSL 的价值是<strong>缩小动作空间、可校验、可审计</strong>；这是从建议走向操作的前提。</p><div class="prevnext-row"><a class="prevnext prev" href="16-game-state-and-ocr.html">← 16 游戏状态与 OCR</a><a class="prevnext next" href="18-offline-replay-evaluation.html">18 离线回放与评测 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

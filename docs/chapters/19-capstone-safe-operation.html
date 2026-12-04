@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 Capstone：从建议到安全操作 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html" class="active">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="19-capstone">19 Capstone：从建议到安全操作</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>如何把前面所有模块组合成一个安全的游戏 Agent？</li>
+<li>哪些能力可以自动化，哪些必须人工确认？</li>
+<li>如何评估“从建议到操作”的收益与风险？</li>
+</ul>
+<h2 id="_2">目标架构</h2>
+<div class="mermaid">flowchart TB
+  O[Observer] --> S[State]
+  S --> P[Planner]
+  P --> D[Action DSL]
+  D --> V[Safety validator]
+  V --> X[Fixture executor]
+  X --> F[Feedback]
+  F --> S
+  S --> H[Human review]
+  H --> P
+</div>
+<h2 id="_3">能力分级</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>能力</th>
+<th>允许环境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>只出建议</td>
+<td>真实对局（只读）</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>建议 + 人工确认后执行单步</td>
+<td>fixture</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>宏观技能序列（购买/回城/标记）</td>
+<td>fixture</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>短时战斗微操</td>
+<td>fixture + 严格评测</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>全自动对局</td>
+<td>不做</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
+<li><a href="https://arxiv.org/abs/2403.03186">Cradle</a>（2024-03）</li>
+<li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star）</li>
+<li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
+<li><a href="https://arxiv.org/abs/2410.07166">EAgent</a>（2024-10）</li>
+</ul>
+<h2 id="_5">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">约 7.3k</td>
+<td>技能库/课程/记忆</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BAAI-Agents/Cradle">BAAI-Agents/Cradle</a></td>
+<td style="text-align: right;">约 2.6k</td>
+<td>通用电脑控制闭环</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></td>
+<td style="text-align: right;">约 3.2k</td>
+<td>DSH 插件/多 Agent 工程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/answers111/LOLPlay">answers111/LOLPlay</a></td>
+<td style="text-align: right;">约 15</td>
+<td>LoL 任务与评测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">本项目怎么做</h2>
+<p>金宝当前停在 <strong>L0：只出建议</strong>。</p>
+<p>Capstone 的安全路径：</p>
+<ol>
+<li>采集/状态/记忆；</li>
+<li>建议 + 依据；</li>
+<li>fixture 内的 Action DSL；</li>
+<li>离线回放评测；</li>
+<li>人工确认后执行单步；</li>
+<li>再评估是否值得扩展到宏观技能。</li>
+</ol>
+<h3 id="_7">里程碑表</h3>
+<table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 数据可复现</td>
+<td>录制/回放校验通过</td>
+</tr>
+<tr>
+<td>M2 建议可评测</td>
+<td>offer/pick/phase 断言</td>
+</tr>
+<tr>
+<td>M3 动作可校验</td>
+<td>DSL schema + 白名单</td>
+</tr>
+<tr>
+<td>M4 fixture 可执行</td>
+<td>单步动作成功/失败可记录</td>
+</tr>
+<tr>
+<td>M5 安全可停止</td>
+<td>急停/预算/人工接管</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">踩过的坑</h2>
+<ul>
+<li>先做操作、后做评测：无法判断动作是否真的更好。</li>
+<li>把“能点”当成“能赢”：局部动作成功不等于策略正确。</li>
+<li>忽略合规：真实客户端自动操作风险极高。</li>
+<li>没有回滚和人工接管，出错只能重启。</li>
+<li>一次做完所有能力：无法定位失败层。</li>
+</ul>
+<h2 id="_9">小结</h2>
+<p>Capstone 的目标不是“全自动打 LoL”，而是<strong>在可控 fixture 中建立可验证、可停止、可审计的 Agent 操作闭环</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="18-offline-replay-evaluation.html">← 18 离线回放与评测</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

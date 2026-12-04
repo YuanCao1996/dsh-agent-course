@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 课程地图与源码阅读方法 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html" class="active">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="00">00 课程地图与源码阅读方法</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>这门课怎么读，为什么不做“可运行示例”</li>
+<li>本项目由哪些模块组成</li>
+<li>怎么对照源码读 Agent 课程</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>这是阅读型课程，页面不能执行代码。课程的目标不是“点一下跑起来”，而是建立可迁移的理解：</p>
+<pre><code class="language-text">概念 → 参考文献 → 开源实现 → 本项目实现 → 踩坑 → 自己动手写
+</code></pre>
+<p>每章都按固定结构写：</p>
+<ul>
+<li>本章要回答什么</li>
+<li>概念与图示</li>
+<li>参考文献</li>
+<li>高赞开源项目</li>
+<li>本项目怎么做</li>
+<li>踩过的坑</li>
+<li>代码片段与表格</li>
+</ul>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2401.03568">Agent AI: Surveying the Horizons of Multimodal Interaction</a>（2024-01）</li>
+<li><a href="https://arxiv.org/abs/2308.11432">A Survey on LLM-based Autonomous Agents</a>（2023-08）</li>
+<li><a href="https://arxiv.org/abs/2309.07864">The Rise and Potential of Large Language Model Based Agents</a>（2023-09）</li>
+<li><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a>（约 82k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/generative-ai-for-beginners">microsoft/generative-ai-for-beginners</a></td>
+<td style="text-align: right;">约 125k</td>
+<td>编号课程、每章固定结构、翻译目录</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a></td>
+<td style="text-align: right;">约 82k</td>
+<td>Agent 课程主线：工具、规划、多 Agent、生产化</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NirDiamant/GenAI_Agents">NirDiamant/GenAI_Agents</a></td>
+<td style="text-align: right;">约 25k</td>
+<td>章节索引表、示例目录组织</td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></td>
+<td style="text-align: right;">约 28k</td>
+<td>把工程原则单独成篇</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>本项目是独立桌面应用：</p>
+<p><strong>https://github.com/YuanCao1996/dsh-game-jinbao</strong></p>
+<p>它不是 DSH 插件包，但依赖 DSH 的运行时/工具包，并在自己的进程里组织 Agent、游戏数据、悬浮窗和发布。</p>
+<p>关键目录：</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/cloud-desktop/main.mjs</code></td>
+<td>桌面主进程入口，启动 collector、coach、overlay、server</td>
+</tr>
+<tr>
+<td><code>tools/cloud-desktop/auto-coach.mjs</code></td>
+<td>自动教练调度与播报发布</td>
+</tr>
+<tr>
+<td><code>tools/cloud-desktop/cloud-agent.mjs</code></td>
+<td>云端 Agent 上下文构建</td>
+</tr>
+<tr>
+<td><code>tools/cloud-desktop/local-agent.mjs</code></td>
+<td>本地模型 Agent</td>
+</tr>
+<tr>
+<td><code>tools/lol-companion/collector.mjs</code></td>
+<td>LCU / Live 数据采集</td>
+</tr>
+<tr>
+<td><code>tools/dsh-coach-server/lib/game-memory.js</code></td>
+<td>对局记忆与上下文快照</td>
+</tr>
+<tr>
+<td><code>tools/dsh-coach-server/lib/lol-coaching-plan.js</code></td>
+<td>阶段任务与提示词</td>
+</tr>
+<tr>
+<td><code>tools/dsh-onboarding/overlay-state.mjs</code></td>
+<td>悬浮窗状态投影</td>
+</tr>
+<tr>
+<td><code>tools/dsh-coach-server/lib/index.js</code></td>
+<td>教练工具与 HTTP/SSE 服务</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">源码阅读顺序</h3>
+<pre><code class="language-text">main.mjs
+  → collector.mjs
+  → game-memory.js
+  → lol-coaching-plan.js
+  → cloud-agent.mjs / local-agent.mjs
+  → auto-coach.mjs
+  → overlay-state.mjs
+</code></pre>
+<h3 id="_7">代码片段</h3>
+<p><code>main.mjs</code> 的入口是显式的模块装配，而不是一个巨型 Agent 文件：</p>
+<pre><code class="language-js">import { createCloudCoach } from './auto-coach.mjs'
+import { createCloudAgent } from './cloud-agent.mjs'
+import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
+</code></pre>
+<blockquote>
+<p>片段来自公开仓库，仅用于说明模块边界，不要求在当前页面运行。</p>
+</blockquote>
+<h2 id="_8">踩过的坑</h2>
+<ul>
+<li>把<strong>产品发布包</strong>和<strong>课程示例</strong>混在同一个仓库，发布 tag / release 会干扰课程。</li>
+<li>用“能跑”作为唯一标准，结果页面没有执行环境时，读者无法验证。</li>
+<li>只列概念、不标源码路径，读者看完仍不知道真实项目长什么样。</li>
+<li>不标 Star 和发布日期，读者无法判断资料的新旧与热度。</li>
+</ul>
+<h2 id="_9">小结</h2>
+<p>课程的目标是让你能<strong>读懂一个真实 Agent 项目</strong>，并知道下一步该查什么论文、看哪个开源项目、对照哪段源码。</p><div class="prevnext-row"><a class="prevnext next" href="01-what-is-agent.html">01 Agent 是什么 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

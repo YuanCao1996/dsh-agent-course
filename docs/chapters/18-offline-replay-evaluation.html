@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 离线回放与评测 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html" class="active">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="18">18 离线回放与评测</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>如何用真实录像复现一局？</li>
+<li>假 LCU/Live 和 fixture 如何协作？</li>
+<li>离线回放能证明什么、不能证明什么？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  R[Recording] --> F[Fake LCU/Live]
+  F --> X[Fixture window]
+  X --> P[Product]
+  P --> L[Logs/report]
+  L --> E[Evaluate]
+</div>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeline.jsonl</code></td>
+<td>LCU/Live/帧时间线</td>
+</tr>
+<tr>
+<td>fake client</td>
+<td>回放 LCU/Live</td>
+</tr>
+<tr>
+<td>fixture</td>
+<td>显示真实帧</td>
+</tr>
+<tr>
+<td>collector</td>
+<td>真实产品采集</td>
+</tr>
+<tr>
+<td>report</td>
+<td>offer/pick/phase/截图</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a>（2021-06）</li>
+<li><a href="https://arxiv.org/abs/2006.04779">CQL</a>（2020-06）</li>
+<li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kzl/decision-transformer">kzl/decision-transformer</a></td>
+<td style="text-align: right;">约 2.8k</td>
+<td>离线序列策略</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aviralkumar2907/CQL">aviralkumar2907/CQL</a></td>
+<td style="text-align: right;">约 495</td>
+<td>离线 RL 基线</td>
+</tr>
+<tr>
+<td><a href="https://github.com/answers111/LOLPlay">answers111/LOLPlay</a></td>
+<td style="text-align: right;">约 15</td>
+<td>任务与自动评分</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>开发用仿真环境在仓库外 <code>.tmp/jinbao-sim</code>：</p>
+<ul>
+<li><code>record-match.mjs</code>：录制</li>
+<li><code>fake-client.mjs</code>：假 LCU/Live</li>
+<li><code>fixture.exe</code>：可控窗口</li>
+<li><code>run-sim.mjs</code>：collector 闭环</li>
+<li><code>run-full.mjs</code>：真实 main/overlay 闭环</li>
+</ul>
+<h3 id="_6">一次回放的输出</h3>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;offer&quot;: [&quot;家园卫士&quot;, &quot;炼狱龙魂&quot;, &quot;山脉龙魂&quot;],
+  &quot;picked&quot;: &quot;炼狱龙魂&quot;,
+  &quot;phase&quot;: &quot;InProgress&quot;
+}
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>录制只有 activePlayer，回放没有敌方五人。</li>
+<li>假 Live 2999 与真实对局冲突。</li>
+<li>fixture 不在前台导致黑帧。</li>
+<li>回放速度/偏移设置错误，错过卡牌窗口。</li>
+<li>用回放结果声称“真实胜率提升”。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>离线回放能证明<strong>链路可复现、识别/决策可回归</strong>；不能替代真实对局效果验证。</p><div class="prevnext-row"><a class="prevnext prev" href="17-skill-library-action-dsl.html">← 17 技能库与 Action DSL</a><a class="prevnext next" href="19-capstone-safe-operation.html">19 Capstone：从建议到安全操作 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

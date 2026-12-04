@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 规划与任务分解 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html" class="active">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="08">08 规划与任务分解</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>复杂任务如何拆成可执行的阶段？</li>
+<li>什么时候该规划，什么时候该静默？</li>
+<li>规划如何避免重复、过期和互相矛盾？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  T[Trigger] --> P[Plan stage]
+  P --> F[Facts]
+  F --> M[Model]
+  M --> V[Validity check]
+  V --> O[Output]
+  O --> D[Next trigger]
+</div>
+<p>规划不是“让模型写一个很长的计划”，而是：</p>
+<ul>
+<li>选阶段</li>
+<li>选事实</li>
+<li>选工具</li>
+<li>选输出</li>
+<li>设定过期条件</li>
+</ul>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>（2022-10）</li>
+<li><a href="https://arxiv.org/abs/2212.04088">LLM-Planner</a>（2022-12）</li>
+<li><a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>（2022-09）</li>
+<li><a href="https://github.com/langchain-ai/langgraph">LangGraph</a>（约 46k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">约 46k</td>
+<td>状态图、节点与条件边</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>多 Agent 任务编排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">约 4.3k</td>
+<td>规划与观察交替</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p><code>tools/dsh-coach-server/lib/lol-coaching-plan.js</code> 用阶段组织计划：</p>
+<ul>
+<li><code>opening</code></li>
+<li><code>purchase</code></li>
+<li><code>death</code></li>
+<li><code>postAugment</code></li>
+<li><code>coordination</code></li>
+<li><code>enemyChange</code></li>
+</ul>
+<p><code>tools/cloud-desktop/auto-coach.mjs</code> 负责：</p>
+<ul>
+<li>触发条件</li>
+<li>优先级</li>
+<li>去重</li>
+<li>validity 过期</li>
+<li>backpressure</li>
+</ul>
+<h3 id="_6">代码片段</h3>
+<pre><code class="language-js">const plan = buildLolCoachingPlan(events, current)
+if (plan.skip) return
+// 选择提示词、调用模型、校验回复、发布
+</code></pre>
+<h3 id="_7">规划陷阱表</h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>后果</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复规划</td>
+<td>一局多套矛盾出装</td>
+<td>记录 prior plan，局面没变则跳过</td>
+</tr>
+<tr>
+<td>规划过期</td>
+<td>建议基于旧状态</td>
+<td>validity 校验</td>
+</tr>
+<tr>
+<td>计划太细</td>
+<td>模型无法执行</td>
+<td>只给阶段目标与约束</td>
+</tr>
+<tr>
+<td>计划太泛</td>
+<td>播报无信息量</td>
+<td>绑定事实和具体目标</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">踩过的坑</h2>
+<ul>
+<li>每次购买都重新规划六件套，导致路线互相矛盾。</li>
+<li>面板已关闭仍继续用旧候选。</li>
+<li>触发频率过高，模型请求排队，建议迟到。</li>
+<li>只发计划不记录状态，无法判断是否重复。</li>
+</ul>
+<h2 id="_9">小结</h2>
+<p>规划的核心是<strong>阶段边界、事实依据、过期机制</strong>，不是计划文本的长度。</p><div class="prevnext-row"><a class="prevnext prev" href="07-memory.html">← 07 记忆</a><a class="prevnext next" href="09-multi-agent.html">09 多 Agent 协作 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

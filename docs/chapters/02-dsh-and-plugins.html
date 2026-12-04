@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 DSH 与插件模型 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html" class="active">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="02-dsh">02 DSH 与插件模型</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>DSH 是什么、不是什么？</li>
+<li>Profile / Bundle / Patch / Host / Client 分别解决什么问题？</li>
+<li>本项目和 DSH 插件是什么关系？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>DSH（DeepSeek Harness）是 Agent 的宿主运行时：</p>
+<ul>
+<li>管理模型、工具、会话、上下文</li>
+<li>加载插件和 Agent preset</li>
+<li>把 Host 能力暴露给 Client UI</li>
+</ul>
+<div class="mermaid">flowchart TB
+  P[Profile] --> B[Bundle]
+  B --> Y[cordis.patch.yml]
+  B --> H[Host: index.js]
+  B --> C[Client: client.js]
+  H --> T[Tools / Commands / Services]
+  C --> U[UI Slots]
+</div>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>作用</th>
+<th>常见误解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profile</td>
+<td>用户配置 + 插件环境</td>
+<td>不是仓库目录</td>
+</tr>
+<tr>
+<td>Bundle</td>
+<td>可安装的插件包</td>
+<td>不是单个 JS 文件</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td>声明插件如何插入配置</td>
+<td>不是 npm script</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>主进程侧能力</td>
+<td>不是 UI</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>浏览器侧 UI</td>
+<td>不是工具实现</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li>[DSH 插件开发文档（本机安装包内）]：<code>dsh-doc</code> 技能的 <code>references/plugin-development.md</code></li>
+<li>[DSH Host plugin / Bundle 文档]：<code>references/host-plugin.md</code></li>
+<li><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a>（约 3.2k star）：真实 DSH 插件仓库</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></td>
+<td style="text-align: right;">约 3.2k</td>
+<td>DSH 插件目录、<code>.dsh/</code>、<code>cordis.patch.yml</code>、skills、docs</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cordiverse/cordis">cordiverse/cordis</a></td>
+<td style="text-align: right;">约 10k</td>
+<td>插件/上下文框架</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>多 Agent 框架与示例组织</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">约 46k</td>
+<td>Agent 图结构、工具节点</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝本身是<strong>独立桌面应用</strong>，不是 DSH 插件包。它的 <code>package.json</code> 依赖 DSH 运行时包：</p>
+<pre><code class="language-json">{
+  &quot;dependencies&quot;: {
+    &quot;@deepseek-ai/dsh-tools&quot;: &quot;0.1.5-rc.2&quot;,
+    &quot;@deepseek-ai/dsh-llm&quot;: &quot;0.1.5-rc.2&quot;,
+    &quot;@deepseek-ai/dsh-session&quot;: &quot;0.1.5-rc.2&quot;
+  }
+}
+</code></pre>
+<p>这意味着：</p>
+<ul>
+<li>金宝可以把 DSH 当运行时/库使用；</li>
+<li>但它的插件层、UI、游戏采集和发布流程都是自己的；</li>
+<li>不应把金宝当成“DSH 插件示例”来读。</li>
+</ul>
+<h3 id="_6">模块关系</h3>
+<div class="mermaid">flowchart LR
+  DSH[DSH runtime packages] --> J[金宝 main.mjs]
+  J --> C[collector]
+  J --> A[Agent]
+  J --> O[overlay]
+</div>
+<h3 id="_7">代码片段</h3>
+<p>依赖层是显式声明的，而不是隐式“全局安装”：</p>
+<pre><code class="language-js">import { createCloudAgent } from './cloud-agent.mjs'
+import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
+</code></pre>
+<h2 id="_8">踩过的坑</h2>
+<ul>
+<li>把“应用”当成“插件”：金宝有独立 main、发布包和升级器，不能按插件方式安装。</li>
+<li>忽略 Profile 隔离：测试插件时污染用户 profile。</li>
+<li>只看安装成功，不看插件行是否启用、新会话是否加载、Client 是否报错。</li>
+<li>不同 DSH 版本的 slot/API 会变化；文档和真实插件仓库必须一起看。</li>
+</ul>
+<h2 id="_9">小结</h2>
+<p>DSH 的核心是 Host/Client 插件模型；本项目的核心是独立桌面 Agent 应用。两者要分清，不要把产品的复杂度误当成插件机制。</p><div class="prevnext-row"><a class="prevnext prev" href="01-what-is-agent.html">← 01 Agent 是什么</a><a class="prevnext next" href="03-first-dsh-plugin.html">03 第一个 DSH 插件 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

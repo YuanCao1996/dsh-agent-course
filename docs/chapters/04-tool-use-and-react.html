@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 工具调用与 ReAct · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html" class="active">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="04-react">04 工具调用与 ReAct</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>Tool 的输入输出契约怎么设计？</li>
+<li>Observation 如何回填给模型？</li>
+<li>为什么工具调用需要终止条件和安全边界？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>Tool 不是“让模型随便写代码”，而是受约束的能力：</p>
+<pre><code class="language-text">name: coach_reply
+description: 提交一条教练回复
+input:  { text: string }
+output: { ok: boolean }
+</code></pre>
+<p>ReAct 循环：</p>
+<div class="mermaid">sequenceDiagram
+  participant M as Model
+  participant H as Harness
+  participant T as Tool
+  M->>H: Thought + Action
+  H->>T: 执行工具
+  T-->>H: Observation
+  H-->>M: 回填 Observation
+</div>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>（2022-10）</li>
+<li><a href="https://arxiv.org/abs/2302.04761">Toolformer</a>（2023-02）</li>
+<li><a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>（2022-09）</li>
+<li><a href="https://github.com/anthropics/claude-cookbooks">anthropics/claude-cookbooks</a>（约 56k star，tool use 目录）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">约 4.3k</td>
+<td>Thought/Action/Observation 结构</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">约 46k</td>
+<td>工具节点、状态图</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>多 Agent 工具调用</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/claude-cookbooks">anthropics/claude-cookbooks</a></td>
+<td style="text-align: right;">约 56k</td>
+<td>tool use / evals / observability 目录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝的工具不是直接暴露“任意鼠标坐标”，而是通过教练服务和结构化事实：</p>
+<h3 id="_6">工具入口</h3>
+<p><code>tools/dsh-coach-server/lib/index.js</code> 中可以看到：</p>
+<ul>
+<li><code>coach_reply</code>：提交一条教练回复</li>
+<li><code>coach_sessions</code>：查询会话</li>
+<li><code>coach_replay</code> / <code>coach_stop_replay</code> / <code>coach_resume_replay</code>：回放控制</li>
+</ul>
+<h3 id="_7">上下文</h3>
+<p><code>tools/cloud-desktop/cloud-agent.mjs</code> 把游戏状态压成 <code>current_match_state</code> / <code>equipment_decision</code> / <code>client_context</code>，而不是把原始日志全部发给模型。</p>
+<h3 id="_8">调度</h3>
+<p><code>tools/cloud-desktop/auto-coach.mjs</code> 负责：</p>
+<ul>
+<li>什么时候触发</li>
+<li>是否已有相同建议</li>
+<li>是否被 backpressure 或预算拒绝</li>
+<li>发布到 <code>coach_broadcasts.jsonl</code></li>
+</ul>
+<h3 id="_9">代码片段</h3>
+<p>工具调用必须有明确的结果和清理：</p>
+<pre><code class="language-js">// 说明性片段：注册资源时返回清理函数
+ctx.effect(() =&gt; {
+  const dispose = registerSomething()
+  return () =&gt; dispose()
+})
+</code></pre>
+<h2 id="_10">踩过的坑</h2>
+<ul>
+<li>工具结果不校验，模型会引用不存在的装备/强化名。</li>
+<li>没有输出预算，超长 prompt 会被网关 413 拒绝。</li>
+<li>播报重复：同一事件触发多次，需要去重和冷却。</li>
+<li>模型不区分“事实”和“候选”，会把候选强化当成已拥有。</li>
+<li>只看模型回复，不看 validity/上下文有效期，会把过期建议播出去。</li>
+</ul>
+<h2 id="_11">小结</h2>
+<p>工具调用不是“给模型更多自由”，而是<strong>更小的动作空间 + 更严格的输入输出契约 + 更明确的终止条件</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="03-first-dsh-plugin.html">← 03 第一个 DSH 插件</a><a class="prevnext next" href="05-game-agent-fixture.html">05 游戏 Agent fixture →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

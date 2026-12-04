@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 34px; font-weight: 700; fill: #f5f7fb; }
+      .subtitle { font-size: 16px; fill: #9fb0c7; }
+      .group { fill: #121d2b; stroke: #2a3c53; stroke-width: 1.5; rx: 18; }
+      .groupTitle { font-size: 19px; font-weight: 700; }
+      .node { fill: #1d2c3f; stroke: #3b5674; stroke-width: 1.3; rx: 12; }
+      .nodeTitle { font-size: 17px; font-weight: 700; fill: #f2f6fb; }
+      .nodeText { font-size: 13px; fill: #a9b9cc; }
+      .arrow { stroke: #5b7898; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #4f6b89; stroke-width: 1.4; stroke-dasharray: 6 6; fill: none; }
+      .tag { font-size: 12px; fill: #8fa3ba; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7898"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#0b1521"/>
+  <text x="56" y="62" class="title">DSH Agent Course · 课程地图</text>
+  <text x="56" y="90" class="subtitle">阅读型课程：概念 → 参考文献 → 开源项目 → 本项目实现 → 踩坑 → 代码/图示/表格</text>
+
+  <!-- Foundation -->
+  <rect x="56" y="128" width="250" height="250" class="group"/>
+  <text x="78" y="162" class="groupTitle" fill="#7ee787">基础</text>
+  <rect x="78" y="184" width="206" height="52" class="node"/>
+  <text x="94" y="208" class="nodeTitle">00 课程地图</text>
+  <text x="94" y="226" class="nodeText">源码阅读方法</text>
+  <rect x="78" y="248" width="206" height="52" class="node"/>
+  <text x="94" y="272" class="nodeTitle">01 Agent 是什么</text>
+  <text x="94" y="290" class="nodeText">循环 / Tool / Context / Memory</text>
+  <rect x="78" y="312" width="206" height="52" class="node"/>
+  <text x="94" y="336" class="nodeTitle">04 工具调用与 ReAct</text>
+  <text x="94" y="354" class="nodeText">Observation / 终止条件</text>
+
+  <!-- DSH plugins -->
+  <rect x="336" y="128" width="250" height="250" class="group"/>
+  <text x="358" y="162" class="groupTitle" fill="#79c0ff">DSH 插件</text>
+  <rect x="358" y="184" width="206" height="52" class="node"/>
+  <text x="374" y="208" class="nodeTitle">02 DSH 与插件模型</text>
+  <text x="374" y="226" class="nodeText">Profile / Bundle / Patch</text>
+  <rect x="358" y="248" width="206" height="52" class="node"/>
+  <text x="374" y="272" class="nodeTitle">03 第一个 DSH 插件</text>
+  <text x="374" y="290" class="nodeText">Host / Client / 安装验证</text>
+  <rect x="358" y="312" width="206" height="52" class="node"/>
+  <text x="374" y="336" class="nodeTitle">13–15 插件进阶</text>
+  <text x="374" y="354" class="nodeText">UI / 配置 / 测试发布</text>
+
+  <!-- Agent depth -->
+  <rect x="616" y="128" width="250" height="250" class="group"/>
+  <text x="638" y="162" class="groupTitle" fill="#d2a8ff">Agent 进阶</text>
+  <rect x="638" y="184" width="206" height="52" class="node"/>
+  <text x="654" y="208" class="nodeTitle">06 上下文工程</text>
+  <text x="654" y="226" class="nodeText">取舍 / 预算 / 结构化</text>
+  <rect x="638" y="248" width="206" height="52" class="node"/>
+  <text x="654" y="272" class="nodeTitle">07 记忆 · 08 规划</text>
+  <text x="654" y="290" class="nodeText">快照 / 阶段 / 去重</text>
+  <rect x="638" y="312" width="206" height="52" class="node"/>
+  <text x="654" y="336" class="nodeTitle">09–12 多 Agent / RAG / 评测 / 安全</text>
+  <text x="654" y="354" class="nodeText">分工 / 知识 / 观测 / 审批</text>
+
+  <!-- Game agent -->
+  <rect x="896" y="128" width="248" height="250" class="group"/>
+  <text x="918" y="162" class="groupTitle" fill="#ffa657">游戏 Agent</text>
+  <rect x="918" y="184" width="204" height="52" class="node"/>
+  <text x="934" y="208" class="nodeTitle">05 fixture</text>
+  <text x="934" y="226" class="nodeText">假 LCU/Live + 可控窗口</text>
+  <rect x="918" y="248" width="204" height="52" class="node"/>
+  <text x="934" y="272" class="nodeTitle">16–18 状态/OCR/回放</text>
+  <text x="934" y="290" class="nodeText">采集 / 识别 / 离线评测</text>
+  <rect x="918" y="312" width="204" height="52" class="node"/>
+  <text x="934" y="336" class="nodeTitle">19 Capstone</text>
+  <text x="934" y="354" class="nodeText">分级 / 安全边界 / 里程碑</text>
+
+  <!-- flow arrows -->
+  <path d="M 306 250 L 336 250" class="arrow"/>
+  <path d="M 586 250 L 616 250" class="arrow"/>
+  <path d="M 866 250 L 896 250" class="arrow"/>
+  <path d="M 181 378 L 181 432" class="arrow"/>
+  <path d="M 461 378 L 461 432" class="arrow"/>
+  <path d="M 741 378 L 741 432" class="arrow"/>
+  <path d="M 1021 378 L 1021 432" class="arrow"/>
+
+  <!-- bottom pipeline -->
+  <rect x="56" y="432" width="1088" height="112" class="group"/>
+  <text x="78" y="466" class="groupTitle" fill="#c9d1d9">推荐阅读主线</text>
+  <text x="78" y="498" class="nodeText">00 课程地图 → 01 Agent 是什么 → 04 ReAct → 06 上下文/07 记忆/08 规划 → 11 评测/12 安全</text>
+  <text x="78" y="522" class="nodeText">DSH 插件：02 模型 → 03 第一个插件 → 13 UI → 14 配置 → 15 测试发布</text>
+
+  <!-- footer -->
+  <rect x="56" y="576" width="1088" height="124" class="group"/>
+  <text x="78" y="610" class="groupTitle" fill="#c9d1d9">每一章的结构</text>
+  <text x="78" y="642" class="nodeText">本章要回答什么 · 概念与问题 · 参考文献 · 高赞开源项目（Star） · 本项目怎么做 · 踩过的坑 · 代码/图示/表格</text>
+  <text x="78" y="670" class="nodeText">课程是阅读型页面：不提供“点击运行”的示例；代码片段只用于解释真实实现。</text>
+  <text x="78" y="698" class="tag">仓库：YuanCao1996/dsh-agent-course　本项目：YuanCao1996/dsh-game-jinbao　License：MIT</text>
+</svg>

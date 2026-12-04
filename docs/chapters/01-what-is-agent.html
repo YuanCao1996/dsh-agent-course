@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 Agent 是什么 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html" class="active">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="01-agent">01 Agent 是什么</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>Agent 和“更长的提示词”有什么区别？</li>
+<li>观察、决策、行动、反馈如何形成闭环？</li>
+<li>Tool、Context、Memory 分别是什么？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>一个 Agent 的核心不是模型大小，而是循环：</p>
+<div class="mermaid">flowchart LR
+  O[Observation] --> D[Decision]
+  D --> A[Action]
+  A --> O2[New Observation]
+  O2 --> D
+</div>
+<p>三个容易混淆的概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>是什么</th>
+<th>不是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool</td>
+<td>可调用的外部能力</td>
+<td>不是模型自己编的结果</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>本轮送给模型的全部信息</td>
+<td>不是永久记忆</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>跨轮持久化的信息</td>
+<td>不是自动等于上下文</td>
+</tr>
+</tbody>
+</table>
+<p>Agent 必须有<strong>终止条件</strong>：信息足够、步数上限、不可恢复错误、人工停止。</p>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>（2022-10）</li>
+<li><a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>（2023-04）</li>
+<li><a href="https://arxiv.org/abs/2401.03568">Agent AI: Surveying the Horizons of Multimodal Interaction</a>（2024-01）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a></td>
+<td style="text-align: right;">约 4.3k</td>
+<td>Thought → Action → Observation 循环</td>
+</tr>
+<tr>
+<td><a href="https://github.com/joonspk-research/generative_agents">joonspk-research/generative_agents</a></td>
+<td style="text-align: right;">约 22k</td>
+<td>记忆流、反思、计划</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">约 7.3k</td>
+<td>LLM 规划 + 技能库 + 自动课程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a></td>
+<td style="text-align: right;">约 82k</td>
+<td>课程化讲解 Agent 构件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>本项目的 Agent 循环不是“聊天框 + 一个 prompt”，而是由多个显式模块组成：</p>
+<div class="mermaid">flowchart TB
+  C[collector.mjs] --> M[game-memory.js]
+  M --> P[lol-coaching-plan.js]
+  P --> A[cloud-agent.mjs / local-agent.mjs]
+  A --> X[auto-coach.mjs]
+  X --> O[overlay-state.mjs]
+</div>
+<h3 id="_6">观察</h3>
+<p><code>collector.mjs</code> 同时读取：</p>
+<ul>
+<li>LCU 客户端接口（游戏阶段、选人、session）</li>
+<li>Live Client API（对局实时数据）</li>
+<li>游戏窗口截图（OCR / 卡牌识别）</li>
+</ul>
+<h3 id="_7">决策</h3>
+<p><code>lol-coaching-plan.js</code> 根据阶段、事件、阵容和已选强化组装提示词；<code>auto-coach.mjs</code> 决定何时请求模型、何时静默。</p>
+<h3 id="_8">行动</h3>
+<p>模型输出被写入广播/悬浮窗，而不是直接变成鼠标动作。当前产品的“行动”仍是<strong>建议</strong>，真实操作被限制在仿真 fixture 内。</p>
+<h3 id="_9">代码片段</h3>
+<p>阶段计划不是写死的字符串，而是结构化 facts + 任务：</p>
+<pre><code class="language-js">const facts = {
+  stage,
+  me,
+  allies,
+  enemies,
+  ownedAugments,
+  recentEvents,
+}
+</code></pre>
+<h3 id="_10">记忆</h3>
+<p><code>game-memory.js</code> 保存对局快照、事件、装备变化、播报历史；它是“跨轮记忆”的主要承载者，而不是把全部历史反复塞进 prompt。</p>
+<h2 id="_11">踩过的坑</h2>
+<ul>
+<li>把<strong>候选强化</strong>当成<strong>已拥有强化</strong>：模型会据此推荐错误出装。修复点是区分 <code>offered</code> 与 <code>owned</code>。</li>
+<li>同英雄重名时，把队友的强化算到自己头上；需要按玩家身份而不是英雄名归属。</li>
+<li><code>context</code> 越长越好是错觉：Prompt 有预算上限，超限会被网关拒绝。</li>
+<li>没有终止条件时，Agent 会在同一状态反复请求模型，产生重复播报。</li>
+</ul>
+<h2 id="_12">小结</h2>
+<p>Agent 的关键是<strong>闭环 + 明确的工具/记忆边界 + 可验证的终止条件</strong>，而不是把一切塞进 prompt。</p><div class="prevnext-row"><a class="prevnext prev" href="00-course-map.html">← 00 课程地图与源码阅读方法</a><a class="prevnext next" href="02-dsh-and-plugins.html">02 DSH 与插件模型 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

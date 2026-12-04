@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 上下文工程 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html" class="active">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="06">06 上下文工程</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>上下文里到底该放什么、不该放什么？</li>
+<li>结构化上下文和“把日志全塞进去”有什么区别？</li>
+<li>超长上下文为什么会被拒绝或变慢？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是<strong>取舍</strong>：</p>
+<div class="mermaid">flowchart LR
+  S[State] --> C[Compact facts]
+  E[Events] --> W[Window]
+  K[Knowledge] --> R[Retrieved rows]
+  C --> P[Prompt]
+  W --> P
+  R --> P
+  P --> M[Model]
+</div>
+<p>常见组成：</p>
+<table>
+<thead>
+<tr>
+<th>组成</th>
+<th>放什么</th>
+<th>不放什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统提示</td>
+<td>角色、规则、边界</td>
+<td>具体对局流水账</td>
+</tr>
+<tr>
+<td>当前事实</td>
+<td>英雄、装备、强化、敌人</td>
+<td>全部历史日志</td>
+</tr>
+<tr>
+<td>事件窗口</td>
+<td>最近关键事件</td>
+<td>所有击杀/购买</td>
+</tr>
+<tr>
+<td>知识</td>
+<td>与当前问题相关的资料</td>
+<td>整本攻略</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>（2023-07）</li>
+<li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star，事实 2024/2025）</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>（2024-12）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></td>
+<td style="text-align: right;">约 28k</td>
+<td>把上下文、工具、人类审批拆成工程原则</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td style="text-align: right;">约 46k</td>
+<td>状态图与上下文传递</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a></td>
+<td style="text-align: right;">约 82k</td>
+<td>context engineering 课程章节</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p><code>tools/cloud-desktop/cloud-agent.mjs</code> 不是把原始日志发出去，而是构造：</p>
+<ul>
+<li><code>current_match_state</code></li>
+<li><code>equipment_decision</code></li>
+<li><code>client_context</code></li>
+<li><code>facts</code></li>
+</ul>
+<p><code>tools/dsh-coach-server/lib/lol-coaching-plan.js</code> 再把事实压成 <code>compact</code>：</p>
+<pre><code class="language-js">const compact = {
+  ...facts,
+  recentEvents: (facts.recentEvents ?? []).slice(-6),
+  triggeringObservations: (facts.triggeringObservations ?? []).slice(-3),
+  enemies: (facts.enemies ?? []).slice(0, 5),
+}
+</code></pre>
+<h3 id="_6">上下文预算</h3>
+<p><code>auto-coach.mjs</code> 使用 <code>fitPromptBudget</code> 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。</p>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>把所有对局日志塞进 prompt：延迟上升，关键事实被淹没。</li>
+<li>候选强化和已拥有强化没分开：模型会误判。</li>
+<li>敌方装备缺失时，模型容易编造威胁；应显式标记“未知”。</li>
+<li>只做长度裁剪不做字段裁剪：保留了很多无关事件，仍会超限。</li>
+<li>上下文变化后继续使用旧回复：需要 validity 校验。</li>
+</ul>
+<h2 id="_8">代码/表格</h2>
+<table>
+<thead>
+<tr>
+<th>上下文层</th>
+<th>本项目的载体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本轮事实</td>
+<td><code>current_match_state</code></td>
+</tr>
+<tr>
+<td>出装事实</td>
+<td><code>equipment_decision</code></td>
+</tr>
+<tr>
+<td>历史事件</td>
+<td><code>game-memory.js</code> + event window</td>
+</tr>
+<tr>
+<td>知识</td>
+<td>本地知识快照 + 搜索工具</td>
+</tr>
+<tr>
+<td>规则</td>
+<td>系统提示 + 阶段任务</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">小结</h2>
+<p>上下文工程不是“更长”，而是<strong>更相关、更结构化、更可验证</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="05-game-agent-fixture.html">← 05 游戏 Agent fixture</a><a class="prevnext next" href="07-memory.html">07 记忆 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

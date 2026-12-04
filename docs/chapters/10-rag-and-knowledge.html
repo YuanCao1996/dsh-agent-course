@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 RAG 与知识库 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html" class="active">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="10-rag">10 RAG 与知识库</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>游戏 Agent 需要什么样的知识库？</li>
+<li>检索结果如何进入上下文？</li>
+<li>为什么“知识库里有”不等于“模型会用”？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart LR
+  Q[Question/Facts] --> R[Retriever]
+  R --> K[Knowledge rows]
+  K --> C[Context]
+  C --> M[Model]
+</div>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>例子</th>
+<th>更新频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英雄/装备/强化基础数据</td>
+<td>属性、效果、名称</td>
+<td>版本更新</td>
+</tr>
+<tr>
+<td>胜率/排名</td>
+<td>英雄、强化、组合</td>
+<td>定期</td>
+</tr>
+<tr>
+<td>对局事实</td>
+<td>当前装备、候选</td>
+<td>实时</td>
+</tr>
+<tr>
+<td>攻略/经验</td>
+<td>打法、克制</td>
+<td>版本相关</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>（2020-05）</li>
+<li><a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>（2024-04）</li>
+<li><a href="https://github.com/langchain-ai/langchain">LangChain</a>（约 150k star）、<a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a>（约 37k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langchain">langchain-ai/langchain</a></td>
+<td style="text-align: right;">约 150k</td>
+<td>检索、工具、链式编排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/graphrag">microsoft/graphrag</a></td>
+<td style="text-align: right;">约 37k</td>
+<td>图结构知识检索</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/MineDojo">MineDojo/MineDojo</a></td>
+<td style="text-align: right;">约 2,286</td>
+<td>游戏知识/任务数据组织</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝的知识层包含：</p>
+<ul>
+<li><code>tools/lol-companion/augment-names.json</code> / <code>augment-effects.json</code></li>
+<li><code>tools/lol-companion/item-names.json</code></li>
+<li><code>tools/lol-companion/champion-kits.json</code></li>
+<li><code>tools/dsh-onboarding/aram-ranking-snapshot.json</code></li>
+<li>云端知识/攻略检索工具</li>
+</ul>
+<p><code>tools/dsh-coach-server/lib/index.js</code> 提供搜索工具；<code>cloud-agent.mjs</code> 把检索结果压进上下文。</p>
+<h3 id="_6">代码片段</h3>
+<pre><code class="language-js">const result = await search({ game: 'lol', query: champion, filter: { _type: 'augments' } })
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>词表缺失：新强化名不在名单里，被当成未知。</li>
+<li>名称形近字：OCR 或模型改写导致匹配失败。</li>
+<li>检索结果太旧：版本更新后仍用旧胜率。</li>
+<li>检索结果太长：挤占上下文预算。</li>
+<li>只信检索、不做事实校验：错误描述被播出去。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>RAG 的关键是<strong>数据版本、名称校验、结果裁剪</strong>；不是“接一个向量库”就结束。</p><div class="prevnext-row"><a class="prevnext prev" href="09-multi-agent.html">← 09 多 Agent 协作</a><a class="prevnext next" href="11-evaluation-observability.html">11 评测、回归与可观测性 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

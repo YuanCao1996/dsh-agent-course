@@ -1,0 +1,11 @@
+# DSH Agent Course
+
+Chinese reading course for agent development and DeepSeek Harness (DSH) plugins.
+No runnable examples, exercises, or self-tests; chapters contain references,
+open-source projects, project implementation notes, pitfalls, code snippets and tables.
+
+- README: README.md
+- Learning paths: learning-paths.md
+- Chapters: course/
+- Glossary: glossary.md
+- Security boundary: SECURITY.md

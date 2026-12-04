@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 评测、回归与可观测性 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html" class="active">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="11">11 评测、回归与可观测性</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>Agent 的效果怎么量化？</li>
+<li>单元测试、真实截图回归、离线回放分别测什么？</li>
+<li>出问题时如何定位是数据、模型还是 UI？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart TB
+  U[Unit tests] --> R[Regression]
+  R --> S[Screenshot tests]
+  S --> O[Offline replay]
+  O --> M[Metrics]
+  M --> F[Fix]
+</div>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>测什么</th>
+<th>不测什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单元测试</td>
+<td>纯函数、解析、状态投影</td>
+<td>真实画面</td>
+</tr>
+<tr>
+<td>回归测试</td>
+<td>关键路径不退化</td>
+<td>模型质量</td>
+</tr>
+<tr>
+<td>截图回归</td>
+<td>OCR/UI/采集</td>
+<td>决策正确性</td>
+</tr>
+<tr>
+<td>离线回放</td>
+<td>整条链路可复现</td>
+<td>真实对局胜率</td>
+</tr>
+<tr>
+<td>线上观测</td>
+<td>延迟、失败、成本</td>
+<td>未定义指标</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://github.com/openai/evals">OpenAI Evals</a>（约 20k star）</li>
+<li><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a>（约 15k star）</li>
+<li><a href="https://github.com/langfuse/langfuse">Langfuse</a>（约 38k star）</li>
+<li><a href="https://arxiv.org/abs/2308.03688">AgentBench</a>（2023-08）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/evals">openai/evals</a></td>
+<td style="text-align: right;">约 20k</td>
+<td>评测注册与运行框架</td>
+</tr>
+<tr>
+<td><a href="https://github.com/EleutherAI/lm-evaluation-harness">EleutherAI/lm-evaluation-harness</a></td>
+<td style="text-align: right;">约 15k</td>
+<td>标准化模型评测</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langfuse/langfuse">langfuse/langfuse</a></td>
+<td style="text-align: right;">约 38k</td>
+<td>Trace、成本、延迟观测</td>
+</tr>
+<tr>
+<td><a href="https://github.com/THUDM/AgentBench">THUDM/AgentBench</a></td>
+<td style="text-align: right;">约 3.8k</td>
+<td>多环境 Agent 评测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<ul>
+<li><code>tools/dsh-coach-server/lib/eval-capture.js</code>：评测数据捕获</li>
+<li><code>tools/dsh-onboarding/overlay-state.mjs</code>：视图断言</li>
+<li><code>tools/cloud-desktop/tests/</code>：Node 测试</li>
+<li><code>tools/lol-companion/tests/screenshot-regression.ps1</code>：截图回归</li>
+<li><code>logs/coach-timeline.jsonl</code> / <code>agent-activity.jsonl</code>：运行时观测</li>
+</ul>
+<h3 id="_6">本项目测试命令</h3>
+<pre><code class="language-bash">npm run test:regression
+npm run test:screens
+</code></pre>
+<blockquote>
+<p>这些是项目自身的测试命令，不是本课程的“可运行示例”。</p>
+</blockquote>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>只跑单元测试就声称“真实功能通过”。</li>
+<li>截图回归没有覆盖负样本/异常窗口。</li>
+<li>只记录成功，不记录失败原因和上下文。</li>
+<li>指标只看模型延迟，不看用户是否看到播报。</li>
+<li>没有固定 fixture，结果无法复现。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>评测要分层：<strong>函数正确、链路可复现、画面可回归、线上可观测</strong>。任何一层缺失，结论都不可靠。</p><div class="prevnext-row"><a class="prevnext prev" href="10-rag-and-knowledge.html">← 10 RAG 与知识库</a><a class="prevnext next" href="12-safety-and-human-approval.html">12 安全与人工审批 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 游戏 Agent fixture · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html" class="active">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="05-agent-fixture">05 游戏 Agent fixture</h1>
+<blockquote>
+<p>安全边界：本章只讨论 <strong>fixture + 假 LCU/Live API</strong>，不连接真实客户端。</p>
+</blockquote>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>游戏 Agent 的观察、决策、执行闭环是什么？</li>
+<li>为什么要先做仿真，而不是直接接真实客户端？</li>
+<li>本项目如何从对局数据走到建议？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<p>真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。<br />
+更安全的路线是：</p>
+<div class="mermaid">flowchart LR
+  R[真实录像] --> F[假 LCU/Live]
+  F --> W[可控游戏窗口 fixture]
+  W --> P[真实产品逻辑]
+  P --> E[离线评测]
+</div>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
+<li><a href="https://arxiv.org/abs/2403.03186">Cradle</a>（2024-03）</li>
+<li><a href="https://arxiv.org/abs/2311.05997">JARVIS-1</a>（2023-11）</li>
+<li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
+<li><a href="https://arxiv.org/abs/2206.08853">MineDojo</a>（2022-06）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MineDojo/Voyager">MineDojo/Voyager</a></td>
+<td style="text-align: right;">约 7.3k</td>
+<td>技能库、自动课程、记忆</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BAAI-Agents/Cradle">BAAI-Agents/Cradle</a></td>
+<td style="text-align: right;">约 2.6k</td>
+<td>截图-键鼠-反思闭环</td>
+</tr>
+<tr>
+<td><a href="https://github.com/CraftJarvis/JARVIS-1">CraftJarvis/JARVIS-1</a></td>
+<td style="text-align: right;">约 417</td>
+<td>多模态记忆、开放世界任务</td>
+</tr>
+<tr>
+<td><a href="https://github.com/answers111/LOLPlay">answers111/LOLPlay</a></td>
+<td style="text-align: right;">约 15</td>
+<td>LoL 任务定义、成功判定、评测</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MineDojo/MineDojo">MineDojo/MineDojo</a></td>
+<td style="text-align: right;">约 2,286</td>
+<td>开放世界 Agent 评测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<h3 id="_6">数据采集</h3>
+<p><code>tools/lol-companion/collector.mjs</code> 采集：</p>
+<ul>
+<li>LCU 游戏阶段 / 选人 / 对局 session</li>
+<li>Live Client API 对局数据</li>
+<li>游戏窗口截图（OCR/卡牌识别）</li>
+</ul>
+<h3 id="_7">对局记忆</h3>
+<p><code>tools/dsh-coach-server/lib/game-memory.js</code> 将采集结果保存为快照，供 Agent 使用：</p>
+<pre><code class="language-text">state / events / items / augments / broadcasts
+</code></pre>
+<h3 id="_8">阶段任务</h3>
+<p><code>tools/dsh-coach-server/lib/lol-coaching-plan.js</code> 根据阶段生成任务：</p>
+<ul>
+<li>opening</li>
+<li>purchase</li>
+<li>death</li>
+<li>postAugment</li>
+<li>coordination</li>
+<li>enemyChange</li>
+</ul>
+<h3 id="_9">输出</h3>
+<p><code>tools/dsh-onboarding/overlay-state.mjs</code> 把 Agent 结果投影成悬浮窗视图，包括：</p>
+<ul>
+<li>推荐装备</li>
+<li>强化排名</li>
+<li>教练播报</li>
+<li>阵容/胜率信息</li>
+</ul>
+<h3 id="_10">仿真环境（开发用）</h3>
+<p>本项目配套的仿真环境在仓库外（<code>.tmp/jinbao-sim</code>）：</p>
+<pre><code class="language-text">record-match.mjs     录制真实对局
+fake-client.mjs      假 LCU + 假 Live
+fixture.exe          可控游戏窗口
+run-sim.mjs          假客户端 + fixture + 真实 collector
+run-full.mjs         假客户端 + fixture + 真实 main/overlay
+</code></pre>
+<p>这些工具只做本地开发调试，不进产品包，也不操作真实客户端。</p>
+<h2 id="_11">踩过的坑</h2>
+<ul>
+<li>自定义/人机局的 Live <code>allPlayers</code> 可能只有本人，导致回放没有敌方数据。</li>
+<li>假 Live 占用 2999，与真实对局冲突；仿真前必须关闭真实客户端。</li>
+<li>游戏窗口必须保持前台，否则截图和 OCR 会抓到别的窗口。</li>
+<li>录制画面里的原有 hover/选中动画会干扰 <code>card-watch</code>，需要冻结帧或高亮隔离。</li>
+<li>悬浮窗脚本有语法/编码问题时，页面看起来“没效果”，实际是解析失败。</li>
+<li>只做仿真不等于真实可用；仿真验证的是接口、时序和回归，不是真实对局胜率。</li>
+</ul>
+<h2 id="_12">小结</h2>
+<p>游戏 Agent 的难点不是“让模型说一句建议”，而是<strong>稳定的数据采集 + 可复现的仿真 + 可验证的动作/评测闭环</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="04-tool-use-and-react.html">← 04 工具调用与 ReAct</a><a class="prevnext next" href="06-context-engineering.html">06 上下文工程 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

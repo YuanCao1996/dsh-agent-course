@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 多 Agent 协作 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="../index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="../index.html">课程首页</a><a href="../course.html">课程总览</a><a href="../learning-paths.html">学习路径</a><a href="../glossary.html">术语表</a><a href="../chapter-template.html">章节模板</a><a href="../chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="../chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="../chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="../chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="../chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="../chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="../chapters/06-context-engineering.html">06 上下文工程</a><a href="../chapters/07-memory.html">07 记忆</a><a href="../chapters/08-planning.html">08 规划与任务分解</a><a href="../chapters/09-multi-agent.html" class="active">09 多 Agent 协作</a><a href="../chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="../chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="../chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="../chapters/13-plugin-ui.html">13 插件 UI</a><a href="../chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="../chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="../chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="../chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="../chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="../chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="../security.html">安全边界</a><a href="../contributing.html">贡献指南</a><a href="../changelog.html">更新记录</a></nav><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div>
+<article class="markdown">
+<h1 id="09-agent">09 多 Agent 协作</h1>
+<h2 id="_1">本章要回答什么</h2>
+<ul>
+<li>多 Agent 什么时候值得用？</li>
+<li>主 Agent、观察 Agent、执行 Agent 如何分工？</li>
+<li>多 Agent 的成本和一致性风险是什么？</li>
+</ul>
+<h2 id="_2">概念与问题</h2>
+<div class="mermaid">flowchart TB
+  R[Router] --> O[Observer]
+  R --> C[Coach]
+  R --> E[Executor]
+  O --> M[Shared memory]
+  C --> M
+  E --> M
+</div>
+<p>常见模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适合</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主从</td>
+<td>一个规划者 + 多个执行者</td>
+<td>主 Agent 成瓶颈</td>
+</tr>
+<tr>
+<td>分工</td>
+<td>观察/规划/执行分离</td>
+<td>上下文不一致</td>
+</tr>
+<tr>
+<td>辩论</td>
+<td>多方案评估</td>
+<td>成本高、收敛慢</td>
+</tr>
+<tr>
+<td>团队</td>
+<td>长期协作任务</td>
+<td>通信与状态复杂</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">参考文献</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2308.08155">AutoGen</a>（2023-08）</li>
+<li><a href="https://arxiv.org/abs/2303.17760">CAMEL: Communicative Agents for Software Development</a>（2023-03）</li>
+<li><a href="https://github.com/NanmiCoder/dsh-agent-teams">DSH Agent Teams</a>（约 3.2k star）</li>
+</ul>
+<h2 id="_4">高赞开源项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">Star</th>
+<th>可借鉴点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">microsoft/autogen</a></td>
+<td style="text-align: right;">约 62k</td>
+<td>多 Agent 对话与工具编排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/camel-ai/camel">camel-ai/camel</a></td>
+<td style="text-align: right;">约 18k</td>
+<td>角色分工与协作协议</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a></td>
+<td style="text-align: right;">约 3.2k</td>
+<td>DSH 多 Agent 插件实践</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">本项目怎么做</h2>
+<p>金宝目前更接近<strong>单主 Agent + 多个专用任务</strong>，不是完整的多 Agent 团队：</p>
+<ul>
+<li><code>cloud-agent.mjs</code>：云端 Agent 上下文</li>
+<li><code>local-agent.mjs</code>：本地模型 Agent</li>
+<li><code>audience-task-agent.mjs</code>：观众任务</li>
+<li><code>agent-activity</code>：过程展示与活动记录</li>
+<li><code>auto-coach.mjs</code>：主教练调度</li>
+</ul>
+<h3 id="_6">可以怎么拆</h3>
+<pre><code class="language-text">观察 Agent：采集 + 识别
+教练 Agent：出建议
+执行 Agent：仅 fixture 内执行
+评审 Agent：离线评估
+</code></pre>
+<h2 id="_7">踩过的坑</h2>
+<ul>
+<li>多个 Agent 同时写同一份状态，互相覆盖。</li>
+<li>共享上下文没有版本号，读到旧状态。</li>
+<li>每个 Agent 都调用模型，成本线性上升。</li>
+<li>没有停止条件，Agent 之间互相触发。</li>
+<li>为了“多 Agent”而多 Agent，简单任务反而更慢。</li>
+</ul>
+<h2 id="_8">小结</h2>
+<p>多 Agent 的价值是<strong>职责隔离与并行</strong>，不是数量。先证明单 Agent 的瓶颈，再拆团队。</p><div class="prevnext-row"><a class="prevnext prev" href="08-planning.html">← 08 规划与任务分解</a><a class="prevnext next" href="10-rag-and-knowledge.html">10 RAG 与知识库 →</a></div>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
