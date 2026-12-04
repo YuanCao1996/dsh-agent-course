@@ -98,3 +98,32 @@ export function apply(ctx, config) {
 ## 下一步
 
 [04 工具调用与 ReAct](../04-tool-use-and-react/README.md)
+
+
+## 完整可安装示例
+
+本仓库已经提供：
+
+```text
+examples/dsh-hello-plugin/
+├── package.json
+├── cordis.patch.yml
+├── index.js
+├── client.js
+├── locale/en.json
+├── locale/zh.json
+├── docs/DETAIL.md
+└── icon.svg
+```
+
+它会在输入框下方显示一个 `Hello DSH` 徽章。
+
+安装：
+
+1. 打开 DSH 的 **Plugins**；
+2. **Add plugin**；
+3. 选择 `examples/dsh-hello-plugin`；
+4. 启用 **Hello DSH badge**；
+5. 新建会话，查看输入框下方。
+
+如果安装成功但看不到徽章，先看插件诊断；不同 DSH 版本的 slot 可能变化。

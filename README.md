@@ -32,7 +32,7 @@
 | [00 环境与学习地图](course/00-setup/README.md) | 安装、克隆、跑通示例 | 20 分钟 | 完成 |
 | [01 Agent 是什么](course/01-what-is-agent/README.md) | 观察-思考-行动循环 | 30 分钟 | 完成 |
 | [02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) | Profile、Bundle、Patch、Host/Client | 30 分钟 | 完成 |
-| [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md) | 最小插件骨架与安装验证 | 45 分钟 | 完成 |
+| [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md) | 完整可安装插件示例与验证 | 45 分钟 | 完成 |
 | [04 工具调用与 ReAct](course/04-tool-use-and-react/README.md) | Tool schema、Observation、终止条件 | 45 分钟 | 完成 |
 | [05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) | 假 LCU/Live、fixture、安全边界 | 60 分钟 | 骨架 |
 

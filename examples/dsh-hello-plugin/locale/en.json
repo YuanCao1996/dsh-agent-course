@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Hello DSH badge",
+    "description": "Shows a small Hello DSH badge under the composer.",
+    "detail": "docs/DETAIL.md"
+  }
+}
