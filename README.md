@@ -4,6 +4,9 @@
 > 面向：Agent 初学者、大学生、游戏玩家、DSH 插件开发者。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Chapters](https://img.shields.io/badge/chapters-20-blue)](course/README.md)
+
+![DSH Agent Course 课程地图](assets/architecture/course-map.svg)
 
 ## 先说明
 
@@ -50,6 +53,18 @@
 **https://github.com/YuanCao1996/dsh-game-jinbao**
 
 它是独立桌面应用，不是 DSH 插件包；DSH 相关包主要作为运行时/依赖使用。课程会明确区分 DSH 通用插件机制与金宝自己的 Agent/数据/悬浮窗实现。
+
+### 项目数据流
+
+![金宝 Agent 与仿真数据流](assets/architecture/project-dataflow.svg)
+
+### 离线回放截图
+
+下面是用真实对局录像 + fixture + 假 LCU/Live 回放时截取的悬浮窗效果。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
+
+![真实对局回放：悬浮窗与六件推荐](assets/screenshots/real-match-overlay.jpg)
+
+![真实对局回放全屏](assets/screenshots/real-match-replay.jpg)
 
 ## 参考与灵感
 
