@@ -97,6 +97,7 @@ def sidebar(prefix, active=None):
         ("references-projects.html", "高赞项目索引"),
         ("dsh-compatibility.html", "DSH 兼容矩阵"),
         ("prompt-injection-security.html", "Prompt Injection 与数据安全"),
+        ("media.html", "视频导读"),
         ("chapter-template.html", "章节模板"),
     ]
     links += [("chapters/" + c["slug"] + ".html", c["title"]) for c in chapters]
@@ -211,6 +212,7 @@ simple = [
     ("references-projects", "高赞项目索引", "references/projects.md"),
     ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
     ("prompt-injection-security", "Prompt Injection 与数据安全", "appendices/prompt-injection-security.md"),
+    ("media", "视频与 GIF 导读", "media.md"),
 ]
 for slug, title, rel in simple:
     path = os.path.join(ROOT, rel)

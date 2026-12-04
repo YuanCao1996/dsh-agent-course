@@ -11,6 +11,10 @@
 
 > **在线阅读：** https://yuancao1996.github.io/dsh-agent-course/
 
+[![课程导读](assets/media/course-intro.gif)](https://yuancao1996.github.io/dsh-agent-course/media.html)
+
+> 24 秒视频/GIF 导读：[课程导读](https://yuancao1996.github.io/dsh-agent-course/media.html)
+
 ![DSH Agent Course 课程地图](assets/architecture/course-map.svg)
 
 ## 先说明

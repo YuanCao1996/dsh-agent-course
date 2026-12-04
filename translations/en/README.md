@@ -5,6 +5,10 @@
 
 [中文版](../../README.md) · [GitHub](https://github.com/YuanCao1996/dsh-agent-course) · [Online course](https://yuancao1996.github.io/dsh-agent-course/)
 
+[![Course overview](../assets/media/course-intro.gif)](https://yuancao1996.github.io/dsh-agent-course/en/media.html)
+
+> 24-second video/GIF overview: [Watch the overview](https://yuancao1996.github.io/dsh-agent-course/en/media.html)
+
 ## About this edition
 
 This is the English edition of the Chinese course. It is a **reading course**:
