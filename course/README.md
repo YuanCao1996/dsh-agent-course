@@ -1,8 +1,8 @@
 # 课程目录
 
-## 已就绪
+## 已完成
 
-- [00 环境与学习地图](00-setup/README.md)
+- [00 课程地图与源码阅读方法](00-course-map/README.md)
 - [01 Agent 是什么](01-what-is-agent/README.md)
 - [02 DSH 与插件模型](02-dsh-and-plugins/README.md)
 - [03 第一个 DSH 插件](03-first-dsh-plugin/README.md)

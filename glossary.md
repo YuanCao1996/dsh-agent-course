@@ -17,3 +17,5 @@
 | Patch | `cordis.patch.yml`，声明插件如何插入 DSH 配置 |
 | Fixture | 可控仿真环境，例如假游戏窗口 + 假 API |
 | Action DSL | 受限、可校验的动作描述，避免模型直接输出任意操作 |
+| LCU | League Client Update API，英雄联盟客户端本地接口 |
+| Live Client API | 对局中本地数据接口，默认端口 2999 |

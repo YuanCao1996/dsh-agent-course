@@ -1,77 +1,103 @@
 # 01 Agent 是什么
 
-## 本章目标
+## 本章要回答什么
 
-- 用一句话解释 Agent
-- 理解「观察 → 思考 → 行动 → 观察」循环
-- 知道 Tool、Context、Memory 的区别
+- Agent 和“更长的提示词”有什么区别？
+- 观察、决策、行动、反馈如何形成闭环？
+- Tool、Context、Memory 分别是什么？
 
-## 前置要求
+## 概念与问题
 
-完成 [00 环境与学习地图](../00-setup/README.md)。
+一个 Agent 的核心不是模型大小，而是循环：
 
-## 概念
-
-一个 Agent 不是“更长的提示词”，而是一个循环：
-
-```text
-观察 Observation
-  ↓
-思考 Decision
-  ↓
-行动 Action
-  ↓
-观察结果 Observation
-  ↓
-继续或停止
+```mermaid
+flowchart LR
+  O[Observation] --> D[Decision]
+  D --> A[Action]
+  A --> O2[New Observation]
+  O2 --> D
 ```
 
-### 三个关键区别
+三个容易混淆的概念：
 
 | 概念 | 是什么 | 不是什么 |
 |---|---|---|
-| Tool | Agent 可调用的外部能力 | 不是模型自己编出来的结果 |
+| Tool | 可调用的外部能力 | 不是模型自己编的结果 |
 | Context | 本轮送给模型的全部信息 | 不是永久记忆 |
-| Memory | 跨轮保存的信息 | 不是自动等于上下文 |
+| Memory | 跨轮持久化的信息 | 不是自动等于上下文 |
 
-### 什么时候停止
+Agent 必须有**终止条件**：信息足够、步数上限、不可恢复错误、人工停止。
 
-Agent 必须有终止条件：
+## 参考文献
 
-- 得到足够信息
-- 达到最大步数
-- 工具返回不可恢复错误
-- 人工要求停止
+- [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)（2022-10）
+- [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)（2023-04）
+- [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568)（2024-01）
 
-## 可运行示例
+## 高赞开源项目
 
-```bash
-node examples/hello-agent/index.mjs
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [ysymyth/ReAct](https://github.com/ysymyth/ReAct) | 约 4.3k | Thought → Action → Observation 循环 |
+| [joonspk-research/generative_agents](https://github.com/joonspk-research/generative_agents) | 约 22k | 记忆流、反思、计划 |
+| [MineDojo/Voyager](https://github.com/MineDojo/Voyager) | 约 7.3k | LLM 规划 + 技能库 + 自动课程 |
+| [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | 约 82k | 课程化讲解 Agent 构件 |
+
+## 本项目怎么做
+
+本项目的 Agent 循环不是“聊天框 + 一个 prompt”，而是由多个显式模块组成：
+
+```mermaid
+flowchart TB
+  C[collector.mjs] --> M[game-memory.js]
+  M --> P[lol-coaching-plan.js]
+  P --> A[cloud-agent.mjs / local-agent.mjs]
+  A --> X[auto-coach.mjs]
+  X --> O[overlay-state.mjs]
 ```
 
-示例实现了一个确定性的 Agent 循环：
+### 观察
 
-- 目标：计算 2 + 3
-- 计划：调用 `add`
-- 工具返回：`{"result":5}`
-- 最终回答：5
+`collector.mjs` 同时读取：
 
-它不调用大模型，目的是让你看清循环本身。
+- LCU 客户端接口（游戏阶段、选人、session）
+- Live Client API（对局实时数据）
+- 游戏窗口截图（OCR / 卡牌识别）
 
-## 动手练习
+### 决策
 
-在 `examples/hello-agent/index.mjs` 中：
+`lol-coaching-plan.js` 根据阶段、事件、阵容和已选强化组装提示词；`auto-coach.mjs` 决定何时请求模型、何时静默。
 
-1. 新增一个 `multiply` 工具；
-2. 把目标改成「计算 2 + 3，再乘以 4」；
-3. 观察 Agent 是否需要两轮工具调用。
+### 行动
 
-## 自测
+模型输出被写入广播/悬浮窗，而不是直接变成鼠标动作。当前产品的“行动”仍是**建议**，真实操作被限制在仿真 fixture 内。
 
-- [ ] 我能画出 Agent 循环
-- [ ] 我能解释 Tool 和 Memory 的区别
-- [ ] 我知道 Agent 为什么需要终止条件
+### 代码片段
 
-## 下一步
+阶段计划不是写死的字符串，而是结构化 facts + 任务：
 
-[02 DSH 与插件模型](../02-dsh-and-plugins/README.md)
+```js
+const facts = {
+  stage,
+  me,
+  allies,
+  enemies,
+  ownedAugments,
+  recentEvents,
+}
+```
+
+### 记忆
+
+`game-memory.js` 保存对局快照、事件、装备变化、播报历史；它是“跨轮记忆”的主要承载者，而不是把全部历史反复塞进 prompt。
+
+## 踩过的坑
+
+- 把**候选强化**当成**已拥有强化**：模型会据此推荐错误出装。修复点是区分 `offered` 与 `owned`。
+- 同英雄重名时，把队友的强化算到自己头上；需要按玩家身份而不是英雄名归属。
+- `context` 越长越好是错觉：Prompt 有预算上限，超限会被网关拒绝。
+- 没有终止条件时，Agent 会在同一状态反复请求模型，产生重复播报。
+
+## 小结
+
+Agent 的关键是**闭环 + 明确的工具/记忆边界 + 可验证的终止条件**，而不是把一切塞进 prompt。

@@ -1,0 +1,98 @@
+# 00 课程地图与源码阅读方法
+
+## 本章要回答什么
+
+- 这门课怎么读，为什么不做“可运行示例”
+- 本项目由哪些模块组成
+- 怎么对照源码读 Agent 课程
+
+## 概念与问题
+
+这是阅读型课程，页面不能执行代码。课程的目标不是“点一下跑起来”，而是建立可迁移的理解：
+
+```text
+概念 → 参考文献 → 开源实现 → 本项目实现 → 踩坑 → 自己动手写
+```
+
+每章都按固定结构写：
+
+- 本章要回答什么
+- 概念与图示
+- 参考文献
+- 高赞开源项目
+- 本项目怎么做
+- 踩过的坑
+- 代码片段与表格
+
+## 参考文献
+
+- [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568)（2024-01）
+- [A Survey on LLM-based Autonomous Agents](https://arxiv.org/abs/2308.11432)（2023-08）
+- [The Rise and Potential of Large Language Model Based Agents](https://arxiv.org/abs/2309.07864)（2023-09）
+- [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners)（约 82k star）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | 约 125k | 编号课程、每章固定结构、翻译目录 |
+| [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | 约 82k | Agent 课程主线：工具、规划、多 Agent、生产化 |
+| [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents) | 约 25k | 章节索引表、示例目录组织 |
+| [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents) | 约 28k | 把工程原则单独成篇 |
+
+## 本项目怎么做
+
+本项目是独立桌面应用：
+
+**https://github.com/YuanCao1996/dsh-game-jinbao**
+
+它不是 DSH 插件包，但依赖 DSH 的运行时/工具包，并在自己的进程里组织 Agent、游戏数据、悬浮窗和发布。
+
+关键目录：
+
+| 路径 | 作用 |
+|---|---|
+| `tools/cloud-desktop/main.mjs` | 桌面主进程入口，启动 collector、coach、overlay、server |
+| `tools/cloud-desktop/auto-coach.mjs` | 自动教练调度与播报发布 |
+| `tools/cloud-desktop/cloud-agent.mjs` | 云端 Agent 上下文构建 |
+| `tools/cloud-desktop/local-agent.mjs` | 本地模型 Agent |
+| `tools/lol-companion/collector.mjs` | LCU / Live 数据采集 |
+| `tools/dsh-coach-server/lib/game-memory.js` | 对局记忆与上下文快照 |
+| `tools/dsh-coach-server/lib/lol-coaching-plan.js` | 阶段任务与提示词 |
+| `tools/dsh-onboarding/overlay-state.mjs` | 悬浮窗状态投影 |
+| `tools/dsh-coach-server/lib/index.js` | 教练工具与 HTTP/SSE 服务 |
+
+### 源码阅读顺序
+
+```text
+main.mjs
+  → collector.mjs
+  → game-memory.js
+  → lol-coaching-plan.js
+  → cloud-agent.mjs / local-agent.mjs
+  → auto-coach.mjs
+  → overlay-state.mjs
+```
+
+### 代码片段
+
+`main.mjs` 的入口是显式的模块装配，而不是一个巨型 Agent 文件：
+
+```js
+import { createCloudCoach } from './auto-coach.mjs'
+import { createCloudAgent } from './cloud-agent.mjs'
+import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
+```
+
+> 片段来自公开仓库，仅用于说明模块边界，不要求在当前页面运行。
+
+## 踩过的坑
+
+- 把**产品发布包**和**课程示例**混在同一个仓库，发布 tag / release 会干扰课程。
+- 用“能跑”作为唯一标准，结果页面没有执行环境时，读者无法验证。
+- 只列概念、不标源码路径，读者看完仍不知道真实项目长什么样。
+- 不标 Star 和发布日期，读者无法判断资料的新旧与热度。
+
+## 小结
+
+课程的目标是让你能**读懂一个真实 Agent 项目**，并知道下一步该查什么论文、看哪个开源项目、对照哪段源码。

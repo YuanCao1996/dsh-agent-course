@@ -1,17 +1,12 @@
 # 02 DSH 与插件模型
 
-## 本章目标
+## 本章要回答什么
 
-- 知道 DSH 是什么、不是什么
-- 理解 Profile / Bundle / Patch / Host / Client
-- 知道一个 DSH 插件由哪些文件组成
+- DSH 是什么、不是什么？
+- Profile / Bundle / Patch / Host / Client 分别解决什么问题？
+- 本项目和 DSH 插件是什么关系？
 
-## 前置要求
-
-- 完成 00、01
-- 本机安装过 DSH（不要求开发版）
-
-## DSH 是什么
+## 概念与问题
 
 DSH（DeepSeek Harness）是 Agent 的宿主运行时：
 
@@ -19,59 +14,85 @@ DSH（DeepSeek Harness）是 Agent 的宿主运行时：
 - 加载插件和 Agent preset
 - 把 Host 能力暴露给 Client UI
 
-它不是“某个具体 Agent”，而是 Agent 的运行环境。
-
-## 关键概念
-
-### Profile
-
-一个用户配置 + 插件安装环境。不同 profile 的插件互不影响。
-
-### Bundle
-
-一个可安装的插件包，至少包含：
-
-```text
-package.json
-cordis.patch.yml
-index.js          # Host 入口，通常导出 apply(ctx, config)
+```mermaid
+flowchart TB
+  P[Profile] --> B[Bundle]
+  B --> Y[cordis.patch.yml]
+  B --> H[Host: index.js]
+  B --> C[Client: client.js]
+  H --> T[Tools / Commands / Services]
+  C --> U[UI Slots]
 ```
 
-如果需要 UI，还会有 `client.js`。
+| 概念 | 作用 | 常见误解 |
+|---|---|---|
+| Profile | 用户配置 + 插件环境 | 不是仓库目录 |
+| Bundle | 可安装的插件包 | 不是单个 JS 文件 |
+| Patch | 声明插件如何插入配置 | 不是 npm script |
+| Host | 主进程侧能力 | 不是 UI |
+| Client | 浏览器侧 UI | 不是工具实现 |
 
-### Patch
+## 参考文献
 
-`cordis.patch.yml` 声明如何把插件插入 DSH 的配置：
+- [DSH 插件开发文档（本机安装包内）]：`dsh-doc` 技能的 `references/plugin-development.md`
+- [DSH Host plugin / Bundle 文档]：`references/host-plugin.md`
+- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)（约 3.2k star）：真实 DSH 插件仓库
 
-```yaml
-- insert:
-    - id: my-plugin
-      name: '@local/my-plugin'
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) | 约 3.2k | DSH 插件目录、`.dsh/`、`cordis.patch.yml`、skills、docs |
+| [cordiverse/cordis](https://github.com/cordiverse/cordis) | 约 10k | 插件/上下文框架 |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | 约 62k | 多 Agent 框架与示例组织 |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 约 46k | Agent 图结构、工具节点 |
+
+## 本项目怎么做
+
+金宝本身是**独立桌面应用**，不是 DSH 插件包。它的 `package.json` 依赖 DSH 运行时包：
+
+```json
+{
+  "dependencies": {
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-session": "0.1.5-rc.2"
+  }
+}
 ```
 
-### Host / Client
+这意味着：
 
-- Host：在 DSH 主进程运行，注册工具、命令、服务。
-- Client：在浏览器 UI 运行，注册页面、面板、组件。
+- 金宝可以把 DSH 当运行时/库使用；
+- 但它的插件层、UI、游戏采集和发布流程都是自己的；
+- 不应把金宝当成“DSH 插件示例”来读。
 
-一个只做后台能力的插件可以只有 Host；一个只做展示的插件可以主要是 Client。
+### 模块关系
 
-## 学习建议
+```mermaid
+flowchart LR
+  DSH[DSH runtime packages] --> J[金宝 main.mjs]
+  J --> C[collector]
+  J --> A[Agent]
+  J --> O[overlay]
+```
 
-先读真实的 DSH 插件仓库：
+### 代码片段
 
-- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)
-  - 看 `package.json`
-  - 看 `cordis.patch.yml`
-  - 看 `src/`、`lib/`、`skills/`、`docs/`
-  - 看 `README_ZH.md`
+依赖层是显式声明的，而不是隐式“全局安装”：
 
-## 自测
+```js
+import { createCloudAgent } from './cloud-agent.mjs'
+import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
+```
 
-- [ ] 我能解释 Profile 和 Bundle 的区别
-- [ ] 我知道 Host 和 Client 各运行在哪里
-- [ ] 我能说出一个最小插件需要哪三个文件
+## 踩过的坑
 
-## 下一步
+- 把“应用”当成“插件”：金宝有独立 main、发布包和升级器，不能按插件方式安装。
+- 忽略 Profile 隔离：测试插件时污染用户 profile。
+- 只看安装成功，不看插件行是否启用、新会话是否加载、Client 是否报错。
+- 不同 DSH 版本的 slot/API 会变化；文档和真实插件仓库必须一起看。
 
-[03 第一个 DSH 插件](../03-first-dsh-plugin/README.md)
+## 小结
+
+DSH 的核心是 Host/Client 插件模型；本项目的核心是独立桌面 Agent 应用。两者要分清，不要把产品的复杂度误当成插件机制。

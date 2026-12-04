@@ -1,63 +1,96 @@
 # 04 工具调用与 ReAct
 
-## 本章目标
+## 本章要回答什么
 
-- 理解 Tool 的输入输出契约
-- 理解 ReAct 的循环和终止条件
-- 能写出带工具调用的最小 Agent
+- Tool 的输入输出契约怎么设计？
+- Observation 如何回填给模型？
+- 为什么工具调用需要终止条件和安全边界？
 
-## 前置要求
+## 概念与问题
 
-- 完成 01
-- 会基础 JavaScript
-
-## Tool 是什么
-
-Tool 不是“让模型随便写代码”，而是：
+Tool 不是“让模型随便写代码”，而是受约束的能力：
 
 ```text
-name: add
-description: 计算两个数字之和
-input:  { "a": number, "b": number }
-output: { "result": number }
+name: coach_reply
+description: 提交一条教练回复
+input:  { text: string }
+output: { ok: boolean }
 ```
 
-模型负责选择工具和填参数，宿主负责真正执行。
+ReAct 循环：
 
-## ReAct 循环
-
-```text
-Thought: 我需要先算 2 + 3
-Action: add({"a":2,"b":3})
-Observation: {"result":5}
-Thought: 已经得到结果
-Answer: 5
+```mermaid
+sequenceDiagram
+  participant M as Model
+  participant H as Harness
+  participant T as Tool
+  M->>H: Thought + Action
+  H->>T: 执行工具
+  T-->>H: Observation
+  H-->>M: 回填 Observation
 ```
 
-## 一个重要的工程原则
+## 参考文献
 
-不要让模型直接输出任意鼠标坐标或 shell 命令。
+- [ReAct](https://arxiv.org/abs/2210.03629)（2022-10）
+- [Toolformer](https://arxiv.org/abs/2302.04761)（2023-02）
+- [Code as Policies](https://arxiv.org/abs/2209.07753)（2022-09）
+- [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)（约 56k star，tool use 目录）
 
-优先让模型输出：
+## 高赞开源项目
 
-- 技能名
-- 结构化参数
-- 可校验的 Action DSL
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [ysymyth/ReAct](https://github.com/ysymyth/ReAct) | 约 4.3k | Thought/Action/Observation 结构 |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 约 46k | 工具节点、状态图 |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | 约 62k | 多 Agent 工具调用 |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | 约 56k | tool use / evals / observability 目录 |
 
-再由宿主执行。
+## 本项目怎么做
 
-## 练习
+金宝的工具不是直接暴露“任意鼠标坐标”，而是通过教练服务和结构化事实：
 
-1. 给 hello-agent 加一个 `lookupScore` 工具；
-2. 让 Agent 先查分数，再判断是否大于 60；
-3. 加最大步数 3，防止循环。
+### 工具入口
 
-## 自测
+`tools/dsh-coach-server/lib/index.js` 中可以看到：
 
-- [ ] 我能写 Tool 的 schema
-- [ ] 我知道 Observation 必须回填给模型
-- [ ] 我知道为什么需要最大步数
+- `coach_reply`：提交一条教练回复
+- `coach_sessions`：查询会话
+- `coach_replay` / `coach_stop_replay` / `coach_resume_replay`：回放控制
 
-## 下一步
+### 上下文
 
-[05 游戏 Agent fixture](../05-game-agent-fixture/README.md)
+`tools/cloud-desktop/cloud-agent.mjs` 把游戏状态压成 `current_match_state` / `equipment_decision` / `client_context`，而不是把原始日志全部发给模型。
+
+### 调度
+
+`tools/cloud-desktop/auto-coach.mjs` 负责：
+
+- 什么时候触发
+- 是否已有相同建议
+- 是否被 backpressure 或预算拒绝
+- 发布到 `coach_broadcasts.jsonl`
+
+### 代码片段
+
+工具调用必须有明确的结果和清理：
+
+```js
+// 说明性片段：注册资源时返回清理函数
+ctx.effect(() => {
+  const dispose = registerSomething()
+  return () => dispose()
+})
+```
+
+## 踩过的坑
+
+- 工具结果不校验，模型会引用不存在的装备/强化名。
+- 没有输出预算，超长 prompt 会被网关 413 拒绝。
+- 播报重复：同一事件触发多次，需要去重和冷却。
+- 模型不区分“事实”和“候选”，会把候选强化当成已拥有。
+- 只看模型回复，不看 validity/上下文有效期，会把过期建议播出去。
+
+## 小结
+
+工具调用不是“给模型更多自由”，而是**更小的动作空间 + 更严格的输入输出契约 + 更明确的终止条件**。

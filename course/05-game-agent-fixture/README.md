@@ -1,68 +1,105 @@
 # 05 游戏 Agent fixture
 
-> 安全边界：本章只使用 **fixture + 假 LCU/Live API**，不连接真实客户端。
+> 安全边界：本章只讨论 **fixture + 假 LCU/Live API**，不连接真实客户端。
 
-## 本章目标
+## 本章要回答什么
 
-- 理解游戏 Agent 的感知、决策、执行闭环
-- 知道 fixture 和假 API 的作用
-- 能看懂一次离线回放的输入输出
+- 游戏 Agent 的观察、决策、执行闭环是什么？
+- 为什么要先做仿真，而不是直接接真实客户端？
+- 本项目如何从对局数据走到建议？
 
-## 前置要求
+## 概念与问题
 
-- 完成 01、04
-- 了解 LoL 基本术语
+真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。  
+更安全的路线是：
 
-## 为什么用 fixture
+```mermaid
+flowchart LR
+  R[真实录像] --> F[假 LCU/Live]
+  F --> W[可控游戏窗口 fixture]
+  W --> P[真实产品逻辑]
+  P --> E[离线评测]
+```
 
-真实 LoL 对局不可重复、变化快，自动操作有账号和合规风险。
+## 参考文献
 
-fixture 方案：
+- [Voyager](https://arxiv.org/abs/2305.16291)（2023-05）
+- [Cradle](https://arxiv.org/abs/2403.03186)（2024-03）
+- [JARVIS-1](https://arxiv.org/abs/2311.05997)（2023-11）
+- [LOLPlay](https://export.arxiv.org/pdf/2611.03685)（2026-11）
+- [MineDojo](https://arxiv.org/abs/2206.08853)（2022-06）
+
+## 高赞开源项目
+
+| 项目 | Star | 可借鉴点 |
+|---|---:|---|
+| [MineDojo/Voyager](https://github.com/MineDojo/Voyager) | 约 7.3k | 技能库、自动课程、记忆 |
+| [BAAI-Agents/Cradle](https://github.com/BAAI-Agents/Cradle) | 约 2.6k | 截图-键鼠-反思闭环 |
+| [CraftJarvis/JARVIS-1](https://github.com/CraftJarvis/JARVIS-1) | 约 417 | 多模态记忆、开放世界任务 |
+| [answers111/LOLPlay](https://github.com/answers111/LOLPlay) | 约 15 | LoL 任务定义、成功判定、评测 |
+| [MineDojo/MineDojo](https://github.com/MineDojo/MineDojo) | 约 2,286 | 开放世界 Agent 评测 |
+
+## 本项目怎么做
+
+### 数据采集
+
+`tools/lol-companion/collector.mjs` 采集：
+
+- LCU 游戏阶段 / 选人 / 对局 session
+- Live Client API 对局数据
+- 游戏窗口截图（OCR/卡牌识别）
+
+### 对局记忆
+
+`tools/dsh-coach-server/lib/game-memory.js` 将采集结果保存为快照，供 Agent 使用：
 
 ```text
-录制数据 → 假 LCU/Live → 可控游戏窗口 → 真实产品逻辑 → 本地评测
+state / events / items / augments / broadcasts
 ```
 
-## 一个游戏 Agent 的循环
+### 阶段任务
+
+`tools/dsh-coach-server/lib/lol-coaching-plan.js` 根据阶段生成任务：
+
+- opening
+- purchase
+- death
+- postAugment
+- coordination
+- enemyChange
+
+### 输出
+
+`tools/dsh-onboarding/overlay-state.mjs` 把 Agent 结果投影成悬浮窗视图，包括：
+
+- 推荐装备
+- 强化排名
+- 教练播报
+- 阵容/胜率信息
+
+### 仿真环境（开发用）
+
+本项目配套的仿真环境在仓库外（`.tmp/jinbao-sim`）：
 
 ```text
-观察：LCU / Live / 截图 / OCR
-  ↓
-理解：英雄、装备、强化、位置
-  ↓
-决策：技能 / 目标 / 动作
-  ↓
-执行：fixture 窗口上的键鼠（仅本地）
-  ↓
-评估：任务是否完成、动作是否合法
+record-match.mjs     录制真实对局
+fake-client.mjs      假 LCU + 假 Live
+fixture.exe          可控游戏窗口
+run-sim.mjs          假客户端 + fixture + 真实 collector
+run-full.mjs         假客户端 + fixture + 真实 main/overlay
 ```
 
-## 本章不做什么
+这些工具只做本地开发调试，不进产品包，也不操作真实客户端。
 
-- 不接真实客户端
-- 不自动打真实对局
-- 不向 Riot 服务器发送动作
-- 不把仿真脚本打包进产品
+## 踩过的坑
 
-## 练习
+- 自定义/人机局的 Live `allPlayers` 可能只有本人，导致回放没有敌方数据。
+- 假 Live 占用 2999，与真实对局冲突；仿真前必须关闭真实客户端。
+- 游戏窗口必须保持前台，否则截图和 OCR 会抓到别的窗口。
+- 录制画面里的原有 hover/选中动画会干扰 `card-watch`，需要冻结帧或高亮隔离。
+- 悬浮窗脚本有语法/编码问题时，页面看起来“没效果”，实际是解析失败。
+- 只做仿真不等于真实可用；仿真验证的是接口、时序和回归，不是真实对局胜率。
 
-1. 画出「录制 → 假 API → fixture → Agent」的数据流
-2. 解释为什么要区分「建议」和「操作」
-3. 设计一个 Action DSL 示例：
+## 小结
 
-```json
-{
-  "type": "move",
-  "target": {"x": 1200, "y": 700}
-}
-```
-
-## 自测
-
-- [ ] 我能解释 fixture 解决什么问题
-- [ ] 我知道真实客户端自动操作的风险
-- [ ] 我能说出 Action DSL 比自由文本坐标更安全的原因
-
-## 下一步
-
-等待第 06 章：上下文工程。
+游戏 Agent 的难点不是“让模型说一句建议”，而是**稳定的数据采集 + 可复现的仿真 + 可验证的动作/评测闭环**。

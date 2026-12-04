@@ -1,4 +1,0 @@
-- insert:
-    - id: dsh-hello-plugin
-      name: '@local/dsh-hello-plugin'
-      config: {}
