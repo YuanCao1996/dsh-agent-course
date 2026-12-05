@@ -32,6 +32,8 @@ def rewrite(text):
             return "](glossary.html)"
         if target == "appendices/prompt-injection-security.md":
             return "](prompt-injection-security.html)"
+        if target == "appendices/lumine2-case-study.md":
+            return "](lumine2-case-study.html)"
         mm = re.search(r"(?:\.\./)*([a-z0-9-]+)/README\.md$", target)
         if mm:
             return "](" + mm.group(1) + ".html)"
@@ -57,6 +59,7 @@ def sidebar(prefix="", active=None):
         ("learning-paths.html", "Learning paths"),
         ("glossary.html", "Glossary"),
         ("prompt-injection-security.html", "Prompt injection and data security"),
+        ("lumine2-case-study.html", "Lumine 2 case study"),
         ("media.html", "Video overview"),
     ] + [(c["slug"] + ".html", c["title"]) for c in chapters]
     out = ['<aside class="sidebar">']
@@ -158,6 +161,7 @@ for slug, title, rel in [
     ("learning-paths", "Learning paths", "learning-paths.md"),
     ("glossary", "Glossary", "glossary.md"),
     ("prompt-injection-security", "Prompt injection and data security", "appendices/prompt-injection-security.md"),
+    ("lumine2-case-study", "Lumine 2 case study", "appendices/lumine2-case-study.md"),
     ("media", "Video overview", "media.md"),
 ]:
     open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8").write(

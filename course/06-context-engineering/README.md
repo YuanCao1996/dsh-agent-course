@@ -68,6 +68,18 @@ const compact = {
 
 `auto-coach.mjs` 使用 `fitPromptBudget` 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。
 
+## 相关工作：Lumine 2 的 SASH
+
+Lumine 2 的 SASH 把上下文分成两个时间尺度：
+
+- 最近 24 秒的帧：保证动作连续性；
+- 最多 15 个 reasoning episode：保证长程目标不丢；
+- 在 128K context 内组合。
+
+这给本项目的提示是：上下文不一定要“更多”，而是要**按时间尺度分层**。金宝目前按事实字段裁剪，还没有把“阶段推理摘要”作为独立上下文层。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - 把所有对局日志塞进 prompt：延迟上升，关键事实被淹没。

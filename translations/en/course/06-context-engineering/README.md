@@ -52,6 +52,14 @@ flowchart LR
 
 `lol-coaching-plan.js` compacts facts, for example by keeping only the last few events, observations and enemies. `auto-coach.mjs` applies prompt budgeting and stage-specific trimming so requests stay within gateway limits.
 
+## Related work: SASH in Lumine 2
+
+SASH splits context into two timescales: the last 24 seconds of frames for action continuity, and up to 15 reasoning episodes for long-horizon goals, combined within a 128K context.
+
+The lesson is to layer context by timescale rather than simply adding more text. Jinbao trims by fact fields; it does not yet keep stage-level reasoning summaries as a separate context layer.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Dumping every log line increases latency and hides key facts.

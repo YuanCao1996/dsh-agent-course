@@ -31,5 +31,6 @@
 - [高赞开源项目索引](../references/projects.md)
 - [DSH 兼容矩阵](../appendices/dsh-compatibility.md)
 - [Prompt Injection 与数据安全](../appendices/prompt-injection-security.md)
+- [Lumine 2 案例](../appendices/lumine2-case-study.md)
 
 每章结构见 [../templates/chapter-template.md](../templates/chapter-template.md)。

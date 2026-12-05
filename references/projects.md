@@ -29,6 +29,12 @@
 | [cordiverse/cordis](https://github.com/cordiverse/cordis) | 10k | 插件上下文与生命周期 |
 | [microsoft/vscode-extension-samples](https://github.com/microsoft/vscode-extension-samples) | 10k | 扩展点组织 |
 
+## 通用游戏 Agent（前沿）
+
+| 项目 | Star | 可借鉴 |
+|---|---:|---|
+| [LumineResearch/Lumine2](https://github.com/LumineResearch/Lumine2) | 643 | 通用游戏 Agent、SASH 双时间尺度记忆、动作协议、跨游戏评测 |
+
 ## 游戏 / 具身 Agent
 
 | 项目 | Star | 可借鉴 |

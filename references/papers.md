@@ -51,6 +51,12 @@
 | [Embodied Agent Interface](https://arxiv.org/abs/2410.07166) | 2024-10 | 具身决策评测 |
 | [Shielded Reinforcement Learning survey](https://www.sciencedirect.com/science/article/pii/S2667305326001031) | 2026 | 安全约束 |
 
+## Generalist Game Agents
+
+| 论文 | 时间 | 为什么读 |
+|---|---|---|
+| [Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games](https://arxiv.org/abs/2612.02332) | 2026-12 | 长程、实时、跨游戏泛化；SASH 双时间尺度记忆 |
+
 ## Game Agents / Simulation
 
 | 论文 | 时间 | 为什么读 |

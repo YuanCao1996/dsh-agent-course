@@ -66,6 +66,20 @@ flowchart LR
 - 当前状态是否允许
 - 频率/预算是否超限
 
+## 相关工作：Lumine 2 的动作协议
+
+Lumine 2 把动作定义成 200ms 窗口：
+
+```text
+dx dy wheel + 6 个 33ms 按键 chunk
+```
+
+动作是定长、结构化的，非法动作不会部分执行。这比“模型输出一个鼠标坐标”更适合实时游戏，也更容易校验。
+
+本项目当前只做建议；如果未来在 fixture 里扩展 Action DSL，可以借鉴“时间窗口 + 分块 + 校验”的设计，而不是自由文本坐标。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - 坐标没有做分辨率/窗口缩放。

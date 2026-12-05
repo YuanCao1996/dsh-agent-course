@@ -68,6 +68,8 @@ def rewrite_links(text, prefix, page_kind):
             "../appendices/dsh-compatibility.md": prefix + "dsh-compatibility.html",
             "appendices/prompt-injection-security.md": prefix + "prompt-injection-security.html",
             "../appendices/prompt-injection-security.md": prefix + "prompt-injection-security.html",
+            "appendices/lumine2-case-study.md": prefix + "lumine2-case-study.html",
+            "../appendices/lumine2-case-study.md": prefix + "lumine2-case-study.html",
         }
         if target in base_map:
             return "](" + base_map[target] + ")"
@@ -97,6 +99,7 @@ def sidebar(prefix, active=None):
         ("references-projects.html", "高赞项目索引"),
         ("dsh-compatibility.html", "DSH 兼容矩阵"),
         ("prompt-injection-security.html", "Prompt Injection 与数据安全"),
+        ("lumine2-case-study.html", "Lumine 2 案例"),
         ("media.html", "视频导读"),
         ("chapter-template.html", "章节模板"),
     ]
@@ -212,6 +215,7 @@ simple = [
     ("references-projects", "高赞项目索引", "references/projects.md"),
     ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
     ("prompt-injection-security", "Prompt Injection 与数据安全", "appendices/prompt-injection-security.md"),
+    ("lumine2-case-study", "Lumine 2 案例拆解", "appendices/lumine2-case-study.md"),
     ("media", "视频与 GIF 导读", "media.md"),
 ]
 for slug, title, rel in simple:

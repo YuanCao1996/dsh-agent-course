@@ -50,6 +50,14 @@ Jinbao deliberately stays advice-only:
 
 The simulation harness includes a real-client process check and aborts when one is running.
 
+## Related work: Lumine 2's safety warning
+
+Lumine 2 warns that OS-level input is not confined to the game window, that its server has no authentication and listens on `0.0.0.0`, and that users should isolate the environment, restrict the account and supervise runs.
+
+This reinforces the point: stronger capability requires stronger execution boundaries. Jinbao's advice-only + fixture choice is a risk decision, not a technical limitation.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Treating "local" as risk-free; custom games still run on Riot servers.

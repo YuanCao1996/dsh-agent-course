@@ -91,6 +91,15 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 
 这些工具只做本地开发调试，不进产品包，也不操作真实客户端。
 
+## 相关工作：Lumine 2
+
+Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Agent：720p/5Hz 观察、30Hz 动作、SASH 双时间尺度记忆，在完整 AAA 游戏上做长程评测。
+
+它和本项目的选择相反：Lumine 2 直接操作真实游戏，而金宝只做建议，并把操作限制在 fixture。把它作为“能力上限与安全边界”的对照案例，而不是可照搬的实现。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+- 技术报告：https://arxiv.org/abs/2612.02332
+
 ## 踩过的坑
 
 - 自定义/人机局的 Live `allPlayers` 可能只有本人，导致回放没有敌方数据。

@@ -52,6 +52,14 @@ Jinbao currently stops at **L0: advice only**.
 
 The safe capstone path is: collection/state/memory, advice with evidence, fixture-only Action DSL, offline replay evaluation, single-step execution after human confirmation, then decide whether macro skills are worth adding.
 
+## Related work: Lumine 2 and safe operation levels
+
+Lumine 2 demonstrates the capability ceiling of end-to-end game agents and exposes the safety problems of OS-level input. It is a capability contrast for the capstone, not an operating template.
+
+This project's capstone stays at L0 (advice only) and fixture validation. Moving to L1/L2 requires action validation, human approval, emergency stop and audit first.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Building action before evaluation, so improvement cannot be measured.

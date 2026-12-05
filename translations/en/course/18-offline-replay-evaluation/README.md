@@ -51,6 +51,14 @@ The development harness lives outside the product in `.tmp/jinbao-sim`:
 
 A replay can assert the augment offer, picked augment, phase and screenshots.
 
+## Related work: Lumine 2's data and replay
+
+Lumine 2 releases 8,788 hours of data across 134 games, plus execution logs with frames, thoughts, actions and timing. This supports offline analysis, replay and policy learning.
+
+This project's offline replay is a small, controlled fixture setup; Lumine 2 is a reference for large-scale real-game logs. Both can answer why a step was taken, at different cost and risk.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Recordings may contain only the active player and no enemy roster.
