@@ -60,6 +60,14 @@ flowchart LR
 }
 ```
 
+## 相关工作：Lumine 2 的数据与回放
+
+Lumine 2 公开了 8,788 小时、134 个游戏的数据，以及每步画面、thought、动作和耗时的执行日志。这类数据适合做离线分析、回放和策略学习。
+
+本项目的离线回放是小规模、可控的 fixture 方案；Lumine 2 提供了“大规模真实游戏日志”的参照。两者都可以回答“这一步为什么这样决策”，但成本和风险不同。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - 录制只有 activePlayer，回放没有敌方五人。

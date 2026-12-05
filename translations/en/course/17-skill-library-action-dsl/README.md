@@ -50,6 +50,20 @@ A minimal Action DSL:
 
 Validation should check the action whitelist, window/map bounds, state preconditions, and rate/budget limits before execution.
 
+## Related work: Lumine 2's action protocol
+
+Lumine 2 defines each action over a 200 ms window:
+
+```text
+dx dy wheel + six 33 ms key chunks
+```
+
+Actions are fixed-length and structured, and invalid actions are not partially executed. This is easier to validate than free-form mouse coordinates.
+
+Jinbao currently gives advice only. If the Action DSL expands inside a fixture, borrow the time-window + chunking + validation design rather than raw coordinates.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Coordinates ignore resolution and window scaling.

@@ -59,6 +59,14 @@ flowchart LR
   → 不存在才允许 fixture + 假 API
 ```
 
+## 相关工作：Lumine 2 的安全警告
+
+Lumine 2 明确警告：OS 级键鼠事件不局限于游戏窗口，Server 默认无认证且监听 `0.0.0.0`，建议隔离环境、受限账号和持续人工监督。
+
+这正好说明：能力越强，越需要执行边界。本项目选择“只出建议 + fixture 仿真”，不是技术做不到，而是风险选择。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - “本地”被误解为“无风险”：自定义局仍在服务器上。

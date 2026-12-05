@@ -44,6 +44,14 @@ flowchart TB
 
 A memory API should answer: which match, which player, which version, and when does it expire? Cross-match preferences must be explicit and privacy-reviewed.
 
+## Related work: reasoning-episode memory
+
+Lumine 2 stores reasoning episodes in addition to recent frames and feeds them back later. This is closer to long-horizon human memory: it keeps not only state, but why a decision was made.
+
+Jinbao's `game-memory.js` is centered on match snapshots and event windows. A stage-decision summary layer is worth exploring, after solving expiry, deduplication and privacy.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Reparsing raw logs on every turn is slow and may read the wrong match.

@@ -52,6 +52,14 @@ npm run test:screens
 
 These are project verification commands, not runnable examples for this course.
 
+## Related work: Lumine 2's evaluation scale
+
+Lumine 2 reports 35 evaluated games (14 unseen) and full main-story completion times, far larger than typical single-task benchmarks.
+
+That is closer to real game-agent evaluation, but expensive and hard to reproduce. This project uses offline replay, screenshot regression and task assertions: small but repeatable. The two are complementary: capability ceiling versus engineering regression.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+
 ## Pitfalls
 
 - Claiming real functionality passed because unit tests passed.

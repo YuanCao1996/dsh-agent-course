@@ -58,6 +58,14 @@ async currentFacts(game, match) {
 }
 ```
 
+## 相关工作：Lumine 2 的推理片段记忆
+
+Lumine 2 除了最近帧，还保存 reasoning episode，并在后续步骤回填。这比“只存对局快照”更接近人类的长程记忆：既记状态，也记“当时为什么这样决策”。
+
+金宝的 `game-memory.js` 目前以对局快照和事件窗口为主，可以借鉴“阶段决策摘要”这一层，但要先解决过期、去重和隐私问题。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - 把日志当记忆：每次重新解析，慢且容易读到旧局。

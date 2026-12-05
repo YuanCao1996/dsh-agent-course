@@ -58,6 +58,15 @@ collector.mjs -> game-memory.js -> lol-coaching-plan.js
 
 The collector reads LCU phase/session data, Live Client API data and game frames. The coaching plan selects a stage, memory provides facts, the agent produces advice, and the overlay renders it. The simulation harness reuses the real collector, memory, coaching and overlay logic while replacing the game and APIs.
 
+## Related work: Lumine 2
+
+Lumine 2 (2026-11) is an end-to-end generalist game agent: 720p/5Hz observation, 30Hz keyboard/mouse actions, SASH two-timescale memory, and long-horizon evaluation on full AAA games.
+
+It makes the opposite choice from this project: Lumine 2 operates a real game, while Jinbao only gives advice and restricts actions to a fixture. Treat it as a capability/safety contrast, not a template to copy.
+
+- [Lumine 2 case study](https://yuancao1996.github.io/dsh-agent-course/en/lumine2-case-study.html)
+- Technical report: https://arxiv.org/abs/2612.02332
+
 ## Pitfalls
 
 - Bot/custom-game Live data may expose only the active player in `allPlayers`, leaving no enemy roster for replay.

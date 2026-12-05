@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumine 2 case study · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="prompt-injection-security.html">Prompt injection and data security</a><a href="lumine2-case-study.html" class="active">Lumine 2 case study</a><a href="media.html">Video overview</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a><a href="20-agent-design-patterns.html">20 Agent Design Patterns</a><a href="21-mcp-and-tool-protocols.html">21 MCP and Tool Protocols</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="Search chapters…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="appendix-b-lumine-2-case-study">Appendix B: Lumine 2 Case Study</h1>
+<blockquote>
+<p>A research case, not an operating guide. This course does not connect to a real game client and does not recommend copying real-game OS-level keyboard/mouse control.</p>
+</blockquote>
+<h2 id="what-it-is">What it is</h2>
+<p>Lumine 2 is an open generalist game agent released by LumineResearch on 2026-11-30:</p>
+<ul>
+<li>Input: 720p gameplay at 5 Hz</li>
+<li>Output: keyboard/mouse actions at 30 Hz</li>
+<li>Model: Qwen3.5-9B</li>
+<li>Memory: SASH two-timescale memory</li>
+<li>Runtime: a single RTX 5090 24GB, real-time inference</li>
+<li>License: Apache 2.0 code; model weights and dataset on Hugging Face</li>
+<li>Technical report: https://arxiv.org/abs/2612.02332</li>
+</ul>
+<p>The authors claim full main-story completions in Cyberpunk 2077, Marvel's Spider-Man 2 and other games, plus hours of progress across 35 evaluated games, including 14 unseen titles.</p>
+<blockquote>
+<p>These are claims from the authors/paper, not independent reproductions by this course.</p>
+</blockquote>
+<h2 id="why-it-belongs-in-the-course">Why it belongs in the course</h2>
+<p>It differs from earlier references such as Voyager, Cradle and MineDojo:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Voyager / Cradle</th>
+<th>Lumine 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td>Minecraft / desktop</td>
+<td>Real 3D AAA games</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Skills / keyboard mouse</td>
+<td>Raw pixels to keyboard mouse</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>Minutes to hours</td>
+<td>Full main stories, tens of hours</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Skill library / context</td>
+<td>SASH two-timescale memory</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Tasks / benchmarks</td>
+<td>Full-game completion + unseen games</td>
+</tr>
+</tbody>
+</table>
+<p>It fills the course's gap around <strong>long-horizon, real-time, cross-game generalization</strong>.</p>
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">Windows Client
+  ├── screen capture
+  ├── OS-level keyboard/mouse input
+  ├── stop hotkey
+  └── execution logs (JSONL)
+        │
+        ▼
+GPU Server
+  ├── SASH memory
+  ├── real-time inference
+  ├── action protocol
+  └── OpenAI-compatible API
+</code></pre>
+<h2 id="design-1-sash-two-timescale-memory">Design 1: SASH two-timescale memory</h2>
+<p>SASH maintains:</p>
+<ul>
+<li>the last 24 seconds of frames;</li>
+<li>up to 15 reasoning episodes;</li>
+<li>both within a 128K context window.</li>
+</ul>
+<p>It trades off:</p>
+<pre><code class="language-text">keep every frame -&gt; context explosion
+keep only summaries -&gt; lose recent action detail
+</code></pre>
+<p>Its answer is a combination of short-term frames and longer-term reasoning episodes.</p>
+<h2 id="design-2-action-protocol">Design 2: Action protocol</h2>
+<p>Each action covers 200 ms:</p>
+<pre><code class="language-text">dx dy wheel
++ six 33 ms key chunks
+</code></pre>
+<p>The action space includes relative mouse movement, wheel, mouse buttons, letters, numbers, function keys and control keys. Actions are structured and validated; invalid actions are not partially executed.</p>
+<h2 id="design-3-adaptive-thinking">Design 3: Adaptive thinking</h2>
+<ul>
+<li>Most steps act directly.</li>
+<li>When the situation changes or the plan needs updating, the model emits a thought first.</li>
+<li>The server can force thinking after a long period without it.</li>
+</ul>
+<p>This is directly relevant to context budgets, latency/cost trade-offs and rule/model separation.</p>
+<h2 id="evaluation-and-data">Evaluation and data</h2>
+<p>The authors release:</p>
+<ul>
+<li>8,788 hours of gameplay data;</li>
+<li>134 games;</li>
+<li>35 evaluated games, 14 unseen;</li>
+<li>full main-story completion times;</li>
+<li>single-GPU real-time performance data.</li>
+</ul>
+<p>This is closer to real game-agent evaluation than single-task success rates, but it is more expensive and harder to reproduce.</p>
+<h2 id="lessons-for-jinbao-and-this-course">Lessons for Jinbao and this course</h2>
+<h3 id="worth-borrowing">Worth borrowing</h3>
+<ol>
+<li>Reasoning-episode memory on top of match snapshots.</li>
+<li>Time-window action chunks in the Action DSL.</li>
+<li>Mode switching: rules/small models for simple states, larger models for complex states.</li>
+<li>Execution logs containing frames, decisions, actions and timing.</li>
+<li>Safety contrast: OS-level input risk supports our fixture-only choice.</li>
+</ol>
+<h3 id="do-not-copy">Do not copy</h3>
+<ul>
+<li>The end-to-end 9B VLM + 24GB GPU setup.</li>
+<li>OS-level keyboard/mouse control of real games.</li>
+<li>An unauthenticated local server.</li>
+<li>Treating author claims as independent reproduction.</li>
+</ul>
+<h2 id="safety-discussion">Safety discussion</h2>
+<p>The Lumine 2 README warns that OS-level input is not confined to the game window, the server has no authentication and listens on <code>0.0.0.0</code> by default, and users should run it in an isolated environment under supervision and follow fair-play rules.</p>
+<p>This supports our position:</p>
+<blockquote>
+<p>Build fixture + fake APIs first; capability does not remove the need for boundaries.</p>
+</blockquote>
+<h2 id="questions-for-discussion">Questions for discussion</h2>
+<ul>
+<li>Can reasoning-episode memory improve Jinbao's long-match advice?</li>
+<li>Should the Action DSL use 200 ms action windows instead of single-step actions?</li>
+<li>How can we evaluate long-horizon task completion without a real client?</li>
+<li>Which metrics can be reproduced, and which must remain author claims?</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://github.com/LumineResearch/Lumine2">Lumine2 GitHub</a> (2026-11-30, ~643 stars)</li>
+<li><a href="https://arxiv.org/abs/2612.02332">Technical report arXiv:2612.02332</a></li>
+<li><a href="https://huggingface.co/LumineResearch/Lumine2">Lumine2 model</a></li>
+<li><a href="https://huggingface.co/datasets/LumineResearch/Lumine2-data">Lumine2 dataset</a></li>
+<li><a href="https://github.com/LumineResearch/Lumine2/blob/main/server/docs/ARCHITECTURE.md">SASH architecture</a></li>
+</ul>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

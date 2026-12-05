@@ -71,6 +71,14 @@ Capstone 的安全路径：
 | M4 fixture 可执行 | 单步动作成功/失败可记录 |
 | M5 安全可停止 | 急停/预算/人工接管 |
 
+## 相关工作：Lumine 2 与安全操作分级
+
+Lumine 2 证明了端到端游戏 Agent 的能力上限，也暴露了 OS 级输入的安全问题。它适合作为 Capstone 的“能力对照”，而不是操作模板。
+
+本项目的 Capstone 仍停在 L0（只出建议）和 fixture 内验证；如果要向 L1/L2 扩展，应先补齐动作校验、人工确认、急停和审计。
+
+- [Lumine 2 案例拆解](https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html)
+
 ## 踩过的坑
 
 - 先做操作、后做评测：无法判断动作是否真的更好。
