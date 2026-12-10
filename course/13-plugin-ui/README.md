@@ -55,6 +55,21 @@ ctx.slots.inject('conversation.composer.dock', () =>
 )
 ```
 
+## 源码对照
+
+> 审计版本：DSH Desktop Runtime `0.2.2-rc.5`。
+
+| 字段 | 源码含义 |
+|---|---|
+| `dsh.client.platform` | 必填 string |
+| `dsh.client.inject` | 客户端包名依赖，**不是** Cordis 服务注入 |
+| `dsh.client.immediately` | 第一阶段预取标记 |
+| `dsh.client.external` | 额外模块请求（可含 `<pkg>/client` 子路径） |
+
+`client.js` 的模板使用 `window.__ModuleLoader__.load({id, factory})` 注册 factory；实际资料见 `dsh-client-modules` 的 lazy-CJS 模块表。
+
+slot 名 `conversation.composer.dock` 来自官方 decoration 模板，本次没有审计 slots 包源码，因此仍标记为“模板级”，不是“源码级”。
+
 ## 踩过的坑
 
 - slot 名称在版本间变化，硬编码旧名称会静默失败。

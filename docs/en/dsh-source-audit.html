@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH source audit · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="prompt-injection-security.html">Prompt injection and data security</a><a href="lumine2-case-study.html">Lumine 2 case study</a><a href="dsh-source-audit.html" class="active">DSH source audit</a><a href="media.html">Video overview</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a><a href="20-agent-design-patterns.html">20 Agent Design Patterns</a><a href="21-mcp-and-tool-protocols.html">21 MCP and Tool Protocols</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="Search chapters…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="appendix-c-dsh-source-audit">Appendix C: DSH Source Audit</h1>
+<blockquote>
+<p>Audited runtime: DSH Desktop Runtime <strong>0.2.2-rc.5</strong><br />
+Cordis <strong>4.1.0</strong>, Cordis Loader <strong>1.1.0</strong><br />
+Source: installed <code>app.asar/dsh/node_modules/@deepseek-ai/...</code></p>
+</blockquote>
+<p>This appendix records a static source audit of the installed DSH runtime. It is not a promise about the latest upstream release.</p>
+<h2 id="source-map">Source map</h2>
+<div class="mermaid">flowchart LR
+  P["package.json dsh.bundle.patch"] --> L["cordis Loader entry / patch"]
+  L --> F["Cordis Fiber lifecycle"]
+  F --> A["Plugin.apply(ctx, config)"]
+  C["package.json dsh.client"] --> S["client-modules scan"]
+  S --> B["window.__DSH_BOOT__ graph"]
+  B --> M["__ModuleLoader__.load({id, factory})"]
+  M --> U["slot registration / UI"]
+</div>
+<h2 id="verified-findings">Verified findings</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bundle patch may be a string or an array of strings</td>
+<td><code>dsh-package-manifest/src/types.ts</code> <code>DshBundleManifest</code></td>
+</tr>
+<tr>
+<td>Bundle also supports <code>platforms</code> and <code>listedByDefault</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Client declaration fields: <code>platform</code>, <code>inject</code>, <code>immediately</code>, <code>external</code></td>
+<td><code>DshClientManifest</code> / <code>parseDshClient()</code></td>
+</tr>
+<tr>
+<td><code>dsh.client.inject</code> is a client package-name dependency, not Cordis service injection</td>
+<td><code>DshClientManifest.inject</code> comment</td>
+</tr>
+<tr>
+<td>Plugin entry may be a function, class or <code>{apply}</code> object</td>
+<td><code>cordis/src/registry.ts</code> <code>Plugin</code></td>
+</tr>
+<tr>
+<td><code>Config</code> is a standard schema validated before startup</td>
+<td><code>cordis/src/fiber.ts</code> <code>resolveConfig()</code></td>
+</tr>
+<tr>
+<td>Async config validation is rejected</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Effect disposers run in reverse registration order and may be async</td>
+<td><code>cordis/src/fiber.ts</code></td>
+</tr>
+<tr>
+<td>Fiber states include PENDING, LOADING, ACTIVE, FAILED, UNLOADING, DISPOSED</td>
+<td><code>cordis/src/fiber.ts</code></td>
+</tr>
+<tr>
+<td>Client modules use <code>window.__ModuleLoader__.load({id, factory})</code></td>
+<td><code>dsh-client-modules</code> lazy-CJS module table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="correction">Correction</h2>
+<p>Earlier chapters described <code>dsh.client.inject</code> as "client services the module needs". In this runtime it is an <strong>informational package-name dependency between client bundles</strong>, not Cordis service injection.</p>
+<h2 id="version-matrix">Version matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSH Desktop Runtime</td>
+<td><code>0.2.2-rc.5</code></td>
+</tr>
+<tr>
+<td>Cordis / Loader</td>
+<td><code>4.1.0</code> / <code>1.1.0</code></td>
+</tr>
+<tr>
+<td>DSH packages used by Jinbao</td>
+<td><code>0.1.5-rc.2</code> (project dependency, different from runtime)</td>
+</tr>
+<tr>
+<td>Plugin install test</td>
+<td>not yet tested in an isolated profile</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-verified">Not verified</h2>
+<ul>
+<li>Exact slot registration constraints for <code>conversation.composer.dock</code>;</li>
+<li>Full <code>install_bundle</code> behavior in an isolated profile;</li>
+<li>HMR/restart/remove behavior;</li>
+<li>Version differences across DSH releases.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="../../appendices/dsh-source-audit.md">Chinese full audit</a></li>
+<li><a href="../../appendices/dsh-compatibility.md">DSH compatibility matrix</a></li>
+</ul>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

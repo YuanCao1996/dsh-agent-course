@@ -58,6 +58,16 @@ flowchart LR
 | 文件 | 安装包/附件齐全 |
 | 回滚 | 失败可退回上一版 |
 
+## 源码对照
+
+> 审计版本：DSH Desktop Runtime `0.2.2-rc.5`。
+
+- Bundle 的 `patch` 可以是一个文件，也可以是按顺序应用的多个文件；
+- Plugin Manager 的安装流程会改写 profile 的 package 文件并调用 pnpm（`dsh-plugin-manager/src/index.ts`）；
+- 安装新 bundle 可能通过 HMR 生效；替换已安装包通常需要 restart；
+- `application` / `warnings` 才决定变更是否 live，不是安装日志；
+- 因此发布检查必须包含“新会话验证”和“restart 场景”。
+
 ## 踩过的坑
 
 - 开发目录能跑，打包后缺文件。

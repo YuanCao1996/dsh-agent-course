@@ -86,6 +86,19 @@ import { createCloudAgent } from './cloud-agent.mjs'
 import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
 ```
 
+## 源码对照
+
+> 审计版本：DSH Desktop Runtime `0.2.2-rc.5`，Cordis `4.1.0`，Loader `1.1.0`。完整记录见 [DSH 源码对照审计](../../appendices/dsh-source-audit.md)。
+
+| 结论 | 源码位置 |
+|---|---|
+| `dsh.bundle.patch` 可以是字符串或字符串数组 | `dsh-package-manifest/src/types.ts` `DshBundleManifest` |
+| `dsh.bundle` 还有 `platforms`、`listedByDefault` | 同上 |
+| `dsh.client.inject` 是客户端包加载依赖，不是 Cordis 服务注入 | `DshClientManifest` / `parseDshClient()` |
+| Host 插件支持函数、类、`{apply}` 对象 | `cordis/src/registry.ts` `Plugin` |
+
+**更正**：早期课程把 `dsh.client.inject` 写成“Client 服务依赖”，这是不准确的。
+
 ## 踩过的坑
 
 - 把“应用”当成“插件”：金宝有独立 main、发布包和升级器，不能按插件方式安装。

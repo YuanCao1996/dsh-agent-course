@@ -70,6 +70,10 @@ def rewrite_links(text, prefix, page_kind):
             "../appendices/prompt-injection-security.md": prefix + "prompt-injection-security.html",
             "appendices/lumine2-case-study.md": prefix + "lumine2-case-study.html",
             "../appendices/lumine2-case-study.md": prefix + "lumine2-case-study.html",
+            "dsh-source-audit.md": prefix + "dsh-source-audit.html",
+            "appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
+            "../../appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
+            "../appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
         }
         if target in base_map:
             return "](" + base_map[target] + ")"
@@ -100,6 +104,7 @@ def sidebar(prefix, active=None):
         ("dsh-compatibility.html", "DSH 兼容矩阵"),
         ("prompt-injection-security.html", "Prompt Injection 与数据安全"),
         ("lumine2-case-study.html", "Lumine 2 案例"),
+        ("dsh-source-audit.html", "DSH 源码审计"),
         ("media.html", "视频导读"),
         ("chapter-template.html", "章节模板"),
     ]
@@ -216,6 +221,7 @@ simple = [
     ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
     ("prompt-injection-security", "Prompt Injection 与数据安全", "appendices/prompt-injection-security.md"),
     ("lumine2-case-study", "Lumine 2 案例拆解", "appendices/lumine2-case-study.md"),
+    ("dsh-source-audit", "DSH 源码对照审计", "appendices/dsh-source-audit.md"),
     ("media", "视频与 GIF 导读", "media.md"),
 ]
 for slug, title, rel in simple:

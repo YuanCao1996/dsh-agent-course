@@ -6,12 +6,14 @@
 
 | 项 | 记录 |
 |---|---|
-| 金宝依赖的 DSH 包版本 | `0.1.5-rc.2`（见项目 `package.json`） |
+| 本机 DSH Desktop Runtime | `0.2.2-rc.5`（`dsh/package.json`，2026-12 审计） |
+| 本机 Cordis / Loader | `4.1.0` / `1.1.0` |
+| 金宝依赖的 DSH 包版本 | `0.1.5-rc.2`（项目 `package.json`，与运行时不同） |
 | 插件入口 | Host `apply(ctx, config)` / Client module loader |
 | Bundle 声明 | `dsh.bundle.patch` + `cordis.patch.yml` |
-| Client 声明 | `dsh.client.platform` / `immediately` / `inject` |
+| Client 声明 | `dsh.client.platform` / `inject` / `immediately` / `external`；`inject` 是客户端包名依赖，不是服务注入 |
 | 课程示例 slot | `conversation.composer.dock`（来自官方 decoration 模板） |
-| 已验证环境 | 课程 Pages 静态页面；DSH 插件安装需按本机版本实测 |
+| 已验证环境 | 课程 Pages 静态页面；DSH 插件安装**尚未**在隔离 profile 实测 |
 
 ## 兼容性检查清单
 
@@ -28,7 +30,8 @@
 
 | DSH 版本 | Host API | Client slot | 状态 |
 |---|---|---|---|
-| 0.1.5-rc.2 | `apply` / `ctx.effect` | 以官方模板为准 | 课程记录 |
+| 0.2.2-rc.5 | `apply` / `ctx.effect` / `Config` | 模板级，待实测 | 源码审计 |
+| 0.1.5-rc.2 | 金宝项目依赖版本 | 未核对 | 项目记录 |
 | 后续版本 | 待测 | 待测 | 安装前复核 |
 
 ## 升级插件时的检查顺序
@@ -41,3 +44,6 @@
   -> 检查诊断与日志
   -> 记录版本/兼容性
 ```
+
+
+完整对照：[DSH 源码对照审计](dsh-source-audit.md)

@@ -55,6 +55,16 @@ ctx.effect(() => {
 })
 ```
 
+## 源码对照
+
+> 审计版本：DSH Desktop Runtime `0.2.2-rc.5`，Cordis `4.1.0`。
+
+- `Config` 校验发生在插件启动前；校验失败会抛 `ValidationError`，不是静默忽略；
+- 异步 schema 校验会被拒绝；
+- `ctx.effect` 返回的 disposer 按注册**逆序**执行，支持异步清理；
+- Fiber 状态至少包括 `PENDING`、`LOADING`、`ACTIVE`、`FAILED`、`UNLOADING`、`DISPOSED`；
+- 这些状态说明“安装成功”只是开始，激活/清理仍要验证。
+
 ## 踩过的坑
 
 - 配置覆盖是**整体替换**，不是深合并。

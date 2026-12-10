@@ -66,7 +66,7 @@
 | [20 Agent 设计模式](course/20-agent-design-patterns/README.md) | 工作流、路由、编排、评估器 | ✅ |
 | [21 MCP 与工具协议](course/21-mcp-and-tool-protocols/README.md) | MCP、JSON-RPC、工具契约、权限 | ✅ |
 
-附录与索引：[参考文献](references/papers.md) · [高赞项目](references/projects.md) · [DSH 兼容矩阵](appendices/dsh-compatibility.md) · [Prompt Injection 与数据安全](appendices/prompt-injection-security.md) · [Lumine 2 案例](appendices/lumine2-case-study.md)。
+附录与索引：[参考文献](references/papers.md) · [高赞项目](references/projects.md) · [DSH 兼容矩阵](appendices/dsh-compatibility.md) · [Prompt Injection 与数据安全](appendices/prompt-injection-security.md) · [Lumine 2 案例](appendices/lumine2-case-study.md) · [DSH 源码审计](appendices/dsh-source-audit.md)。
 
 ## 本项目
 

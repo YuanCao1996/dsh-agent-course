@@ -48,6 +48,7 @@ This is the English edition of the Chinese course. It is a **reading course**:
 
 - [Prompt injection and data security](appendices/prompt-injection-security.md)
 - [Lumine 2 case study](appendices/lumine2-case-study.md)
+- [DSH source audit](appendices/dsh-source-audit.md)
 
 ## If this course helps you
 

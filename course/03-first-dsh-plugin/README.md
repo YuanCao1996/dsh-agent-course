@@ -96,6 +96,16 @@ export function apply(ctx, config) {
 3. Host/Client 是否有诊断报错；
 4. 期望的能力是否真的可用。
 
+## 源码对照
+
+> 审计版本：DSH Desktop Runtime `0.2.2-rc.5`，Cordis `4.1.0`。
+
+- `Plugin` 支持函数、类、`{apply}` 对象三种入口（`cordis/src/registry.ts`）；
+- `{apply(ctx, config)}` 只是其中一种，不是唯一形式；
+- `Config` 是 Standard Schema，在插件启动前由 `resolveConfig()` 校验（`cordis/src/fiber.ts`）；
+- 异步配置校验不支持，源码会直接抛 `TypeError`；
+- 官方模板的 `package.json` / `cordis.patch.yml` 是“可安装包”的示例，不等于完整 API 清单。
+
 ## 踩过的坑
 
 - 插件文件是 UTF-8，但缺少 BOM 时，Windows PowerShell 5 读取中文脚本可能直接解析失败。
