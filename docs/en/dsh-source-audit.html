@@ -83,6 +83,10 @@ Source: installed <code>app.asar/dsh/node_modules/@deepseek-ai/...</code></p>
 <td>Client modules use <code>window.__ModuleLoader__.load({id, factory})</code></td>
 <td><code>dsh-client-modules</code> lazy-CJS module table</td>
 </tr>
+<tr>
+<td><code>conversation.composer.dock</code> is a list/session child of <code>conversation.composer.bar</code></td>
+<td><code>dsh-client-ui-conversation/src/client/apply.ts</code> L465-478</td>
+</tr>
 </tbody>
 </table>
 <h2 id="correction">Correction</h2>
@@ -116,7 +120,7 @@ Source: installed <code>app.asar/dsh/node_modules/@deepseek-ai/...</code></p>
 </table>
 <h2 id="not-verified">Not verified</h2>
 <ul>
-<li>Exact slot registration constraints for <code>conversation.composer.dock</code>;</li>
+<li>The full <code>ctx.slots.register</code> API constraints (slot name/kind/scope are now confirmed);</li>
 <li>Full <code>install_bundle</code> behavior in an isolated profile;</li>
 <li>HMR/restart/remove behavior;</li>
 <li>Version differences across DSH releases.</li>

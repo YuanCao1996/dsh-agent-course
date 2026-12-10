@@ -134,7 +134,7 @@
 </tbody>
 </table>
 <p><code>client.js</code> 的模板使用 <code>window.__ModuleLoader__.load({id, factory})</code> 注册 factory；实际资料见 <code>dsh-client-modules</code> 的 lazy-CJS 模块表。</p>
-<p>slot 名 <code>conversation.composer.dock</code> 来自官方 decoration 模板，本次没有审计 slots 包源码，因此仍标记为“模板级”，不是“源码级”。</p>
+<p>slot 名 <code>conversation.composer.dock</code> 已在 <code>dsh-client-ui-conversation/src/client/apply.ts</code> 中确认：它是 <code>conversation.composer.bar</code> 的子 slot，kind=list，scope=session。注册 API <code>ctx.slots.register</code> 的完整约束本次仍未审计。</p>
 <h2 id="_8">踩过的坑</h2>
 <ul>
 <li>slot 名称在版本间变化，硬编码旧名称会静默失败。</li>

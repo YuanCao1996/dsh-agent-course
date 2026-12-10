@@ -33,6 +33,7 @@ flowchart LR
 | Effect disposers run in reverse registration order and may be async | `cordis/src/fiber.ts` |
 | Fiber states include PENDING, LOADING, ACTIVE, FAILED, UNLOADING, DISPOSED | `cordis/src/fiber.ts` |
 | Client modules use `window.__ModuleLoader__.load({id, factory})` | `dsh-client-modules` lazy-CJS module table |
+| `conversation.composer.dock` is a list/session child of `conversation.composer.bar` | `dsh-client-ui-conversation/src/client/apply.ts` L465-478 |
 
 ## Correction
 
@@ -49,7 +50,7 @@ Earlier chapters described `dsh.client.inject` as "client services the module ne
 
 ## Not verified
 
-- Exact slot registration constraints for `conversation.composer.dock`;
+- The full `ctx.slots.register` API constraints (slot name/kind/scope are now confirmed);
 - Full `install_bundle` behavior in an isolated profile;
 - HMR/restart/remove behavior;
 - Version differences across DSH releases.

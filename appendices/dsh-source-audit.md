@@ -57,7 +57,7 @@ flowchart LR
 | Fiber 状态有 PENDING / LOADING / ACTIVE / FAILED / UNLOADING / DISPOSED | 文档未列全 | `fiber.ts` `FiberState` | 源码级 |
 | Client bundle 通过 `window.__ModuleLoader__.load({id, factory})` 注册 | 模板 `client.js` | `dsh-client-modules` 的 lazy-CJS 模块表 | 源码级 |
 | 插件安装由 Plugin Manager 执行 | `plugin-development.md` | `dsh-plugin-manager/src/index.ts` | 源码级（流程仍需实测） |
-| `conversation.composer.dock` slot | 官方 decoration 模板 | **未在本次范围核对 slots 包源码** | 模板级 |
+| `conversation.composer.dock` slot | 官方 decoration 模板 | `dsh-client-ui-conversation/src/client/apply.ts` L465-478：`conversation.composer.bar` 的子 slot，kind=list，scope=session | 源码级（slot 定义）；注册 API 未审计 |
 
 ## 四、必须纠正的点
 
@@ -114,7 +114,7 @@ Disposer 按注册逆序执行；异步 disposer 会被 await。课程里应避�
 
 ## 六、还没验证的
 
-- `conversation.composer.dock` 在当前 slots 包中的注册约束；
+- `ctx.slots.register` 的完整 API 约束（slot 名和 kind/scope 已从源码确认）；
 - 实际 `install_bundle` 在隔离 profile 中的完整行为；
 - HMR / restart / remove 的真实状态；
 - 不同 DSH 版本之间的字段差异。

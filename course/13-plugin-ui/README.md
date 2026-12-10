@@ -68,7 +68,7 @@ ctx.slots.inject('conversation.composer.dock', () =>
 
 `client.js` 的模板使用 `window.__ModuleLoader__.load({id, factory})` 注册 factory；实际资料见 `dsh-client-modules` 的 lazy-CJS 模块表。
 
-slot 名 `conversation.composer.dock` 来自官方 decoration 模板，本次没有审计 slots 包源码，因此仍标记为“模板级”，不是“源码级”。
+slot 名 `conversation.composer.dock` 已在 `dsh-client-ui-conversation/src/client/apply.ts` 中确认：它是 `conversation.composer.bar` 的子 slot，kind=list，scope=session。注册 API `ctx.slots.register` 的完整约束本次仍未审计。
 
 ## 踩过的坑
 

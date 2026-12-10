@@ -12,7 +12,7 @@
 | 插件入口 | Host `apply(ctx, config)` / Client module loader |
 | Bundle 声明 | `dsh.bundle.patch` + `cordis.patch.yml` |
 | Client 声明 | `dsh.client.platform` / `inject` / `immediately` / `external`；`inject` 是客户端包名依赖，不是服务注入 |
-| 课程示例 slot | `conversation.composer.dock`（来自官方 decoration 模板） |
+| 课程示例 slot | `conversation.composer.dock`（源码确认：`dsh-client-ui-conversation/src/client/apply.ts`，kind=list，scope=session） |
 | 已验证环境 | 课程 Pages 静态页面；DSH 插件安装**尚未**在隔离 profile 实测 |
 
 ## 兼容性检查清单

@@ -146,8 +146,8 @@
 <tr>
 <td><code>conversation.composer.dock</code> slot</td>
 <td>官方 decoration 模板</td>
-<td><strong>未在本次范围核对 slots 包源码</strong></td>
-<td>模板级</td>
+<td><code>dsh-client-ui-conversation/src/client/apply.ts</code> L465-478：<code>conversation.composer.bar</code> 的子 slot，kind=list，scope=session</td>
+<td>源码级（slot 定义）；注册 API 未审计</td>
 </tr>
 </tbody>
 </table>
@@ -216,7 +216,7 @@
 </table>
 <h2 id="_6">六、还没验证的</h2>
 <ul>
-<li><code>conversation.composer.dock</code> 在当前 slots 包中的注册约束；</li>
+<li><code>ctx.slots.register</code> 的完整 API 约束（slot 名和 kind/scope 已从源码确认）；</li>
 <li>实际 <code>install_bundle</code> 在隔离 profile 中的完整行为；</li>
 <li>HMR / restart / remove 的真实状态；</li>
 <li>不同 DSH 版本之间的字段差异。</li>
