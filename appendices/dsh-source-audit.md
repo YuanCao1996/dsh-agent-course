@@ -145,4 +145,3 @@ Disposer 按注册逆序执行；异步 disposer 会被 await。课程里应避�
 - `@deepseek-ai/dsh-plugin-manager/src/index.ts`
 - `dsh-doc/references/plugin-development.md`
 - `dsh-doc/references/host-plugin.md`
-""")
