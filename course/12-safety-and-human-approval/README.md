@@ -59,7 +59,7 @@ flowchart LR
   → 不存在才允许 fixture + 假 API
 ```
 
-![工具边界：模型不能直接变成命令](assets/media/diagrams/tool-boundary.gif)
+![工具边界：模型不能直接变成命令](../../assets/media/diagrams/tool-boundary.gif)
 
 *图：手绘风工具调用链。模型只能生成结构化的工具名和参数，经过 schema 校验、权限/审批后才由宿主执行；自由坐标、shell、任意 URL 和无审批写操作都不在模型的动作空间里。*
 

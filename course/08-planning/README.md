@@ -77,7 +77,7 @@ if (plan.skip) return
 | 计划太细 | 模型无法执行 | 只给阶段目标与约束 |
 | 计划太泛 | 播报无信息量 | 绑定事实和具体目标 |
 
-![建议失效：看依赖指纹，不看心情](assets/media/diagrams/advice-invalidation.gif)
+![建议失效：看依赖指纹，不看心情](../../assets/media/diagrams/advice-invalidation.gif)
 
 *图：手绘风失效判定。建议绑定的依赖指纹一变（新强化、装备、阶段），旧建议立即失效并重算；指纹没变则继续复用。只设 TTL、不做指纹校验，会把自相矛盾的建议留在窗口里。*
 

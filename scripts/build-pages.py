@@ -79,6 +79,8 @@ def rewrite_links(text, prefix, page_kind):
             return "](" + base_map[target] + ")"
         if target.startswith("assets/"):
             return "](" + prefix + target + ")"
+        if target.startswith("../assets/"):
+            return "](" + prefix + target[3:] + ")"
         if target.startswith("../../assets/"):
             return "](" + prefix + target[6:] + ")"
         return m.group(0)
