@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试题索引 · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="打开导航">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">课程导航</div><nav class="nav"><a href="index.html">课程首页</a><a href="course.html">课程总览</a><a href="learning-paths.html">学习路径</a><a href="glossary.html">术语表</a><a href="references-papers.html">参考文献索引</a><a href="references-projects.html">高赞项目索引</a><a href="interview-questions.html" class="active">面试题索引</a><a href="dsh-compatibility.html">DSH 兼容矩阵</a><a href="prompt-injection-security.html">Prompt Injection 与数据安全</a><a href="lumine2-case-study.html">Lumine 2 案例</a><a href="dsh-source-audit.html">DSH 源码审计</a><a href="media.html">视频导读</a><a href="chapter-template.html">章节模板</a><a href="chapters/00-course-map.html">00 课程地图与源码阅读方法</a><a href="chapters/01-what-is-agent.html">01 Agent 是什么</a><a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a><a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a><a href="chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a><a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a><a href="chapters/06-context-engineering.html">06 上下文工程</a><a href="chapters/07-memory.html">07 记忆</a><a href="chapters/08-planning.html">08 规划与任务分解</a><a href="chapters/09-multi-agent.html">09 多 Agent 协作</a><a href="chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a><a href="chapters/11-evaluation-observability.html">11 评测、回归与可观测性</a><a href="chapters/12-safety-and-human-approval.html">12 安全与人工审批</a><a href="chapters/13-plugin-ui.html">13 插件 UI</a><a href="chapters/14-plugin-config-lifecycle.html">14 插件配置与生命周期</a><a href="chapters/15-plugin-testing-release.html">15 插件测试与发布</a><a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a><a href="chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a><a href="chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a><a href="chapters/19-capstone-safe-operation.html">19 Capstone：从建议到安全操作</a><a href="chapters/20-agent-design-patterns.html">20 Agent 设计模式</a><a href="chapters/21-mcp-and-tool-protocols.html">21 MCP 与工具协议</a><a href="security.html">安全边界</a><a href="contributing.html">贡献指南</a><a href="changelog.html">更新记录</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="搜索章节…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="en/index.html">English</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="_1">面试题索引：把每一章变成可回答的问题</h1>
+<blockquote>
+<p>面向大学生与转岗同学：读完一章，不只记住概念，还能在面试里<strong>画出机制、落到项目、讲清权衡</strong>。<br />
+说明：题目来自 2025–2026 年公开面经与技术社区，不是任何公司的官方题库；回答为本课程原创，结合金宝项目与 DSH 源码审计。</p>
+</blockquote>
+<h2 id="_2">一、题目来源</h2>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>内容</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字节 Agent 开发四面面经</td>
+<td>Prompt、幻觉、Function Calling、RAG、Agent、MCP、记忆、路由</td>
+<td><a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">原文</a></td>
+</tr>
+<tr>
+<td>字节番茄小说 Agent 一面</td>
+<td>混合检索、三层记忆、Plan-and-Execute、Planner/Worker/Reviewer、Token 预算</td>
+<td><a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md">原文</a></td>
+</tr>
+<tr>
+<td>阿里云 Agent 65 题</td>
+<td>Agent 架构、记忆、工具调用、MCP、死循环、上下文溢出</td>
+<td><a href="https://developer.aliyun.com/article/1739618">原文</a></td>
+</tr>
+<tr>
+<td>llm-interview 面经库</td>
+<td>淘天/腾讯/阿里/美团 Agent、RAG、系统设计</td>
+<td><a href="https://github.com/yuyouyu32/llm-interview">GitHub</a></td>
+</tr>
+<tr>
+<td>AI Agent 面试指南</td>
+<td>Function Calling、工具路由、编排、MCP、安全</td>
+<td><a href="https://github.com/bcefghj/ai-agent-interview-guide">GitHub</a></td>
+</tr>
+<tr>
+<td>LeetCode Harness 面试真题</td>
+<td>Harness、状态、循环终止、上下文、可观测性</td>
+<td><a href="https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/">原文</a></td>
+</tr>
+<tr>
+<td>LeetCode AI Coding 面试真题</td>
+<td>AI 工具、Agent/RAG 原理、系统设计</td>
+<td><a href="https://leetcode.cn/discuss/post/4020677/da-han-aibian-cheng-ai-codingzhen-ti-by-wt56a/">原文</a></td>
+</tr>
+<tr>
+<td>Anthropic: Building effective agents</td>
+<td>Workflow 与 Agent 的边界、模式选型</td>
+<td><a href="https://www.anthropic.com/research/building-effective-agents">原文</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">二、答题框架</h2>
+<p>面试不是背定义。一个高分回答通常只有四步：</p>
+<div class="mermaid-static"><svg id="mermaid-1797007832564" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 678px;" viewBox="0 0 678 70" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797007832564{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797007832564 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797007832564 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797007832564 .error-icon{fill:#a44141;}#mermaid-1797007832564 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797007832564 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797007832564 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797007832564 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797007832564 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797007832564 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797007832564 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797007832564 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797007832564 .marker.cross{stroke:lightgrey;}#mermaid-1797007832564 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797007832564 p{margin:0;}#mermaid-1797007832564 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797007832564 .cluster-label text{fill:#F9FFFE;}#mermaid-1797007832564 .cluster-label span{color:#F9FFFE;}#mermaid-1797007832564 .cluster-label span p{background-color:transparent;}#mermaid-1797007832564 .label text,#mermaid-1797007832564 span{fill:#ccc;color:#ccc;}#mermaid-1797007832564 .node rect,#mermaid-1797007832564 .node circle,#mermaid-1797007832564 .node ellipse,#mermaid-1797007832564 .node polygon,#mermaid-1797007832564 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797007832564 .rough-node .label text,#mermaid-1797007832564 .node .label text,#mermaid-1797007832564 .image-shape .label,#mermaid-1797007832564 .icon-shape .label{text-anchor:middle;}#mermaid-1797007832564 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797007832564 .rough-node .label,#mermaid-1797007832564 .node .label,#mermaid-1797007832564 .image-shape .label,#mermaid-1797007832564 .icon-shape .label{text-align:center;}#mermaid-1797007832564 .node.clickable{cursor:pointer;}#mermaid-1797007832564 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797007832564 .arrowheadPath{fill:lightgrey;}#mermaid-1797007832564 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797007832564 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797007832564 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797007832564 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832564 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832564 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797007832564 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797007832564 .cluster text{fill:#F9FFFE;}#mermaid-1797007832564 .cluster span{color:#F9FFFE;}#mermaid-1797007832564 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797007832564 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797007832564 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797007832564 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797007832564 rect.text{fill:none;stroke-width:0;}#mermaid-1797007832564 .icon-shape,#mermaid-1797007832564 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797007832564 .icon-shape p,#mermaid-1797007832564 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797007832564 .icon-shape .label rect,#mermaid-1797007832564 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832564 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797007832564 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797007832564 .node .neo-node{stroke:#ccc;}#mermaid-1797007832564 [data-look="neo"].node rect,#mermaid-1797007832564 [data-look="neo"].cluster rect,#mermaid-1797007832564 [data-look="neo"].node polygon{stroke:url(#mermaid-1797007832564-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832564 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797007832564 [data-look="neo"].node path{stroke:url(#mermaid-1797007832564-gradient);stroke-width:1px;}#mermaid-1797007832564 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832564 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797007832564 [data-look="neo"].node circle{stroke:url(#mermaid-1797007832564-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832564 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797007832564 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797007832564-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832564 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797007832564-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832564 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797007832564_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797007832564_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832564_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832564_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832564_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832564_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797007832564_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M132,35L136.167,35C140.333,35,148.667,35,156.333,35C164,35,171,35,174.5,35L178,35" id="mermaid-1797007832564-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTMyLCJ5IjozNX0seyJ4IjoxNTcsInkiOjM1fSx7IngiOjE4MiwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797007832564_flowchart-v2-pointEnd)"></path><path d="M290,35L294.167,35C298.333,35,306.667,35,314.333,35C322,35,329,35,332.5,35L336,35" id="mermaid-1797007832564-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MjkwLCJ5IjozNX0seyJ4IjozMTUsInkiOjM1fSx7IngiOjM0MCwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797007832564_flowchart-v2-pointEnd)"></path><path d="M464,35L468.167,35C472.333,35,480.667,35,488.333,35C496,35,503,35,506.5,35L510,35" id="mermaid-1797007832564-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NDY0LCJ5IjozNX0seyJ4Ijo0ODksInkiOjM1fSx7IngiOjUxNCwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797007832564_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797007832564-flowchart-A-0" data-look="classic" transform="translate(70, 35)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>先给结论</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832564-flowchart-B-1" data-look="classic" transform="translate(236, 35)"><rect class="basic label-container" style="" x="-54" y="-27" width="108" height="54"></rect><g class="label" style="" transform="translate(-24, -12)"><rect></rect><foreignObject width="48" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>画机制</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832564-flowchart-C-3" data-look="classic" transform="translate(402, 35)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>落到项目</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832564-flowchart-D-5" data-look="classic" transform="translate(592, 35)"><rect class="basic label-container" style="" x="-78" y="-27" width="156" height="54"></rect><g class="label" style="" transform="translate(-48, -12)"><rect></rect><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>讲权衡与失败</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797007832564-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797007832564-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797007832564-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
+<ol>
+<li><strong>先给结论</strong>：一句话回答“是什么/为什么”，不要从盘古开天讲起。</li>
+<li><strong>画机制</strong>：用本章图或白板画出输入、状态、工具、反馈和终止条件。</li>
+<li><strong>落到项目</strong>：说清你实际怎么实现、指标是什么、失败案例是什么。</li>
+<li><strong>讲权衡</strong>：主动说代价、边界和不适用场景，比“保证正确”更像工程师。</li>
+</ol>
+<p>项目深挖通常追三层：</p>
+<div class="mermaid-static"><svg id="mermaid-1797007832582" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 228.390625px;" viewBox="0 0 228.390625 382" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797007832582{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797007832582 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797007832582 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797007832582 .error-icon{fill:#a44141;}#mermaid-1797007832582 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797007832582 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797007832582 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797007832582 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797007832582 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797007832582 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797007832582 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797007832582 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797007832582 .marker.cross{stroke:lightgrey;}#mermaid-1797007832582 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797007832582 p{margin:0;}#mermaid-1797007832582 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797007832582 .cluster-label text{fill:#F9FFFE;}#mermaid-1797007832582 .cluster-label span{color:#F9FFFE;}#mermaid-1797007832582 .cluster-label span p{background-color:transparent;}#mermaid-1797007832582 .label text,#mermaid-1797007832582 span{fill:#ccc;color:#ccc;}#mermaid-1797007832582 .node rect,#mermaid-1797007832582 .node circle,#mermaid-1797007832582 .node ellipse,#mermaid-1797007832582 .node polygon,#mermaid-1797007832582 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797007832582 .rough-node .label text,#mermaid-1797007832582 .node .label text,#mermaid-1797007832582 .image-shape .label,#mermaid-1797007832582 .icon-shape .label{text-anchor:middle;}#mermaid-1797007832582 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797007832582 .rough-node .label,#mermaid-1797007832582 .node .label,#mermaid-1797007832582 .image-shape .label,#mermaid-1797007832582 .icon-shape .label{text-align:center;}#mermaid-1797007832582 .node.clickable{cursor:pointer;}#mermaid-1797007832582 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797007832582 .arrowheadPath{fill:lightgrey;}#mermaid-1797007832582 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797007832582 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797007832582 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797007832582 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832582 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832582 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797007832582 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797007832582 .cluster text{fill:#F9FFFE;}#mermaid-1797007832582 .cluster span{color:#F9FFFE;}#mermaid-1797007832582 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797007832582 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797007832582 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797007832582 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797007832582 rect.text{fill:none;stroke-width:0;}#mermaid-1797007832582 .icon-shape,#mermaid-1797007832582 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797007832582 .icon-shape p,#mermaid-1797007832582 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797007832582 .icon-shape .label rect,#mermaid-1797007832582 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797007832582 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797007832582 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797007832582 .node .neo-node{stroke:#ccc;}#mermaid-1797007832582 [data-look="neo"].node rect,#mermaid-1797007832582 [data-look="neo"].cluster rect,#mermaid-1797007832582 [data-look="neo"].node polygon{stroke:url(#mermaid-1797007832582-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832582 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797007832582 [data-look="neo"].node path{stroke:url(#mermaid-1797007832582-gradient);stroke-width:1px;}#mermaid-1797007832582 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832582 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797007832582 [data-look="neo"].node circle{stroke:url(#mermaid-1797007832582-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832582 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797007832582 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797007832582-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832582 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797007832582-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797007832582 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797007832582_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797007832582_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832582_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832582_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832582_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797007832582_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797007832582_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M114.195,62L114.195,66.167C114.195,70.333,114.195,78.667,114.195,86.333C114.195,94,114.195,101,114.195,104.5L114.195,108" id="mermaid-1797007832582-L_W_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W_H_0" data-points="W3sieCI6MTE0LjE5NTMxMjUsInkiOjYyfSx7IngiOjExNC4xOTUzMTI1LCJ5Ijo4N30seyJ4IjoxMTQuMTk1MzEyNSwieSI6MTEyfV0=" data-look="classic" marker-end="url(#mermaid-1797007832582_flowchart-v2-pointEnd)"></path><path d="M114.195,166L114.195,170.167C114.195,174.333,114.195,182.667,114.195,190.333C114.195,198,114.195,205,114.195,208.5L114.195,212" id="mermaid-1797007832582-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTE0LjE5NTMxMjUsInkiOjE2Nn0seyJ4IjoxMTQuMTk1MzEyNSwieSI6MTkxfSx7IngiOjExNC4xOTUzMTI1LCJ5IjoyMTZ9XQ==" data-look="classic" marker-end="url(#mermaid-1797007832582_flowchart-v2-pointEnd)"></path><path d="M114.195,270L114.195,274.167C114.195,278.333,114.195,286.667,114.195,294.333C114.195,302,114.195,309,114.195,312.5L114.195,316" id="mermaid-1797007832582-L_P_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_F_0" data-points="W3sieCI6MTE0LjE5NTMxMjUsInkiOjI3MH0seyJ4IjoxMTQuMTk1MzEyNSwieSI6Mjk1fSx7IngiOjExNC4xOTUzMTI1LCJ5IjozMjB9XQ==" data-look="classic" marker-end="url(#mermaid-1797007832582_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_W_H_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797007832582-flowchart-W-0" data-look="classic" transform="translate(114.1953125, 35)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>为什么做</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832582-flowchart-H-1" data-look="classic" transform="translate(114.1953125, 139)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>怎么实现</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832582-flowchart-P-3" data-look="classic" transform="translate(114.1953125, 243)"><rect class="basic label-container" style="" x="-78" y="-27" width="156" height="54"></rect><g class="label" style="" transform="translate(-48, -12)"><rect></rect><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>怎么证明有效</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797007832582-flowchart-F-5" data-look="classic" transform="translate(114.1953125, 347)"><rect class="basic label-container" style="" x="-106.1953125" y="-27" width="212.390625" height="54"></rect><g class="label" style="" transform="translate(-76.1953125, -12)"><rect></rect><foreignObject width="152.390625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>失败时怎么降级/追溯</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797007832582-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797007832582-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797007832582-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
+<h2 id="_4">三、章节对照表</h2>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>本章面试题</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="chapters/00-course-map.html">00 课程地图</a></td>
+<td>3 分钟讲清一个 Agent 项目</td>
+<td>字节番茄</td>
+</tr>
+<tr>
+<td><a href="chapters/01-what-is-agent.html">01 Agent 是什么</a></td>
+<td>Agent 与 Chatbot 的本质区别</td>
+<td>字节、阿里云</td>
+</tr>
+<tr>
+<td><a href="chapters/02-dsh-and-plugins.html">02 DSH 与插件模型</a></td>
+<td>Agent = Model + Harness；Host/Client 如何体现</td>
+<td>Harness 真题</td>
+</tr>
+<tr>
+<td><a href="chapters/03-first-dsh-plugin.html">03 第一个 DSH 插件</a></td>
+<td>安装成功但功能没出现怎么排查</td>
+<td>Harness、源码审计</td>
+</tr>
+<tr>
+<td><a href="chapters/04-tool-use-and-react.html">04 工具调用与 ReAct</a></td>
+<td>Function Calling 原理、选错工具/参数错误</td>
+<td>字节、工具指南</td>
+</tr>
+<tr>
+<td><a href="chapters/05-game-agent-fixture.html">05 游戏 Agent fixture</a></td>
+<td>如何测试一个不确定的 Agent</td>
+<td>字节、Harness</td>
+</tr>
+<tr>
+<td><a href="chapters/06-context-engineering.html">06 上下文工程</a></td>
+<td>上下文腐化与窗口预算</td>
+<td>字节、阿里云</td>
+</tr>
+<tr>
+<td><a href="chapters/07-memory.html">07 记忆</a></td>
+<td>三层记忆、冲突与过期</td>
+<td>字节、阿里云</td>
+</tr>
+<tr>
+<td><a href="chapters/08-planning.html">08 规划与任务分解</a></td>
+<td>Plan-and-Execute vs ReAct、DAG</td>
+<td>字节番茄</td>
+</tr>
+<tr>
+<td><a href="chapters/09-multi-agent.html">09 多 Agent 协作</a></td>
+<td>主从通信、异常、Token 预算</td>
+<td>字节</td>
+</tr>
+<tr>
+<td><a href="chapters/10-rag-and-knowledge.html">10 RAG 与知识库</a></td>
+<td>RAG 评估、混合检索、Rerank</td>
+<td>淘天、阿里</td>
+</tr>
+<tr>
+<td><a href="chapters/11-evaluation-observability.html">11 评测与可观测性</a></td>
+<td>Agent 系统指标怎么定</td>
+<td>淘天、字节</td>
+</tr>
+<tr>
+<td><a href="chapters/12-safety-and-human-approval.html">12 安全与人工审批</a></td>
+<td>越权、泄密、Prompt Injection</td>
+<td>工具指南、字节</td>
+</tr>
+<tr>
+<td><a href="chapters/13-plugin-ui.html">13 插件 UI</a></td>
+<td>UI 插件五道门</td>
+<td>Harness、源码审计</td>
+</tr>
+<tr>
+<td><a href="chapters/14-plugin-config-lifecycle.html">14 配置与生命周期</a></td>
+<td>配置、HMR、资源清理</td>
+<td>Harness、源码审计</td>
+</tr>
+<tr>
+<td><a href="chapters/15-plugin-testing-release.html">15 测试与发布</a></td>
+<td>打包后仍可用、可回滚</td>
+<td>Harness、源码审计</td>
+</tr>
+<tr>
+<td><a href="chapters/16-game-state-and-ocr.html">16 游戏状态与 OCR</a></td>
+<td>多源融合与 OCR 校验</td>
+<td>美团、字节</td>
+</tr>
+<tr>
+<td><a href="chapters/17-skill-library-action-dsl.html">17 技能库与 Action DSL</a></td>
+<td>为什么不让模型直接输出坐标</td>
+<td>工具指南、阿里云</td>
+</tr>
+<tr>
+<td><a href="chapters/18-offline-replay-evaluation.html">18 离线回放与评测</a></td>
+<td>回放能证明什么、不能证明什么</td>
+<td>淘天、字节</td>
+</tr>
+<tr>
+<td><a href="chapters/19-capstone-safe-operation.html">19 Capstone</a></td>
+<td>实时 Agent 的延迟、安全与降级</td>
+<td>淘天、腾讯</td>
+</tr>
+<tr>
+<td><a href="chapters/20-agent-design-patterns.html">20 Agent 设计模式</a></td>
+<td>Workflow 还是 Agent</td>
+<td>Anthropic、字节</td>
+</tr>
+<tr>
+<td><a href="chapters/21-mcp-and-tool-protocols.html">21 MCP 与工具协议</a></td>
+<td>MCP vs Function Calling、多工具治理</td>
+<td>字节、工具指南</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">四、高频追问清单</h2>
+<ul>
+<li><strong>死循环</strong>：最大步数、状态哈希、动作重复检测、人工停止。</li>
+<li><strong>上下文溢出</strong>：80% 摘要、90% 收束、95% 抛错；不要等 100%。</li>
+<li><strong>工具选错</strong>：描述边界、工具路由、参数校验、白名单、重试/降级。</li>
+<li><strong>幻觉</strong>：RAG、结构化输出、工具查证、事实校验、允许说“不知道”。</li>
+<li><strong>多 Agent</strong>：最小任务包、全局 Token 预算、最大深度、结果 Schema、角色权限。</li>
+<li><strong>RAG</strong>：Recall@K、Faithfulness、混合检索、Rerank、版本/新鲜度。</li>
+<li><strong>安全</strong>：模型不持有密钥、最小权限、人工确认、审计、输出脱敏。</li>
+<li><strong>发布</strong>：可复现构建、文件/签名校验、新会话验证、restart、回滚。</li>
+</ul>
+<h2 id="_6">五、使用建议</h2>
+<ol>
+<li>先读章节和图，再回答本章题；不要只看“标准答案”。</li>
+<li>用“结论 → 机制 → 项目 → 权衡”写成 200 字口述稿。</li>
+<li>准备一个失败案例：现象、定位、修复、如何防回归。</li>
+<li>遇到没做过的题，先说边界和假设，再给方案；不要硬编经历。</li>
+</ol>
+<blockquote>
+<p>面试官真正想确认的是：你是否理解系统为什么这样设计，能否在失败时定位和降级，而不是能否背出名词。</p>
+</blockquote>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · 阅读型课程 · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">本项目：金宝游戏 Agent</a></p>
+</footer>
+</main>
+</div>
+
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

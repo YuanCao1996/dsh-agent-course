@@ -118,6 +118,31 @@ export function apply(ctx, config) {
 - 安装成功不等于 slot 注册成功；必须在会话里实际看到效果。
 - 不同 DSH 版本的 slot 名称可能变化，不要硬编码旧模板。
 
+## 面试题：插件安装成功，但功能没有出现，怎么排查？
+
+> 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。
+
+**题目**：用户说“插件装上了但没效果”，你会按什么顺序定位？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：把“安装成功”拆成五道门：包可安装、插件行启用、Host 入口加载、Client 模块加载、slot 注册并渲染。任何一道门失败，表现都可能是“没变化”。
+2. **画机制**：对照本章图，`package.json` 的 `dsh.bundle.patch` 和 `dsh.client` 是两条路径；Patch 进入 Loader→Fiber→`apply`，Client 声明进入 `__DSH_BOOT__`→`ModuleLoader`。
+3. **落到本项目**：金宝不是插件，但同样有“安装/启动/新会话/能力验证”链路；发布包缺文件、overlay 脚本编码错误、slot 名变更，都会表现为“看起来没效果”。
+4. **讲权衡**：先查最小可观测证据（插件行、诊断日志、新会话），再查 slot 名/kind/scope；不要一上来改代码。
+
+**面试官追问**：`dsh.client.inject` 是服务注入吗？  
+**答**：不是。源码注释明确它是客户端包名依赖，不是 Cordis 服务注入；这是常见误读。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 DSH 插件的关键是**可安装的 Bundle 边界 + 明确的 Host/Client 职责 + 安装后的能力验证**，不是把整个应用塞进一个 `index.js`。

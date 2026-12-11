@@ -79,6 +79,31 @@ flowchart TB
 - 没有 evaluator，错误建议直接播出。
 - 把工作流硬说成 Agent，架构和成本都失真。
 
+## 面试题：什么时候用 Workflow，什么时候用 Agent？
+
+> 来源：[Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。
+
+**题目**：老板说“上个 Agent”，你会先问什么？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：先判断任务是否需要动态决策。固定、可拆分、可验证的流程优先 Workflow；需要边做边看、工具循环、动态路径才上 Agent。
+2. **画机制**：对照本章图，先问“真的需要 Agent 吗”，再在 Workflow、Agent、先不要之间选型；常见模式有 chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、ReAct。
+3. **落到本项目**：金宝主链路是“固定阶段路由 + 单 Agent 生成 + 规则校验”，不是自由规划 + 多工具循环；因为对局状态变化快、建议要可解释/可去重、真实操作被限制在 fixture。
+4. **讲权衡**：Agent 灵活但延迟、成本、不可预测性更高；Workflow 可控但覆盖不了开放任务。选型标准是可预测性、成本、可验证性，不是“越自主越先进”。
+
+**面试官追问**：怎么证明不该用 Agent？  
+**答**：列出固定步骤和确定性接口，用 Workflow 先跑基线；如果失败主要集中在“需要动态选择下一步”，再引入 Agent，并用同一评测集对比。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 模式选择的标准是**可预测性、成本、可验证性**，不是“越自主越先进”。

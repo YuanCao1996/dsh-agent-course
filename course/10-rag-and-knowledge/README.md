@@ -67,6 +67,31 @@ const result = await search({ game: 'lol', query: champion, filter: { _type: 'au
 - 检索结果太长：挤占上下文预算。
 - 只信检索、不做事实校验：错误描述被播出去。
 
+## 面试题：RAG 系统怎么评估？混合检索和 Rerank 怎么用？
+
+> 来源：[淘天 Agent 一面 RAG 记录](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。
+
+**题目**：知识库“有答案”但模型答错，你怎么定位是检索、排序还是生成的问题？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：分层评估：检索看 Recall@K/MRR/nDCG，生成看 Faithfulness/相关性，端到端看答案正确率、延迟和成本。
+2. **画机制**：对照本章图，问题 → 检索 → 名称/版本/新鲜度校验 → 裁剪 → 上下文；词表缺失要标记未知，不能猜。
+3. **落到本项目**：金宝的知识层是本地 JSON 快照 + 搜索工具，不接向量库；先做名称归一、版本/新鲜度校验，再按预算裁剪。名称对不上、版本过期、结果太长，都会让 RAG 失效。
+4. **讲权衡**：混合检索（BM25+向量+RRF）提升召回，但增加延迟和调参成本；Rerank 提精度但更贵。没有标注集时，先做小规模人工评估和 bad case 分析。
+
+**面试官追问**：RAG 和微调怎么选？  
+**答**：让模型“知道新知识”优先 RAG；让模型“稳定学会某种输出/推理模式”才考虑微调。多数应用先 RAG。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 RAG 的关键是**数据版本、名称校验、结果裁剪**；不是“接一个向量库”就结束。

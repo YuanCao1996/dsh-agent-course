@@ -33,5 +33,6 @@
 - [Prompt Injection 与数据安全](../appendices/prompt-injection-security.md)
 - [Lumine 2 案例](../appendices/lumine2-case-study.md)
 - [DSH 源码对照审计](../appendices/dsh-source-audit.md)
+- [面试题索引：每章一道可回答的题](../appendices/interview-questions.md)
 
 每章结构见 [../templates/chapter-template.md](../templates/chapter-template.md)。

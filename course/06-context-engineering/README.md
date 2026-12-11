@@ -102,6 +102,31 @@ Lumine 2 的 SASH 把上下文分成两个时间尺度：
 | 知识 | 本地知识快照 + 搜索工具 |
 | 规则 | 系统提示 + 阶段任务 |
 
+## 面试题：上下文窗口有限，如何避免“上下文腐化”？
+
+> 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。
+
+**题目**：把更多历史塞进窗口，效果反而变差，为什么？你会怎么设计上下文？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：上下文不是越多越好。无关内容会稀释注意力，出现 Lost in the Middle；要按“本轮任务需要什么证据”做字段裁剪，而不是只做长度截断。
+2. **画机制**：对照本章图，原始日志 → 字段裁剪 → `compact` → prompt；预算 7,800/8,000 是硬约束。
+3. **落到本项目**：`cloud-agent` 只传 `current_match_state`、`equipment_decision`、`client_context`、`facts`；`compact` 只留最近 6 条事件、3 条触发观察、最多 5 个敌人。候选与已拥有强化分开，未知显式标记。
+4. **讲权衡**：裁得越狠越省 token，但可能丢关键证据；阶段任务决定哪些事实必须保留。还要在上下文变化后做 validity 校验，旧回复不能直接复用。
+
+**面试官追问**：怎么衡量上下文策略有效？  
+**答**：看任务准确率、引用证据命中率、超限拒绝率、p95 延迟和成本；不能只看“prompt 变短了”。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 上下文工程不是“更长”，而是**更相关、更结构化、更可验证**。

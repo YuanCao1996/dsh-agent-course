@@ -113,6 +113,31 @@ Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Ag
 - 悬浮窗脚本有语法/编码问题时，页面看起来“没效果”，实际是解析失败。
 - 只做仿真不等于真实可用；仿真验证的是接口、时序和回归，不是真实对局胜率。
 
+## 面试题：如何测试一个“不确定”的 Agent？
+
+> 来源：[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[Harness 工程面试](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)。
+
+**题目**：模型输出不确定、游戏状态又一直在变，你怎么做可重复的测试？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：把“模型不确定性”与“环境不确定性”分开。环境用 fixture + 假 API 固定，模型用 mock/固定回复或记录回放固定；能确定的部分写断言，不能确定的部分做统计评估。
+2. **画机制**：对照本章图，录制 → 假 LCU/Live → fixture → collector；真实客户端存在时拒绝启动仿真。
+3. **落到本项目**：`record-match.mjs` 录制时间线，`fake-client.mjs` 回放 LCU/Live，`fixture.exe` 显示受控窗口，真实 collector 跑闭环；输出 `offer/pick/phase` 断言和截图报告。
+4. **讲权衡**：仿真能证明接口、时序、回归，不证明真实对局胜率；要明确“这一层测什么、不测什么”。
+
+**面试官追问**：为什么不直接连真实客户端测？  
+**答**：不可重复、有账号/合规风险，而且真实操作会越过安全边界；fixture 是工程选择，不是能力妥协。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 游戏 Agent 的难点不是“让模型说一句建议”，而是**稳定的数据采集 + 可复现的仿真 + 可验证的动作/评测闭环**。

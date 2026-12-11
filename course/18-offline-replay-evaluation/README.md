@@ -80,6 +80,31 @@ Lumine 2 公开了 8,788 小时、134 个游戏的数据，以及每步画面、
 - 回放速度/偏移设置错误，错过卡牌窗口。
 - 用回放结果声称“真实胜率提升”。
 
+## 面试题：离线回放能证明什么？如何避免“用回放冒充真实效果”？
+
+> 来源：[淘天 Agent 一面 RAG 评估](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。
+
+**题目**：你用录制回放跑出一组好结果，能说明线上一定有效吗？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：回放能证明链路可复现、识别/决策可回归、接口时序正确；不能证明真实对局胜率或用户价值。
+2. **画机制**：对照本章图，录制一次 timeline → 假 LCU/Live → fixture → collector → report；同一输入可重复跑，输出断言和截图。
+3. **落到本项目**：`timeline.jsonl` 驱动 fake client 和 fixture，真实 collector/main/overlay 跑闭环；报告断言 `offer/pick/phase`，截图回归覆盖 UI。34 项测试是回归，不是效果证明。
+4. **讲权衡**：回放可能过拟合录制数据，缺少真实分布；要保留 holdout、做反事实/扰动、区分“链路通过”和“策略更优”。对外表述要明确边界。
+
+**面试官追问**：怎么证明改版更好？  
+**答**：离线用固定回放做回归，线上做小流量 A/B，看端到端建议有效率、延迟、重复率和用户反馈；不能只看离线准确率。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 离线回放能证明**链路可复现、识别/决策可回归**；不能替代真实对局效果验证。

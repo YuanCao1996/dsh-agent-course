@@ -77,6 +77,31 @@ ctx.effect(() => {
 - 重启时机判断错误，以为已生效其实还是旧代码。
 - 配置文件权限过宽，泄露 token。
 
+## 面试题：插件配置、热更新和资源清理怎么设计？
+
+> 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。
+
+**题目**：配置改了但插件行为没变，或者热更新后旧资源还占着，怎么排查和设计？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：配置是启动前同步校验，资源必须可清理；HMR 不等于所有改动立即生效，替换已安装包通常需要 restart。
+2. **画机制**：对照本章图，Config → Fiber 状态（PENDING/LOADING/ACTIVE/FAILED/UNLOADING/DISPOSED）→ `apply` 注册 effect → 逆序 dispose。
+3. **落到本项目**：金宝有自己的 `settings.json`、overlay 显示配置和 cleanup 脚本；启动/关闭 collector、overlay、server 要有明确生命周期，避免残留进程。
+4. **讲权衡**：配置整体替换而非深合并；异步配置校验不支持；清理可异步但要按逆序 await，避免旧 timer/监听器泄漏。
+
+**面试官追问**：配置校验失败会怎样？  
+**答**：插件不进入 ACTIVE，通常进入 FAILED；日志未必显眼，所以要主动验证插件行和诊断信息。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 配置和生命周期的关键是**声明式 schema、可清理资源、明确生效条件**。

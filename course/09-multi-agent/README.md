@@ -72,6 +72,31 @@ flowchart TB
 - 没有停止条件，Agent 之间互相触发。
 - 为了“多 Agent”而多 Agent，简单任务反而更慢。
 
+## 面试题：多 Agent 主从架构如何设计通信、异常和 Token 预算？
+
+> 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[字节番茄 Agent 一面](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md)。
+
+**题目**：主 Agent 拆任务给子 Agent，怎么保证不超时、不重复、不把 Token 烧光？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：主 Agent 只做编排与验收，子 Agent 只拿最小任务包；用消息/事件解耦，超时、重试、降级、结果校验缺一不可。
+2. **画机制**：对照本章图，主从、分工、辩论、团队四种拓扑；先证明单 Agent 瓶颈，再拆团队。
+3. **落到本项目**：金宝目前是“单主 Agent + 多个专用任务”（云端/本地/观众任务/教练调度），不是完整多 Agent 团队；共享状态要带版本，避免多个 Agent 互相覆盖。
+4. **讲权衡**：多 Agent 的收益是职责隔离与并行，成本是通信、上下文不一致和 Token 线性上升；子 Agent 默认禁止无限递归，设置最大深度和全局预算。
+
+**面试官追问**：Planner/Worker/Reviewer 工具权限一样吗？  
+**答**：不一样。Planner 只读计划所需信息，Worker 按职责拿最小工具，Reviewer 只读+测试，执行层按角色鉴权，不能只靠 Prompt。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 多 Agent 的价值是**职责隔离与并行**，不是数量。先证明单 Agent 的瓶颈，再拆团队。

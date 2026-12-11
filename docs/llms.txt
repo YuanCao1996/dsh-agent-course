@@ -8,4 +8,5 @@ open-source projects, project implementation notes, pitfalls, code snippets and 
 - Learning paths: learning-paths.md
 - Chapters: course/
 - Glossary: glossary.md
+- Interview questions: appendices/interview-questions.md
 - Security boundary: SECURITY.md

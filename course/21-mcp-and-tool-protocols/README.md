@@ -136,6 +136,31 @@ server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) => {
 - 本地 HTTP/SSE Server 监听 `0.0.0.0`，把工具暴露到局域网。
 - 工具名重复或语义模糊，模型选错工具。
 
+## 面试题：MCP 和 Function Calling 是什么关系？多工具如何路由和安全治理？
+
+> 来源：[工具调用面试指南](https://github.com/bcefghj/ai-agent-interview-guide)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。
+
+**题目**：已经有 Function Calling，为什么还需要 MCP？工具上百个时怎么选？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：Function Calling 解决“模型怎么表达调用”，MCP 解决“工具能力怎么标准化暴露和连接”；两者互补，不是替代。
+2. **画机制**：对照本章图，M×N 集成收敛为 M+N；Host → Client → Server，Server 暴露 Tools/Resources/Prompts，传输可用 stdio/HTTP。
+3. **落到本项目**：金宝目前没有 MCP Server/Client，用自有 HTTP/SSE 教练服务和 DSH 工具；如果 MCP 化，对局快照→Resource、只读查询→Tool、教练回复→有副作用 Tool（需确认）、阶段提示词→Prompt。
+4. **讲权衡**：MCP 提升复用和治理，但增加协议、版本、权限、审计复杂度；工具多时先做路由/分组，不能把上百个工具描述全塞给模型。安全上禁止把密钥放进模型上下文，写操作要审批/幂等。
+
+**面试官追问**：MCP 一定比 Function Calling 好吗？  
+**答**：不一定。单应用、少量工具时直接 Function Calling 更简单；需要跨 Host 复用、独立进程/权限边界时再上 MCP。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 MCP 的价值是**标准化的工具/资源边界**。引入前先问：现有工具接口是否已经足够？引入后要补的是版本、权限、审计和错误语义，而不只是“多一个协议”。

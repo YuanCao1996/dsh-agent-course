@@ -88,6 +88,31 @@ if (plan.skip) return
 - 触发频率过高，模型请求排队，建议迟到。
 - 只发计划不记录状态，无法判断是否重复。
 
+## 面试题：Plan-and-Execute 和 ReAct 有什么区别？什么时候用 DAG？
+
+> 来源：[字节番茄小说 Agent 一面](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。
+
+**题目**：长任务里 ReAct 容易“只见树木不见森林”，你会怎么改？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：ReAct 每步重新思考，灵活但容易漂移、Token 高；Plan-and-Execute 先出计划再执行，长任务更稳。计划不一定是 DAG，但 DAG 能把依赖、并行、重试和恢复显式化。
+2. **画机制**：对照本章图，触发 → 阶段路由 → 计划 + 依赖指纹 → 校验 → 复用/重生成。
+3. **落到本项目**：金宝没有做通用 DAG，而是固定阶段路由（opening/purchase/death/postAugment/...）；每个阶段有触发、去重、validity、backpressure。因为对局状态变化快，固定阶段比自由规划更可控。
+4. **讲权衡**：DAG 提高并行和可恢复性，但计划/调度/状态管理更复杂；简单任务上 Plan-and-Execute 可能多一次模型调用，不划算。
+
+**面试官追问**：计划执行到一半发现错了怎么办？  
+**答**：只重规划受影响的子图，保留已完成节点的 checkpoint；不要让整个任务从头再来。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 规划的核心是**阶段边界、事实依据、过期机制**，不是计划文本的长度。

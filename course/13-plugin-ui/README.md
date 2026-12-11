@@ -82,6 +82,31 @@ slot 名 `conversation.composer.dock` 已在 `dsh-client-ui-conversation/src/cli
 - 客户端代码没有清理逻辑，热更新后重复注册。
 - 没有在真实会话中验证，只看了安装日志。
 
+## 面试题：插件 UI 安装成功但页面没变化，如何定位？
+
+> 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。
+
+**题目**：用户装了 UI 插件，插件列表能看到，但会话里没有出现组件，怎么排查？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：按五道门查：安装/启用、Client 模块加载、slot 注册、React 渲染、清理。安装成功只代表第一道门。
+2. **画机制**：对照本章图，`dsh.client` 声明 → client-modules 扫描 → `__DSH_BOOT__` → `ModuleLoader` → slot。slot 名、kind、scope 任一不匹配都可能静默失败。
+3. **落到本项目**：金宝悬浮窗是独立 WinForms 进程，不是 DSH Client 插件；如果要做插件 UI，应参考 `client.js` 模板和 slot 源码，不要照搬悬浮窗。
+4. **讲权衡**：UI 插件要同时验证安装、启用、Client 加载、slot 注册和实际渲染；热更新后还要检查重复注册和清理。
+
+**面试官追问**：`conversation.composer.dock` 是什么？  
+**答**：源码确认它是 `conversation.composer.bar` 的子 slot，kind=list、scope=session；注册 API 的完整约束仍需以实际版本为准。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 UI 插件要同时验证**安装、启用、Client 加载、slot 注册、实际渲染**五件事。

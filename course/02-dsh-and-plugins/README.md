@@ -110,6 +110,31 @@ import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
 - 只看安装成功，不看插件行是否启用、新会话是否加载、Client 是否报错。
 - 不同 DSH 版本的 slot/API 会变化；文档和真实插件仓库必须一起看。
 
+## 面试题：如何理解 Agent = Model + Harness？DSH 的 Host/Client 如何体现？
+
+> 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码对照审计](../appendices/dsh-source-audit.md)。
+
+**题目**：模型决定能力上限，Harness 决定什么？请结合 DSH 的插件模型回答。
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：Harness 是包裹在模型外的执行与治理系统，负责会话、工具、上下文、生命周期、权限和观测；模型决定“能不能”，Harness 决定“能不能稳定工程化”。
+2. **画机制**：对照本章图，Host 管模型/工具/会话，Client 管 slot/组件/UI；Profile 包含 Bundle，Bundle 用 Patch 插入插件。
+3. **落到本项目**：金宝不是 DSH 插件包，而是把 DSH 当运行时依赖；自己的 `main.mjs` 装配 collector、Agent、overlay、server。插件化边界应只切“数据/工具/命令/面板”，不把游戏采集、发布升级、真实操作塞进插件。
+4. **讲权衡**：Host-only 插件可以没有 Client；Client 也可以只做 UI。插件生命周期、配置校验和清理，属于 Harness 的治理职责。
+
+**面试官追问**：怎么验证插件真的生效？  
+**答**：不是看安装日志，而是看插件行启用、新会话加载、Host/Client 诊断、能力实际可用；这也是第 03 章的验收清单。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 DSH 的核心是 Host/Client 插件模型；本项目的核心是独立桌面 Agent 应用。两者要分清，不要把产品的复杂度误当成插件机制。

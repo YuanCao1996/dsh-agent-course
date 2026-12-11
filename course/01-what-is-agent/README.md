@@ -102,6 +102,31 @@ const facts = {
 - `context` 越长越好是错觉：Prompt 有预算上限，超限会被网关拒绝。
 - 没有终止条件时，Agent 会在同一状态反复请求模型，产生重复播报。
 
+## 面试题：Agent 和普通 Chatbot 的本质区别是什么？
+
+> 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。
+
+**题目**：都在调用大模型，为什么有的叫 Agent，有的只能叫 Chatbot？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：Chatbot 是“单次、无状态”的输入输出；Agent 是“目标驱动 + 工具 + 记忆 + 循环反馈”的闭环执行体。
+2. **画机制**：对照本章图，观察 → 决策 → 行动 → 反馈；中间要有 Context、Tool、Memory 三个边界，以及终止条件。
+3. **落到本项目**：金宝同样是闭环，但“行动”被限制为写广播/悬浮窗建议；真实操作不执行，fixture 内才允许动作。没有终止条件时，模型会在同一状态反复请求，产生重复播报。
+4. **讲权衡**：Agent 的自主性越强，越需要预算、步数上限、人工确认和可观测性；固定流程能解决的任务，不应该强行上 Agent。
+
+**面试官追问**：Agent 的组成部分？  
+**答**：规划、记忆、工具使用是经典三件套；工程上还要补终止条件、状态管理和安全边界。只背“Planning/Memory/Tool”不够，要能落回本章图的反馈边。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 Agent 的关键是**闭环 + 明确的工具/记忆边界 + 可验证的终止条件**，而不是把一切塞进 prompt。

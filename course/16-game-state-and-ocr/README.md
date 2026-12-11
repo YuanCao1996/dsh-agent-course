@@ -72,6 +72,31 @@ const state = compactState(all)
 - OCR 把标签/残字当卡名。
 - 面板动画/原画面 hover 干扰选卡判定。
 
+## 面试题：OCR/多模态结果如何融合与校验？
+
+> 来源：[美团多模态 Agent 一面](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。
+
+**题目**：截图 OCR 识别出三个卡名，你敢直接当成玩家已拥有吗？
+
+**答题框架图**
+
+```mermaid
+flowchart LR
+  A["先给结论"] --> B["画机制"] --> C["落到项目"] --> D["讲权衡"]
+```
+
+**答题骨架**
+
+1. **先给结论**：OCR 只是观察，不是事实。要把 LCU/Live 的结构化数据、截图候选、玩家确认分开，做多源交叉验证。
+2. **画机制**：对照本章图，LCU/Live/截图 → 合并状态 → OCR+词表归一 → 候选 offer → 确认/未知；未收录或形近字要标记未知，不能猜。
+3. **落到本项目**：`collector` 同时读 LCU 阶段、Live `allgamedata` 和截图；`capture-augments` 找窗口、PrintWindow/屏幕回退、OCR 标题；轮次变化或玩家确认后才写入 `ownedAugments`。
+4. **讲权衡**：全屏视觉模型泛化好但慢、贵、定位不稳；固定卡位+词表快且可解释，但布局一变就要维护。窗口必须前台，否则截到桌面。
+
+**面试官追问**：怎么降低 OCR 误判？  
+**答**：卡位约束、词表/形近字归一、同一槽位多读一致才采纳、冲突置空、必要时让玩家确认；同时记录证据链，便于回放定位。
+
+> 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
+
 ## 小结
 
 游戏状态要**多源交叉验证**；OCR 是观察，不是事实本身。

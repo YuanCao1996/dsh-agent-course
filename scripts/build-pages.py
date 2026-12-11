@@ -80,6 +80,9 @@ def rewrite_links(text, prefix, page_kind):
             "appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
             "../../appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
             "../appendices/dsh-source-audit.md": prefix + "dsh-source-audit.html",
+            "appendices/interview-questions.md": prefix + "interview-questions.html",
+            "../../appendices/interview-questions.md": prefix + "interview-questions.html",
+            "../appendices/interview-questions.md": prefix + "interview-questions.html",
         }
         if target in base_map:
             return "](" + base_map[target] + ")"
@@ -148,6 +151,7 @@ def sidebar(prefix, active=None):
         ("glossary.html", "术语表"),
         ("references-papers.html", "参考文献索引"),
         ("references-projects.html", "高赞项目索引"),
+        ("interview-questions.html", "面试题索引"),
         ("dsh-compatibility.html", "DSH 兼容矩阵"),
         ("prompt-injection-security.html", "Prompt Injection 与数据安全"),
         ("lumine2-case-study.html", "Lumine 2 案例"),
@@ -266,6 +270,7 @@ simple = [
     ("chapter-template", "章节模板", "templates/chapter-template.md"),
     ("references-papers", "参考文献索引", "references/papers.md"),
     ("references-projects", "高赞项目索引", "references/projects.md"),
+    ("interview-questions", "面试题索引", "appendices/interview-questions.md"),
     ("dsh-compatibility", "DSH 兼容矩阵", "appendices/dsh-compatibility.md"),
     ("prompt-injection-security", "Prompt Injection 与数据安全", "appendices/prompt-injection-security.md"),
     ("lumine2-case-study", "Lumine 2 案例拆解", "appendices/lumine2-case-study.md"),
