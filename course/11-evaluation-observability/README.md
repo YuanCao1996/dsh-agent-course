@@ -25,6 +25,10 @@ flowchart TB
 | 离线回放 | 整条链路可复现 | 真实对局胜率 |
 | 线上观测 | 延迟、失败、成本 | 未定义指标 |
 
+![评测分层：每一层只回答它能回答的问题](../../assets/media/diagrams/chapters/11-evaluation-observability.gif)
+
+*图：评测从单元测试逐级升到线上观测；每一层只回答它能回答的问题。*
+
 ## 参考文献
 
 - [OpenAI Evals](https://github.com/openai/evals)（约 20k star）

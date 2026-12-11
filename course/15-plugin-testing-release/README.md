@@ -25,6 +25,10 @@ flowchart LR
 | new session | 代码是否真正加载 |
 | uninstall/upgrade | 清理与替换 |
 
+![插件发布：构建、安装、验证与回滚](../../assets/media/diagrams/chapters/15-plugin-testing-release.gif)
+
+*图：发布链路从干净 worktree 到新会话验证和回滚；application/warnings 才决定变更是否 live。*
+
 ## 参考文献
 
 - DSH 官方插件文档：`references/plugin-development.md`、`references/plugin-details.md`

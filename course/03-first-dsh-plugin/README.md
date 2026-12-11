@@ -26,6 +26,10 @@ my-plugin/
 | `locale/*.json` | 插件标题、描述、详情文档 |
 | `icon.svg` | 插件图标 |
 
+![第一个 DSH 插件：文件、安装与验收](../../assets/media/diagrams/chapters/03-first-dsh-plugin.gif)
+
+*图：最小 Bundle 的文件、安装链和四道验收；安装成功不代表能力可用。*
+
 ## 参考文献
 
 - DSH 官方插件文档：`dsh-doc` 技能的 `references/plugin-development.md`、`references/host-plugin.md`

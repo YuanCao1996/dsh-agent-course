@@ -25,6 +25,10 @@ flowchart LR
 | collector | 真实产品采集 |
 | report | offer/pick/phase/截图 |
 
+![离线回放：录制一次，回放很多次](../../assets/media/diagrams/chapters/18-offline-replay-evaluation.gif)
+
+*图：录制一次、回放多次；同一 timeline 驱动假 API、fixture、collector 和断言。*
+
 ## 参考文献
 
 - [Decision Transformer](https://arxiv.org/abs/2106.01345)（2021-06）

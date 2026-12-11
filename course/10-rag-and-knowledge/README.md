@@ -23,6 +23,10 @@ flowchart LR
 | 对局事实 | 当前装备、候选 | 实时 |
 | 攻略/经验 | 打法、克制 | 版本相关 |
 
+![RAG：检索只是中间一步](../../assets/media/diagrams/chapters/10-rag-and-knowledge.gif)
+
+*图：检索之后还有名称、版本、新鲜度和预算校验；词表缺失应标记未知。*
+
 ## 参考文献
 
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)（2020-05）

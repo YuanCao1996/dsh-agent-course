@@ -31,6 +31,10 @@ flowchart TB
 | L3 | 短时战斗微操 | fixture + 严格评测 |
 | L4 | 全自动对局 | 不做 |
 
+![Capstone：L0-L4 能力阶梯与安全闸门](../../assets/media/diagrams/chapters/19-capstone-safe-operation.gif)
+
+*图：L0-L4 能力阶梯，本项目停在 L0；每升一级都要补对应的安全闸门。*
+
 ## 参考文献
 
 - [Voyager](https://arxiv.org/abs/2305.16291)（2023-05）

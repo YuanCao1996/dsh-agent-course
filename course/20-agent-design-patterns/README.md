@@ -29,6 +29,10 @@ flowchart TB
 
 **先问：这个任务真的需要 Agent 吗？** 固定流程用工作流往往更便宜、更稳定。
 
+![设计模式：先问需不需要 Agent](../../assets/media/diagrams/chapters/20-agent-design-patterns.gif)
+
+*图：先判断任务是否需要 Agent，再在工作流、Agent 和“先不要”之间选型。*
+
 ## 参考文献
 
 - [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)（2024-12）

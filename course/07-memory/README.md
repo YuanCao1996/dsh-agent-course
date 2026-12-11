@@ -49,6 +49,10 @@ flowchart TB
 
 `tools/dsh-onboarding/overlay-state.mjs` 负责把状态投影成悬浮窗视图；它不是模型记忆，而是显示层状态。
 
+![记忆分层：日志、快照、上下文与跨局偏好](../../assets/media/diagrams/chapters/07-memory.gif)
+
+*图：日志、快照、上下文、跨局偏好的分层；按 matchId/TTL 读取，并做隐私隔离。*
+
 ### 代码片段
 
 ```js

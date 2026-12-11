@@ -29,6 +29,10 @@ flowchart LR
 | Resource | 可读取的数据，例如文件、状态快照 |
 | Prompt | 可复用的提示词模板 |
 
+![MCP：把 M×N 集成收敛成 M+N](../../assets/media/diagrams/chapters/21-mcp-and-tool-protocols.gif)
+
+*图：M×N 集成收敛为 M+N 协议边界；Host 通过 Client 连接 Server，Server 暴露 Tools/Resources/Prompts。*
+
 ### MCP 的三种能力
 
 | 能力 | 适合 | 本项目对应 |

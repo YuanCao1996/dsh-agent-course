@@ -24,6 +24,10 @@ flowchart LR
 | 技能名 + 参数 | 可校验、可审计 |
 | 技能组合 | 表达力强但需编排 |
 
+![Action DSL：把随便点缩成可校验的动作](../../assets/media/diagrams/chapters/17-skill-library-action-dsl.gif)
+
+*图：自由坐标与结构化 Action DSL 的对比；白名单、范围、状态和频率校验后，动作才进入 fixture。*
+
 ## 参考文献
 
 - [Voyager](https://arxiv.org/abs/2305.16291)（2023-05）

@@ -24,6 +24,10 @@
 - 踩过的坑
 - 代码片段与表格
 
+![课程地图：阅读路径与每章固定结构](../../assets/media/diagrams/chapters/00-course-map.gif)
+
+*图：课程主线从概念、宿主、证据、仿真到验收；每章的固定结构保证内容可对照、可复查。*
+
 ## 参考文献
 
 - [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568)（2024-01）

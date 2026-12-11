@@ -27,6 +27,10 @@ flowchart TB
 | 辩论 | 多方案评估 | 成本高、收敛慢 |
 | 团队 | 长期协作任务 | 通信与状态复杂 |
 
+![多 Agent：先选拓扑，再谈数量](../../assets/media/diagrams/chapters/09-multi-agent.gif)
+
+*图：四种多 Agent 拓扑；先证明单 Agent 瓶颈，再按职责隔离或并行需求拆分。*
+
 ## 参考文献
 
 - [AutoGen](https://arxiv.org/abs/2308.08155)（2023-08）

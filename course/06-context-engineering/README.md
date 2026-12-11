@@ -68,6 +68,10 @@ const compact = {
 
 `auto-coach.mjs` 使用 `fitPromptBudget` 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。
 
+![上下文工程：从全塞进去到预算内裁剪](../../assets/media/diagrams/chapters/06-context-engineering.gif)
+
+*图：上下文从原始日志逐层裁成 facts、compact 和 prompt；预算 7,800/8,000 是硬约束。*
+
 ## 相关工作：Lumine 2 的 SASH
 
 Lumine 2 的 SASH 把上下文分成两个时间尺度：

@@ -32,6 +32,10 @@ flowchart TB
 | Host | 主进程侧能力 | 不是 UI |
 | Client | 浏览器侧 UI | 不是工具实现 |
 
+![DSH 的 Host / Client 与 Profile / Bundle / Patch](../../assets/media/diagrams/chapters/02-dsh-and-plugins.gif)
+
+*图：Host 负责能力，Client 负责呈现；Profile 包含 Bundle，Bundle 用 Patch 把插件插入配置。金宝是独立应用，不是插件包。*
+
 ## 参考文献
 
 - [DSH 插件开发文档（本机安装包内）]：`dsh-doc` 技能的 `references/plugin-development.md`

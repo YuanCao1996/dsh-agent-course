@@ -91,6 +91,10 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 
 这些工具只做本地开发调试，不进产品包，也不操作真实客户端。
 
+![游戏 Agent 仿真：录制、假 API 与 fixture](../../assets/media/diagrams/chapters/05-game-agent-fixture.gif)
+
+*图：录制、假 LCU/Live、fixture 与 collector 的隔离回路；真实客户端在运行时拒绝启动仿真。*
+
 ## 相关工作：Lumine 2
 
 Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Agent：720p/5Hz 观察、30Hz 动作、SASH 双时间尺度记忆，在完整 AAA 游戏上做长程评测。

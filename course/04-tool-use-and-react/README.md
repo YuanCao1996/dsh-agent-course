@@ -30,6 +30,10 @@ sequenceDiagram
   H-->>M: 回填 Observation
 ```
 
+![ReAct：思考与行动之间隔着工具契约](../../assets/media/diagrams/chapters/04-tool-use-and-react.gif)
+
+*图：Thought → Action 之间必须经过工具契约；Observation 是工具真实返回，不是模型补写。*
+
 ## 参考文献
 
 - [ReAct](https://arxiv.org/abs/2210.03629)（2022-10）

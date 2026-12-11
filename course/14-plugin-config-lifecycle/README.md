@@ -24,6 +24,10 @@ flowchart LR
 | HMR | 热更新，不等于所有改动立即生效 |
 | Restart | 替换已安装包/新 JS 模块时通常需要 |
 
+![配置与生命周期：Fiber 状态与 effect 清理](../../assets/media/diagrams/chapters/14-plugin-config-lifecycle.gif)
+
+*图：Fiber 状态链与 effect 逆序清理；配置校验失败进入 FAILED，HMR 不等于所有改动能立即生效。*
+
 ## 参考文献
 
 - DSH 官方文档：`references/configuration.md`、`references/host-plugin.md`

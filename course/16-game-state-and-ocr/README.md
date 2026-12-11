@@ -23,6 +23,10 @@ flowchart LR
 | Live API | 实时数据 | 部分对局缺字段 |
 | 截图/OCR | 能看到面板/聊天 | 受分辨率、前景、动画影响 |
 
+![游戏状态与 OCR：多源交叉验证](../../assets/media/diagrams/chapters/16-game-state-and-ocr.gif)
+
+*图：LCU/Live/截图三源汇合，OCR 结果先成为候选，经确认才写入 owned；未知不猜。*
+
 ## 参考文献
 
 - [Riot Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api)（官方文档）

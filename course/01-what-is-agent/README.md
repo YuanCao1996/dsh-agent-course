@@ -18,6 +18,10 @@ flowchart LR
   O2 --> D
 ```
 
+![Agent 的最小闭环](../../assets/media/diagrams/chapters/01-what-is-agent.gif)
+
+*图：Agent 的闭环不是一次问答；工具、上下文、记忆各有边界，终止条件让循环停下来。*
+
 三个容易混淆的概念：
 
 | 概念 | 是什么 | 不是什么 |

@@ -23,6 +23,10 @@ flowchart TB
 | Component | React 组件 |
 | inject | 声明依赖的 Client 服务 |
 
+![插件 UI：五道门都过了才算显示](../../assets/media/diagrams/chapters/13-plugin-ui.gif)
+
+*图：安装、启用、Client 加载、slot 注册、渲染五道门；任何一道失败都可能表现为“页面没变化”。*
+
 ## 参考文献
 
 - DSH 官方插件文档：`references/ui-plugin.md`
