@@ -80,13 +80,13 @@
 
 ![金宝 Agent 与仿真数据流](assets/architecture/project-dataflow.svg)
 
-### 高光片段与悬浮窗
+### 官网实战演示：三连决胜与实时建议
 
-下面是从真实对局录像中截取的高光团战片段，以及本地仿真回放时截取的悬浮窗建议面板。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
+下面截取自金宝官网实战演示视频：三连决胜瞬间，顶部可见金宝实时建议浮条。该片段为官网的王者荣耀案例，用来说明“多杀瞬间 + 悬浮建议”的产品形态；LoL 回放链路见第 18 章。
 
-![高光团战片段](assets/screenshots/real-match-replay.jpg)
+![官网实战演示：三连决胜](assets/screenshots/real-match-replay.jpg)
 
-![悬浮窗：团战建议与追问](assets/screenshots/real-match-overlay.jpg)
+![三连决胜瞬间的实时建议浮条](assets/screenshots/real-match-overlay.jpg)
 
 ## 参考与灵感
 
