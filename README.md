@@ -80,13 +80,13 @@
 
 ![金宝 Agent 与仿真数据流](assets/architecture/project-dataflow.svg)
 
-### 离线回放截图
+### 高光片段与悬浮窗
 
-下面是用真实对局录像 + fixture + 假 LCU/Live 回放时截取的悬浮窗效果。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
+下面是从真实对局录像中截取的高光团战片段，以及本地仿真回放时截取的悬浮窗建议面板。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
 
-![真实对局回放：悬浮窗与六件推荐](assets/screenshots/real-match-overlay.jpg)
+![高光团战片段](assets/screenshots/real-match-replay.jpg)
 
-![真实对局回放全屏](assets/screenshots/real-match-replay.jpg)
+![悬浮窗：团战建议与追问](assets/screenshots/real-match-overlay.jpg)
 
 ## 参考与灵感
 
