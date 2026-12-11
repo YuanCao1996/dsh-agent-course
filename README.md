@@ -82,11 +82,11 @@
 
 ### LoL 海克斯大乱斗：5 杀实战与悬浮窗
 
-下面截取自金宝官网 LoL 演示视频：本局 KDA 为 **5/3/15**，画面为双杀瞬间，右侧可以看到金宝悬浮窗与实时建议。
+下面截取自金宝官网 LoL 演示视频：本局 KDA 为 **5/3/15**。第一张是双杀瞬间，第二张是三张海克斯卡识别与右侧悬浮窗。
 
-![LoL 海斗实战：本局 5 杀](assets/screenshots/real-match-replay.jpg)
+![LoL 海斗实战：双杀瞬间，本局 5 杀](assets/screenshots/real-match-replay.jpg)
 
-![右侧悬浮窗：KDA 与实时建议](assets/screenshots/real-match-overlay.jpg)
+![三张海克斯卡与右侧悬浮窗](assets/screenshots/real-match-overlay.jpg)
 
 ## 参考与灵感
 
