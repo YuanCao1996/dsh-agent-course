@@ -130,7 +130,7 @@ if (plan.skip) return
 </tr>
 </tbody>
 </table>
-<p><img alt="建议失效：看依赖指纹，不看心情" src="../assets/media/diagrams/advice-invalidation.gif" /></p>
+<p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/advice-invalidation-poster.jpg" aria-label="建议失效：看依赖指纹，不看心情"><source src="../assets/media/diagrams/advice-invalidation.mp4" type="video/mp4"><img alt="建议失效：看依赖指纹，不看心情" src="../assets/media/diagrams/advice-invalidation.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：手绘风失效判定。建议绑定的依赖指纹一变（新强化、装备、阶段），旧建议立即失效并重算；指纹没变则继续复用。只设 TTL、不做指纹校验，会把自相矛盾的建议留在窗口里。</em></p>
 <h2 id="_8">踩过的坑</h2>
 <ul>
@@ -148,7 +148,7 @@ if (plan.skip) return
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script src="../assets/search.js"></script>
 <script src="../assets/site.js"></script>
 </body>

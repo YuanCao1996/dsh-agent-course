@@ -120,7 +120,7 @@ run-sim.mjs          假客户端 + fixture + 真实 collector
 run-full.mjs         假客户端 + fixture + 真实 main/overlay
 </code></pre>
 <p>这些工具只做本地开发调试，不进产品包，也不操作真实客户端。</p>
-<p><img alt="游戏 Agent 仿真：录制、假 API 与 fixture" src="../assets/media/diagrams/chapters/05-game-agent-fixture.gif" /></p>
+<p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/05-game-agent-fixture-poster.jpg" aria-label="游戏 Agent 仿真：录制、假 API 与 fixture"><source src="../assets/media/diagrams/chapters/05-game-agent-fixture.mp4" type="video/mp4"><img alt="游戏 Agent 仿真：录制、假 API 与 fixture" src="../assets/media/diagrams/chapters/05-game-agent-fixture.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：录制、假 LCU/Live、fixture 与 collector 的隔离回路；真实客户端在运行时拒绝启动仿真。</em></p>
 <h2 id="lumine-2">相关工作：Lumine 2</h2>
 <p>Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Agent：720p/5Hz 观察、30Hz 动作、SASH 双时间尺度记忆，在完整 AAA 游戏上做长程评测。</p>
@@ -147,7 +147,7 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script src="../assets/search.js"></script>
 <script src="../assets/site.js"></script>
 </body>

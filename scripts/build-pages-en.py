@@ -5,6 +5,7 @@ import markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "translations", "en")
 OUT = os.path.join(ROOT, "docs", "en")
+DOCS = os.path.join(ROOT, "docs")
 os.makedirs(OUT, exist_ok=True)
 
 chapter_dirs = sorted(d for d in os.listdir(os.path.join(SRC, "course")) if os.path.isdir(os.path.join(SRC, "course", d)))
@@ -52,9 +53,36 @@ def mermaidize(text):
         flags=re.S,
     )
 
+def optimize_media(html_text):
+    def repl(m):
+        tag = m.group(0)
+        alt_m = re.search(r'alt="([^"]*)"', tag)
+        src_m = re.search(r'src="([^"]+)"', tag)
+        if not src_m:
+            return tag
+        src = src_m.group(1)
+        alt = alt_m.group(1) if alt_m else ''
+        if src.endswith('.gif'):
+            rel = src
+            while rel.startswith('../'):
+                rel = rel[3:]
+            base = os.path.join(DOCS, rel)[:-4]
+            if os.path.exists(base + '.mp4') and os.path.exists(base + '-poster.jpg'):
+                mp4 = src[:-4] + '.mp4'
+                poster = src[:-4] + '-poster.jpg'
+                return (
+                    f'<video class="diagram-video" autoplay loop muted playsinline preload="metadata" '
+                    f'poster="{poster}" aria-label="{alt}">'
+                    f'<source src="{mp4}" type="video/mp4">'
+                    f'<img alt="{alt}" src="{src}" loading="lazy" decoding="async">'
+                    f'</video>'
+                )
+        return tag.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
+    return re.sub(r'<img[^>]+>', repl, html_text)
+
 def render(text):
     md.reset()
-    return mermaidize(md.convert(rewrite(text)))
+    return optimize_media(mermaidize(md.convert(rewrite(text))))
 
 def sidebar(prefix="", active=None):
     links = [
@@ -79,6 +107,7 @@ def sidebar(prefix="", active=None):
     return "".join(out)
 
 def page(title, content, active, description="DSH Agent Course English edition"):
+    mermaid_script = '<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>' if 'class="mermaid"' in content else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -106,7 +135,7 @@ def page(title, content, active, description="DSH Agent Course English edition")
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{mermaid_script}
 <script src="../assets/search.js"></script>
 <script src="../assets/site.js"></script>
 </body>

@@ -87,6 +87,7 @@ a:hover { text-decoration: underline; }
 .markdown th { background: #16263a; color: #eaf3ff; font-weight: 700; }
 .markdown tr:last-child td { border-bottom: 0; }
 .markdown img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #0d1826; margin: 12px 0; }
+.markdown video.diagram-video { display: block; max-width: 100%; height: auto; margin: 12px 0; border-radius: 12px; border: 1px solid var(--border); background: #0d1826; }
 .markdown hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 .hero { border-bottom: 1px solid var(--border); background: radial-gradient(900px 380px at 20% 0%, rgba(31,111,235,.22), transparent 65%); }
 .hero .markdown { padding-bottom: 18px; }

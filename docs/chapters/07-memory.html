@@ -109,7 +109,7 @@
 <li>为云 Agent 提供 <code>currentFacts</code></li>
 </ul>
 <p><code>tools/dsh-onboarding/overlay-state.mjs</code> 负责把状态投影成悬浮窗视图；它不是模型记忆，而是显示层状态。</p>
-<p><img alt="记忆分层：日志、快照、上下文与跨局偏好" src="../assets/media/diagrams/chapters/07-memory.gif" /></p>
+<p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/07-memory-poster.jpg" aria-label="记忆分层：日志、快照、上下文与跨局偏好"><source src="../assets/media/diagrams/chapters/07-memory.mp4" type="video/mp4"><img alt="记忆分层：日志、快照、上下文与跨局偏好" src="../assets/media/diagrams/chapters/07-memory.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：日志、快照、上下文、跨局偏好的分层；按 matchId/TTL 读取，并做隐私隔离。</em></p>
 <h3 id="_6">代码片段</h3>
 <pre><code class="language-js">async currentFacts(game, match) {
@@ -140,7 +140,7 @@
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script src="../assets/search.js"></script>
 <script src="../assets/site.js"></script>
 </body>

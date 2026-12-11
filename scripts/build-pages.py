@@ -90,10 +90,38 @@ def mermaidize(html_text):
     pattern = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
     return pattern.sub(lambda m: '<div class="mermaid">' + html.unescape(m.group(1)) + '</div>', html_text)
 
+def optimize_media(html_text):
+    """Use short MP4 loops for chapter diagrams; lazy-load all images."""
+    def repl(m):
+        tag = m.group(0)
+        alt_m = re.search(r'alt="([^"]*)"', tag)
+        src_m = re.search(r'src="([^"]+)"', tag)
+        if not src_m:
+            return tag
+        src = src_m.group(1)
+        alt = alt_m.group(1) if alt_m else ''
+        if src.endswith('.gif'):
+            rel = src
+            while rel.startswith('../'):
+                rel = rel[3:]
+            base = os.path.join(DOCS, rel)[:-4]
+            if os.path.exists(base + '.mp4') and os.path.exists(base + '-poster.jpg'):
+                mp4 = src[:-4] + '.mp4'
+                poster = src[:-4] + '-poster.jpg'
+                return (
+                    f'<video class="diagram-video" autoplay loop muted playsinline preload="metadata" '
+                    f'poster="{poster}" aria-label="{alt}">'
+                    f'<source src="{mp4}" type="video/mp4">'
+                    f'<img alt="{alt}" src="{src}" loading="lazy" decoding="async">'
+                    f'</video>'
+                )
+        return tag.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
+    return re.sub(r'<img[^>]+>', repl, html_text)
+
 def render(markdown_text, prefix, page_kind):
     md.reset()
     text = rewrite_links(markdown_text, prefix, page_kind)
-    return mermaidize(md.convert(text))
+    return optimize_media(mermaidize(md.convert(text)))
 
 def sidebar(prefix, active=None):
     links = [
@@ -124,6 +152,7 @@ def sidebar(prefix, active=None):
     return "".join(out)
 
 def page_html(title, content, prefix, active=None, description="DSH Agent Course"):
+    mermaid_script = '<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>' if 'class="mermaid"' in content else ''
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -151,7 +180,7 @@ def page_html(title, content, prefix, active=None, description="DSH Agent Course
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{mermaid_script}
 <script src="{prefix}assets/search.js"></script>
 <script src="{prefix}assets/site.js"></script>
 </body>

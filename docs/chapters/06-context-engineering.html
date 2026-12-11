@@ -118,7 +118,7 @@
 </code></pre>
 <h3 id="_6">上下文预算</h3>
 <p><code>auto-coach.mjs</code> 使用 <code>fitPromptBudget</code> 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。</p>
-<p><img alt="上下文工程：从全塞进去到预算内裁剪" src="../assets/media/diagrams/chapters/06-context-engineering.gif" /></p>
+<p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/06-context-engineering-poster.jpg" aria-label="上下文工程：从全塞进去到预算内裁剪"><source src="../assets/media/diagrams/chapters/06-context-engineering.mp4" type="video/mp4"><img alt="上下文工程：从全塞进去到预算内裁剪" src="../assets/media/diagrams/chapters/06-context-engineering.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：上下文从原始日志逐层裁成 facts、compact 和 prompt；预算 7,800/8,000 是硬约束。</em></p>
 <h2 id="lumine-2-sash">相关工作：Lumine 2 的 SASH</h2>
 <p>Lumine 2 的 SASH 把上下文分成两个时间尺度：</p>
@@ -179,7 +179,7 @@
 </footer>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script src="../assets/search.js"></script>
 <script src="../assets/site.js"></script>
 </body>
