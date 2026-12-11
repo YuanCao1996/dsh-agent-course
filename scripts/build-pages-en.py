@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
-import os, re, html, json
+import os, re, html, json, hashlib
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "translations", "en")
 OUT = os.path.join(ROOT, "docs", "en")
 DOCS = os.path.join(ROOT, "docs")
+MERMAID_DIR = os.path.join(ROOT, "assets", "mermaid")
+MERMAID_MANIFEST = {}
+try:
+    MERMAID_MANIFEST = json.load(open(os.path.join(MERMAID_DIR, "manifest.json"), encoding="utf-8"))
+except FileNotFoundError:
+    pass
 os.makedirs(OUT, exist_ok=True)
 
 chapter_dirs = sorted(d for d in os.listdir(os.path.join(SRC, "course")) if os.path.isdir(os.path.join(SRC, "course", d)))
@@ -53,6 +59,17 @@ def mermaidize(text):
         flags=re.S,
     )
 
+def static_mermaid(text):
+    def repl(m):
+        src = m.group(1)
+        h = hashlib.sha1(src.encode("utf-8")).hexdigest()[:16]
+        fn = MERMAID_MANIFEST.get(h)
+        if fn:
+            svg = open(os.path.join(MERMAID_DIR, fn), encoding="utf-8").read()
+            return '<div class="mermaid-static">' + svg + '</div>'
+        return m.group(0)
+    return re.sub(r'<div class="mermaid">(.*?)</div>', repl, text, flags=re.S)
+
 def optimize_media(html_text):
     def repl(m):
         tag = m.group(0)
@@ -82,7 +99,7 @@ def optimize_media(html_text):
 
 def render(text):
     md.reset()
-    return optimize_media(mermaidize(md.convert(rewrite(text))))
+    return optimize_media(static_mermaid(mermaidize(md.convert(rewrite(text)))))
 
 def sidebar(prefix="", active=None):
     links = [

@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
-import os, re, shutil, html, json
+import os, re, shutil, html, json, hashlib
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 ASSETS = os.path.join(DOCS, "assets")
+MERMAID_DIR = os.path.join(ROOT, "assets", "mermaid")
+MERMAID_MANIFEST = {}
+try:
+    MERMAID_MANIFEST = json.load(open(os.path.join(MERMAID_DIR, "manifest.json"), encoding="utf-8"))
+except FileNotFoundError:
+    pass
 
 chapter_dirs = sorted(
     d for d in os.listdir(os.path.join(ROOT, "course"))
@@ -90,6 +96,17 @@ def mermaidize(html_text):
     pattern = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
     return pattern.sub(lambda m: '<div class="mermaid">' + html.unescape(m.group(1)) + '</div>', html_text)
 
+def static_mermaid(html_text):
+    def repl(m):
+        src = m.group(1)
+        h = hashlib.sha1(src.encode("utf-8")).hexdigest()[:16]
+        fn = MERMAID_MANIFEST.get(h)
+        if fn:
+            svg = open(os.path.join(MERMAID_DIR, fn), encoding="utf-8").read()
+            return '<div class="mermaid-static">' + svg + '</div>'
+        return m.group(0)
+    return re.sub(r'<div class="mermaid">(.*?)</div>', repl, html_text, flags=re.S)
+
 def optimize_media(html_text):
     """Use short MP4 loops for chapter diagrams; lazy-load all images."""
     def repl(m):
@@ -121,7 +138,7 @@ def optimize_media(html_text):
 def render(markdown_text, prefix, page_kind):
     md.reset()
     text = rewrite_links(markdown_text, prefix, page_kind)
-    return optimize_media(mermaidize(md.convert(text)))
+    return optimize_media(static_mermaid(mermaidize(md.convert(text))))
 
 def sidebar(prefix, active=None):
     links = [
