@@ -26,6 +26,10 @@ flowchart LR
 | Over-detailed plan | Model cannot execute | Stage goals and constraints only |
 | Vague plan | Low-value broadcast | Bind to concrete facts |
 
+![Planning and invalidation](../../../../assets/media/diagrams/chapters-en/08-planning.gif)
+
+*Figure: Stage routing plus dependency fingerprints: reuse a plan only when the fingerprint is unchanged; otherwise invalidate and regenerate.*
+
 ## References
 
 - [ReAct](https://arxiv.org/abs/2210.03629) (2022-10)

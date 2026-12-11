@@ -29,6 +29,10 @@ flowchart TB
 
 Ask first: does this task really need an agent? A fixed workflow is often cheaper and more reliable.
 
+![Design pattern choice](../../../../assets/media/diagrams/chapters-en/20-agent-design-patterns.gif)
+
+*Figure: Ask whether the task needs an agent, then choose among workflow, agent and 'not yet'.*
+
 ## References
 
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (2024-12)

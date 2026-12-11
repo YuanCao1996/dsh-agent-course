@@ -27,6 +27,10 @@ flowchart LR
 | Event window | Recent important events | All kills and purchases |
 | Knowledge | Rows relevant to the question | Entire guides |
 
+![Context budget](../../../../assets/media/diagrams/chapters-en/06-context-engineering.gif)
+
+*Figure: Context is cut down from raw logs to facts, compact data and a budgeted prompt; 7,800/8,000 is a hard constraint.*
+
 ## References
 
 - [Lost in the Middle](https://arxiv.org/abs/2307.03172) (2023-07)

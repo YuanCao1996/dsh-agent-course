@@ -26,6 +26,10 @@ flowchart TB
 | Host | Process-side capability | Treating it as UI |
 | Client | Browser-side UI | Treating it as tool implementation |
 
+![Host and Client](../../../../assets/media/diagrams/chapters-en/02-dsh-and-plugins.gif)
+
+*Figure: Host owns capability; Client owns presentation. Profile contains Bundle; Bundle declares Patch. Jinbao is an app, not a plugin bundle.*
+
 ## References
 
 - DSH plugin documentation shipped with DSH: `dsh-doc` references.

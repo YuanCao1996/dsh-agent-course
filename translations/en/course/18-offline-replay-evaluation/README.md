@@ -25,6 +25,10 @@ flowchart LR
 | Collector | Real product data collection |
 | Report | Offer/pick/phase/screenshot assertions |
 
+![Offline replay](../../../../assets/media/diagrams/chapters-en/18-offline-replay-evaluation.gif)
+
+*Figure: Record once, replay many times: one timeline drives the fake API, fixture, collector and assertions.*
+
 ## References
 
 - [Decision Transformer](https://arxiv.org/abs/2106.01345) (2021-06)

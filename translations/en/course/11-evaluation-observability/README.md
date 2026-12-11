@@ -25,6 +25,10 @@ flowchart TB
 | Offline replay | End-to-end reproducibility | Real-match win rate |
 | Production telemetry | Latency, failures, cost | Undefined metrics |
 
+![Evaluation layers](../../../../assets/media/diagrams/chapters-en/11-evaluation-observability.gif)
+
+*Figure: Evaluation climbs from unit tests to online telemetry; each layer answers only its own question.*
+
 ## References
 
 - [OpenAI Evals](https://github.com/openai/evals) (~20k stars)

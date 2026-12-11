@@ -24,6 +24,10 @@ flowchart LR
 | HMR | Hot update; not every change is live |
 | Restart | Usually required for replacing installed packages or new JS modules |
 
+![Config and lifecycle](../../../../assets/media/diagrams/chapters-en/14-plugin-config-lifecycle.gif)
+
+*Figure: Fiber states and reverse effect cleanup; invalid config enters FAILED, and HMR does not apply every change.*
+
 ## References
 
 - DSH configuration and host-plugin documentation.

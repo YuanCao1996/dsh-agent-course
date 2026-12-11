@@ -17,6 +17,10 @@ read the chapter -> follow references -> inspect open-source implementations
 
 Every chapter has the same sections: questions, concepts, references, high-star projects, project implementation, pitfalls, and code/diagrams/tables.
 
+![Course map](../../../../assets/media/diagrams/chapters-en/00-course-map.gif)
+
+*Figure: Course path from concepts and evidence to simulation and acceptance; every chapter follows the same structure.*
+
 ## References
 
 - [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568) (2024-01)

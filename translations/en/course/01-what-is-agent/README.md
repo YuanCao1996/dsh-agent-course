@@ -26,6 +26,10 @@ flowchart LR
 
 Every agent needs a stopping condition: enough information, a step limit, an unrecoverable error, or a human stop.
 
+![Agent loop](../../../../assets/media/diagrams/chapters-en/01-what-is-agent.gif)
+
+*Figure: The agent loop is not a single answer: tools, context and memory have boundaries, and termination stops the loop.*
+
 ## References
 
 - [ReAct](https://arxiv.org/abs/2210.03629) (2022-10)

@@ -29,6 +29,10 @@ flowchart TB
 | L3 | Short combat micro | Fixture with strict evaluation |
 | L4 | Fully automatic match | Not pursued |
 
+![Capability ladder](../../../../assets/media/diagrams/chapters-en/19-capstone-safe-operation.gif)
+
+*Figure: The L0-L4 capability ladder with matching safety gates; this project stays at L0.*
+
 ## References
 
 - [Voyager](https://arxiv.org/abs/2305.16291) (2023-05)

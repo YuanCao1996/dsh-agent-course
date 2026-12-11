@@ -26,6 +26,10 @@ my-plugin/
 | `locale/*.json` | Title, description and detail document |
 | `icon.svg` | Plugin icon |
 
+![First DSH plugin](../../../../assets/media/diagrams/chapters-en/03-first-dsh-plugin.gif)
+
+*Figure: Bundle files, install chain and four checks; install success does not mean the capability is available.*
+
 ## References
 
 - DSH plugin development and host-plugin references.

@@ -25,6 +25,10 @@ flowchart LR
 | New session | Code actually loads |
 | Upgrade/uninstall | Clean replacement and cleanup |
 
+![Plugin release](../../../../assets/media/diagrams/chapters-en/15-plugin-testing-release.gif)
+
+*Figure: Release chain from a clean worktree to new-session verification and rollback; application/warnings decide what is live.*
+
 ## References
 
 - DSH plugin packaging and plugin-detail references.

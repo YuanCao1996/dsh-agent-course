@@ -30,6 +30,10 @@ run-sim.mjs       fake client + fixture + real collector
 run-full.mjs      fake client + fixture + real main/overlay
 ```
 
+![Game agent fixture](../../../../assets/media/diagrams/chapters-en/05-game-agent-fixture.gif)
+
+*Figure: Record → fake LCU/Live → fixture → collector inside the local simulation boundary; a running real client aborts the run.*
+
 ## References
 
 - [Voyager](https://arxiv.org/abs/2305.16291) (2023-05)

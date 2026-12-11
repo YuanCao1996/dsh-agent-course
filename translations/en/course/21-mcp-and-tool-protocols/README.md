@@ -64,6 +64,10 @@ MCP does not replace function calling: the model still chooses a tool and argume
 
 At minimum: unique name, clear description, input/output schema, error semantics, side-effect declaration, permissions and timeout, and an idempotency/retry policy.
 
+![MCP boundary](../../../../assets/media/diagrams/chapters-en/21-mcp-and-tool-protocols.gif)
+
+*Figure: M×N integration collapses into an M+N protocol boundary; Host talks to Client, and Server exposes Tools, Resources and Prompts.*
+
 ## References
 
 - [Model Context Protocol specification](https://modelcontextprotocol.io/)

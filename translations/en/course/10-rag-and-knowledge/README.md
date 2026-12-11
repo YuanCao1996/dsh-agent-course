@@ -23,6 +23,10 @@ flowchart LR
 | Match facts | Current items and offers | Real time |
 | Guides | Matchups and strategies | Patch-dependent |
 
+![RAG pipeline](../../../../assets/media/diagrams/chapters-en/10-rag-and-knowledge.gif)
+
+*Figure: Retrieval is only one step: validate names, versions and freshness, then trim before the context window.*
+
 ## References
 
 - [RAG](https://arxiv.org/abs/2005.11401) (2020-05)

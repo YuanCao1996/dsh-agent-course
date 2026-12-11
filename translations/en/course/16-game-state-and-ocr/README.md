@@ -23,6 +23,10 @@ flowchart LR
 | Live Client API | Real-time match data | Some fields missing in some modes |
 | Screenshot/OCR | Sees panels and chat | Resolution, foreground and animation sensitive |
 
+![Game state and OCR](../../../../assets/media/diagrams/chapters-en/16-game-state-and-ocr.gif)
+
+*Figure: LCU, Live and OCR converge into candidates; only confirmation writes owned state, and unknown stays unknown.*
+
 ## References
 
 - [Riot Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api)

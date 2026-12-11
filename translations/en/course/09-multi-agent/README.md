@@ -25,6 +25,10 @@ flowchart TB
 | Debate | Evaluating alternatives | Cost and slow convergence |
 | Team | Long-running collaboration | Complex communication and state |
 
+![Multi-agent topologies](../../../../assets/media/diagrams/chapters-en/09-multi-agent.gif)
+
+*Figure: Four multi-agent topologies; prove the single-agent bottleneck before splitting the team.*
+
 ## References
 
 - [AutoGen](https://arxiv.org/abs/2308.08155) (2023-08)

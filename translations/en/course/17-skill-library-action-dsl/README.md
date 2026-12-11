@@ -24,6 +24,10 @@ flowchart LR
 | Skill name plus parameters | Verifiable and auditable |
 | Skill composition | Expressive but needs orchestration |
 
+![Action DSL](../../../../assets/media/diagrams/chapters-en/17-skill-library-action-dsl.gif)
+
+*Figure: Free coordinates versus a structured Action DSL; whitelist, range, state and rate checks precede fixture execution.*
+
 ## References
 
 - [Voyager](https://arxiv.org/abs/2305.16291) (2023-05)

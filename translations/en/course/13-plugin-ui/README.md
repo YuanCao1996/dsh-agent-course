@@ -23,6 +23,10 @@ flowchart TB
 | Component | React component |
 | inject | Declares client services the module needs |
 
+![Plugin UI gates](../../../../assets/media/diagrams/chapters-en/13-plugin-ui.gif)
+
+*Figure: Five gates: install, enable, Client load, slot registration and render. Any failure can look like 'nothing changed'.*
+
 ## References
 
 - DSH client-plugin documentation and the decoration template.

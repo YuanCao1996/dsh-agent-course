@@ -28,6 +28,10 @@ sequenceDiagram
   H-->>M: Observation in context
 ```
 
+![ReAct and tool contract](../../../../assets/media/diagrams/chapters-en/04-tool-use-and-react.gif)
+
+*Figure: Thought and action are separated by the tool contract; Observation is a real tool result.*
+
 ## References
 
 - [ReAct](https://arxiv.org/abs/2210.03629) (2022-10)

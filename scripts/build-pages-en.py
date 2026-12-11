@@ -39,6 +39,8 @@ def rewrite(text):
         mm = re.search(r"(?:\.\./)*([a-z0-9-]+)/README\.md$", target)
         if mm:
             return "](" + mm.group(1) + ".html)"
+        if target.startswith("../../../../assets/"):
+            return "](../assets/" + target[len("../../../../assets/"):] + ")"
         return m.group(0)
     return re.sub(r"\]\(([^)]+)\)", repl, text)
 

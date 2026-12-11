@@ -23,6 +23,10 @@ flowchart TB
 | Current context | One request | `cloud-agent.mjs` |
 | Cross-match memory | Multiple matches | Preferences, with explicit consent |
 
+![Memory layers](../../../../assets/media/diagrams/chapters-en/07-memory.gif)
+
+*Figure: Logs, match snapshot, turn context and cross-match preferences; read by matchId/TTL and isolate privacy.*
+
 ## References
 
 - [MemGPT](https://arxiv.org/abs/2310.08560) (2023-10)

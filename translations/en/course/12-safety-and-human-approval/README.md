@@ -25,6 +25,10 @@ flowchart LR
 | Cost | Infinite model loop | Budgets and step limits |
 | Explainability | Action without rationale | Record evidence |
 
+![Tool boundary](../../../../assets/media/diagrams/chapters-en/12-safety-and-human-approval.gif)
+
+*Figure: The model requests a tool; the host validates, approves and executes. Free coordinates, shell and unapproved writes stay outside the action space.*
+
 ## References
 
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) (~28k stars)
