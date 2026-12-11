@@ -130,6 +130,8 @@ if (plan.skip) return
 </tr>
 </tbody>
 </table>
+<p><img alt="建议失效：看依赖指纹，不看心情" src="../assets/media/diagrams/advice-invalidation.gif" /></p>
+<p><em>图：手绘风失效判定。建议绑定的依赖指纹一变（新强化、装备、阶段），旧建议立即失效并重算；指纹没变则继续复用。只设 TTL、不做指纹校验，会把自相矛盾的建议留在窗口里。</em></p>
 <h2 id="_8">踩过的坑</h2>
 <ul>
 <li>每次购买都重新规划六件套，导致路线互相矛盾。</li>

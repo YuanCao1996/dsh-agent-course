@@ -59,6 +59,10 @@ flowchart LR
   → 不存在才允许 fixture + 假 API
 ```
 
+![工具边界：模型不能直接变成命令](assets/media/diagrams/tool-boundary.gif)
+
+*图：手绘风工具调用链。模型只能生成结构化的工具名和参数，经过 schema 校验、权限/审批后才由宿主执行；自由坐标、shell、任意 URL 和无审批写操作都不在模型的动作空间里。*
+
 ## 相关工作：Lumine 2 的安全警告
 
 Lumine 2 明确警告：OS 级键鼠事件不局限于游戏窗口，Server 默认无认证且监听 `0.0.0.0`，建议隔离环境、受限账号和持续人工监督。

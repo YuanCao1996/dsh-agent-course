@@ -40,6 +40,10 @@ flowchart LR
 
 这条链路是“源码级”的结构图，不包含 slot 的具体注册约束。
 
+![DSH 插件生命周期：同一 package.json，两条装配路径](assets/media/diagrams/dsh-plugin-lifecycle.gif)
+
+*图 C-1：手绘风装配路径。上面是 Host 路径：`dsh.bundle.patch` 经 Loader、Cordis Fiber 到 `apply`；下面是可选的 Client 路径：`dsh.client` 经 client scan、`__DSH_BOOT__` 到 `ModuleLoader` 与 slot。两条路径共用同一份 `package.json`，Host-only 插件可以没有 client 声明。*
+
 ## 三、结论对照表
 
 | 课程结论 | 文档依据 | 源码依据 | 级别 |

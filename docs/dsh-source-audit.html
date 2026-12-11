@@ -54,6 +54,8 @@
   M --> U["slot 注册 / Client UI"]
 </div>
 <p>这条链路是“源码级”的结构图，不包含 slot 的具体注册约束。</p>
+<p><img alt="DSH 插件生命周期：同一 package.json，两条装配路径" src="assets/media/diagrams/dsh-plugin-lifecycle.gif" /></p>
+<p><em>图 C-1：手绘风装配路径。上面是 Host 路径：<code>dsh.bundle.patch</code> 经 Loader、Cordis Fiber 到 <code>apply</code>；下面是可选的 Client 路径：<code>dsh.client</code> 经 client scan、<code>__DSH_BOOT__</code> 到 <code>ModuleLoader</code> 与 slot。两条路径共用同一份 <code>package.json</code>，Host-only 插件可以没有 client 声明。</em></p>
 <h2 id="_3">三、结论对照表</h2>
 <table>
 <thead>
