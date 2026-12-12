@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>03 Your First DSH Plugin · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Why is &quot;installed&quot; different from &quot;c">
+<meta name="description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Which gates must a plugin pass from">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/03-first-dsh-plugin.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/03-first-dsh-plugin.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="03 Your First DSH Plugin · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Why is &quot;installed&quot; different from &quot;c">
+<meta property="og:description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Which gates must a plugin pass from">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/03-first-dsh-plugin.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="03 Your First DSH Plugin · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Why is &quot;installed&quot; different from &quot;c">
+<meta name="twitter:description" content="What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Which gates must a plugin pass from">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 Your First DSH Plugin", "description": "What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Why is \"installed\" different from \"c", "url": "https://yuancao1996.github.io/dsh-agent-course/en/03-first-dsh-plugin.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 Your First DSH Plugin", "description": "What this chapter answers What files make up a minimal DSH plugin? What do package.json , cordis.patch.yml and index.js do? Which gates must a plugin pass from", "url": "https://yuancao1996.github.io/dsh-agent-course/en/03-first-dsh-plugin.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -38,7 +38,9 @@
 <ul>
 <li>What files make up a minimal DSH plugin?</li>
 <li>What do <code>package.json</code>, <code>cordis.patch.yml</code> and <code>index.js</code> do?</li>
+<li>Which gates must a plugin pass from files to “capability works”?</li>
 <li>Why is "installed" different from "capability actually works"?</li>
+<li>Does a host-only plugin need a Client?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
 <p>Minimal bundle:</p>
@@ -82,7 +84,133 @@
 </tbody>
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/03-first-dsh-plugin-poster.jpg" aria-label="First DSH plugin"><source src="../assets/media/diagrams/chapters-en/03-first-dsh-plugin.mp4" type="video/mp4"><img alt="First DSH plugin" src="../assets/media/diagrams/chapters-en/03-first-dsh-plugin.gif" loading="lazy" decoding="async"></video></p>
-<p><em>Figure: Bundle files, install chain and four checks; install success does not mean the capability is available.</em></p>
+<p><em>Figure: Bundle files, install chain and key checks; engineering splits “capability works” into five gates. Install success does not mean the capability is available.</em></p>
+<h3 id="from-files-to-capability-a-minimal-trace">From files to capability: a minimal trace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Prepare files</td>
+<td><code>package.json</code>, <code>cordis.patch.yml</code>, <code>index.js</code>; <code>files</code> includes entries</td>
+<td>Packaged artifact contains them</td>
+</tr>
+<tr>
+<td>2. Install</td>
+<td>Package enters the current Profile</td>
+<td>Version and plugin row</td>
+</tr>
+<tr>
+<td>3. Patch</td>
+<td>Plugin row is inserted and enabled</td>
+<td>Row state, config parse</td>
+</tr>
+<tr>
+<td>4. Host load</td>
+<td>Loader → Fiber → <code>apply(ctx, config)</code></td>
+<td>Fiber ACTIVE, Host diagnostics</td>
+</tr>
+<tr>
+<td>5. Capability smoke test</td>
+<td>Call a tool/command once</td>
+<td>A real result, not “no error”</td>
+</tr>
+</tbody>
+</table>
+<p>If the plugin has UI, add: client module load → slot registration → actual render.</p>
+<h3 id="the-five-gates">The five gates</h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Check</th>
+<th>Typical symptom</th>
+<th>First look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Installable</td>
+<td>Files, version, <code>files</code>, dependencies</td>
+<td>Install fails or files are missing</td>
+<td>Package contents, install log</td>
+</tr>
+<tr>
+<td>2. Plugin row</td>
+<td>Visible and enabled</td>
+<td>Missing or disabled row</td>
+<td>Profile config</td>
+</tr>
+<tr>
+<td>3. Host load</td>
+<td>Entry loaded, Fiber ACTIVE</td>
+<td>No tools/commands; diagnostics show errors</td>
+<td>Host log, Fiber state</td>
+</tr>
+<tr>
+<td>4. Client load</td>
+<td><code>client.js</code> returns 200 and executes</td>
+<td>UI missing; console errors</td>
+<td>Network/Console</td>
+</tr>
+<tr>
+<td>5. Slot and capability</td>
+<td>Name/kind/scope match; capability works</td>
+<td>No render, or click does nothing</td>
+<td>Slot source, smoke test</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Install success only passes gate 1.</strong> Failure at gates 2–5 can all look like “no effect.”</p>
+<h3 id="common-failure-modes">Common failure modes</h3>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>files</code> omits a file</td>
+<td>Works locally, breaks after packaging</td>
+<td>Test the packaged artifact</td>
+</tr>
+<tr>
+<td>Bad manifest/patch</td>
+<td>Plugin row missing</td>
+<td>Validate JSON/YAML, package name and id</td>
+</tr>
+<tr>
+<td>Config validation fails</td>
+<td>Fiber enters FAILED</td>
+<td>Follow Standard Schema; start minimal</td>
+</tr>
+<tr>
+<td>Slot name/kind/scope mismatch</td>
+<td>Client silent, no render</td>
+<td>Use current slot source</td>
+</tr>
+<tr>
+<td>Cached/old version</td>
+<td>Code change has no effect</td>
+<td>New session, restart, verify version</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>Chinese scripts fail on Windows</td>
+<td>UTF-8, handle BOM when needed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="minimal-release-metrics">Minimal release metrics</h3>
+<p>Track at least: install success rate, new-session activation rate, Host/Client diagnostic errors, smoke-test pass rate and latency, and plugin version vs DSH runtime version. Release process: Chapter 15.</p>
 <h2 id="references">References</h2>
 <ul>
 <li>DSH plugin development and host-plugin references.</li>
@@ -163,6 +291,8 @@ Plugin does not own: game capture, release/upgrade, real-client operation
 4. <strong>Trade-offs</strong>: check the smallest observable evidence first (plugin row, diagnostics, new session), then slot name/kind/scope. Do not start by rewriting code.</p>
 <p><strong>Follow-up</strong>: Is <code>dsh.client.inject</code> service injection?<br />
 <strong>Answer</strong>: No. The source comment says it is an informational client package dependency, not Cordis service injection.</p>
+<p><strong>Follow-up 2: Can a minimal plugin skip the Client?</strong><br />
+<strong>Answer</strong>: Yes. A host-only plugin registers tools/commands/services and does not need <code>client.js</code>. Pass gates 1–3 and a smoke test first; add UI only when it earns its complexity.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

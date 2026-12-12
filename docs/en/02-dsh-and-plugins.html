@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>02 DSH and the Plugin Model · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? How is Jinbao related to DSH plugins?">
+<meta name="description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? What stages does a plugin pass from i">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/02-dsh-and-plugins.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/02-dsh-and-plugins.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="02 DSH and the Plugin Model · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? How is Jinbao related to DSH plugins?">
+<meta property="og:description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? What stages does a plugin pass from i">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/02-dsh-and-plugins.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="02 DSH and the Plugin Model · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? How is Jinbao related to DSH plugins?">
+<meta name="twitter:description" content="What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? What stages does a plugin pass from i">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "02 DSH and the Plugin Model", "description": "What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? How is Jinbao related to DSH plugins?", "url": "https://yuancao1996.github.io/dsh-agent-course/en/02-dsh-and-plugins.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "02 DSH and the Plugin Model", "description": "What this chapter answers What is DSH, and what is it not? What problems do Profile, Bundle, Patch, Host and Client solve? What stages does a plugin pass from i", "url": "https://yuancao1996.github.io/dsh-agent-course/en/02-dsh-and-plugins.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -38,6 +38,9 @@
 <ul>
 <li>What is DSH, and what is it not?</li>
 <li>What problems do Profile, Bundle, Patch, Host and Client solve?</li>
+<li>What stages does a plugin pass from install to “capability works”?</li>
+<li>When should a plugin be host-only, client-only, or both?</li>
+<li>What should <em>not</em> be a plugin?</li>
 <li>How is Jinbao related to DSH plugins?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
@@ -81,6 +84,129 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/02-dsh-and-plugins-poster.jpg" aria-label="Host and Client"><source src="../assets/media/diagrams/chapters-en/02-dsh-and-plugins.mp4" type="video/mp4"><img alt="Host and Client" src="../assets/media/diagrams/chapters-en/02-dsh-and-plugins.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: Host owns capability; Client owns presentation. Profile contains Bundle; Bundle declares Patch. Jinbao is an app, not a plugin bundle.</em></p>
+<h3 id="a-plugin-loading-trace">A plugin-loading trace</h3>
+<p>This is an <strong>illustrative chain</strong>; exact log names depend on the DSH version. It explains where “installed but no effect” usually gets stuck.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Observable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Install</td>
+<td>Package enters the current Profile's dependency environment</td>
+<td>Package files and version</td>
+</tr>
+<tr>
+<td>2. Profile resolve</td>
+<td>Profile discovers installed bundles</td>
+<td>Plugin row appears</td>
+</tr>
+<tr>
+<td>3. Patch</td>
+<td><code>dsh.bundle.patch</code> inserts the plugin into config</td>
+<td>Patch parses; plugin id matches</td>
+</tr>
+<tr>
+<td>4. Loader / Fiber</td>
+<td>Loader loads the entry; Fiber goes PENDING → LOADING → ACTIVE</td>
+<td>Load logs, Fiber state, diagnostics</td>
+</tr>
+<tr>
+<td>5. Host <code>apply</code></td>
+<td>Tools, commands or services are registered</td>
+<td>Tool/command list</td>
+</tr>
+<tr>
+<td>6. Client module</td>
+<td>If <code>dsh.client</code> exists, the browser loads it and registers slots</td>
+<td>Module 200, slot registration</td>
+</tr>
+<tr>
+<td>7. New-session test</td>
+<td>Use the capability in a fresh session</td>
+<td>A real smoke-test result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Any failed step can look like “nothing happened.”</strong> Start from the smallest observable evidence, not from the model.</p>
+<h3 id="host-only-client-only-or-both">Host-only, client-only, or both</h3>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Provides</th>
+<th>Good for</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host-only</td>
+<td>Tools, commands, services, background jobs</td>
+<td>Data access, tool extensions, automation</td>
+<td><code>client.js</code> is optional</td>
+</tr>
+<tr>
+<td>Client-only</td>
+<td>Panels, themes, slots, interaction</td>
+<td>Pure UI enhancement</td>
+<td>Cannot replace host tools</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>Host capability + client presentation</td>
+<td>“Operate and see” features</td>
+<td>Split responsibilities; avoid double writes</td>
+</tr>
+</tbody>
+</table>
+<p>Start a minimal plugin as <strong>host-only</strong>: register one tool and pass the smoke test before adding UI. Do not add a Client just to “look complete.”</p>
+<h3 id="when-not-to-build-a-plugin">When not to build a plugin</h3>
+<ul>
+<li>It needs its own process, installer, auto-update and rollback.</li>
+<li>It needs local game logs/screenshots or real-client input.</li>
+<li>It needs its own accounts, server and permission model.</li>
+<li>Its lifecycle differs from the host and must keep running after the host exits.</li>
+</ul>
+<p>Those are <strong>applications</strong>, not plugins. A plugin's value is reusing host capabilities and lifecycle, not squeezing a product into <code>index.js</code>.</p>
+<h3 id="compatibility-and-migration">Compatibility and migration</h3>
+<p>Record four version signals:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Why it matters</th>
+<th>Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSH runtime</td>
+<td>Loader/Fiber/slot APIs may change</td>
+<td>State the supported range in README and <code>package.json</code></td>
+</tr>
+<tr>
+<td>Cordis</td>
+<td>Entry, Context and lifecycle semantics</td>
+<td>Align with the source audit</td>
+</tr>
+<tr>
+<td><code>dsh.bundle.patch</code> shape</td>
+<td>String or string array</td>
+<td>Parse the actual manifest type; do not hard-code</td>
+</tr>
+<tr>
+<td><code>dsh.client</code> fields</td>
+<td><code>platform</code>, <code>inject</code>, <code>immediately</code>, etc.</td>
+<td>Follow the current manifest and real plugins</td>
+</tr>
+</tbody>
+</table>
+<p>After upgrading DSH, run install → new session → capability smoke test before touching UI. Do not assume old slot names survive.</p>
 <h2 id="references">References</h2>
 <ul>
 <li>DSH plugin documentation shipped with DSH: <code>dsh-doc</code> references.</li>
@@ -146,6 +272,8 @@
 4. <strong>Trade-offs</strong>: Host-only plugins may omit Client; Client may only render UI. Lifecycle, config validation, and cleanup are Harness responsibilities.</p>
 <p><strong>Follow-up</strong>: How do you verify a plugin is active?<br />
 <strong>Answer</strong>: Not by install logs: check the plugin row, a new session, Host/Client diagnostics, and actual capability. Chapter 03 gives the checklist.</p>
+<p><strong>Follow-up 2: Is a host-only plugin without <code>client.js</code> incomplete?</strong><br />
+<strong>Answer</strong>: No. Host-only plugins provide tools/commands/services and can omit the Client. Conversely, a client-only plugin renders UI but cannot replace host capabilities. Decide whether the plugin provides capability or presentation.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

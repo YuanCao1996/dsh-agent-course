@@ -4,7 +4,9 @@
 
 - What files make up a minimal DSH plugin?
 - What do `package.json`, `cordis.patch.yml` and `index.js` do?
+- Which gates must a plugin pass from files to “capability works”?
 - Why is "installed" different from "capability actually works"?
+- Does a host-only plugin need a Client?
 
 ## Core concepts
 
@@ -28,7 +30,46 @@ my-plugin/
 
 ![First DSH plugin](../../../../assets/media/diagrams/chapters-en/03-first-dsh-plugin.gif)
 
-*Figure: Bundle files, install chain and four checks; install success does not mean the capability is available.*
+*Figure: Bundle files, install chain and key checks; engineering splits “capability works” into five gates. Install success does not mean the capability is available.*
+
+### From files to capability: a minimal trace
+
+| Stage | What happens | Evidence |
+|---|---|---|
+| 1. Prepare files | `package.json`, `cordis.patch.yml`, `index.js`; `files` includes entries | Packaged artifact contains them |
+| 2. Install | Package enters the current Profile | Version and plugin row |
+| 3. Patch | Plugin row is inserted and enabled | Row state, config parse |
+| 4. Host load | Loader → Fiber → `apply(ctx, config)` | Fiber ACTIVE, Host diagnostics |
+| 5. Capability smoke test | Call a tool/command once | A real result, not “no error” |
+
+If the plugin has UI, add: client module load → slot registration → actual render.
+
+### The five gates
+
+| Gate | Check | Typical symptom | First look |
+|---|---|---|---|
+| 1. Installable | Files, version, `files`, dependencies | Install fails or files are missing | Package contents, install log |
+| 2. Plugin row | Visible and enabled | Missing or disabled row | Profile config |
+| 3. Host load | Entry loaded, Fiber ACTIVE | No tools/commands; diagnostics show errors | Host log, Fiber state |
+| 4. Client load | `client.js` returns 200 and executes | UI missing; console errors | Network/Console |
+| 5. Slot and capability | Name/kind/scope match; capability works | No render, or click does nothing | Slot source, smoke test |
+
+**Install success only passes gate 1.** Failure at gates 2–5 can all look like “no effect.”
+
+### Common failure modes
+
+| Failure | Symptom | Fix |
+|---|---|---|
+| `files` omits a file | Works locally, breaks after packaging | Test the packaged artifact |
+| Bad manifest/patch | Plugin row missing | Validate JSON/YAML, package name and id |
+| Config validation fails | Fiber enters FAILED | Follow Standard Schema; start minimal |
+| Slot name/kind/scope mismatch | Client silent, no render | Use current slot source |
+| Cached/old version | Code change has no effect | New session, restart, verify version |
+| Encoding | Chinese scripts fail on Windows | UTF-8, handle BOM when needed |
+
+### Minimal release metrics
+
+Track at least: install success rate, new-session activation rate, Host/Client diagnostic errors, smoke-test pass rate and latency, and plugin version vs DSH runtime version. Release process: Chapter 15.
 
 ## References
 
@@ -102,6 +143,9 @@ Key package fields:
 
 **Follow-up**: Is `dsh.client.inject` service injection?  
 **Answer**: No. The source comment says it is an informational client package dependency, not Cordis service injection.
+
+**Follow-up 2: Can a minimal plugin skip the Client?**  
+**Answer**: Yes. A host-only plugin registers tools/commands/services and does not need `client.js`. Pass gates 1–3 and a smoke test first; add UI only when it earns its complexity.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

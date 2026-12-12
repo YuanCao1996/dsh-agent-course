@@ -4,6 +4,9 @@
 
 - What is DSH, and what is it not?
 - What problems do Profile, Bundle, Patch, Host and Client solve?
+- What stages does a plugin pass from install to “capability works”?
+- When should a plugin be host-only, client-only, or both?
+- What should *not* be a plugin?
 - How is Jinbao related to DSH plugins?
 
 ## Core concepts
@@ -29,6 +32,54 @@ flowchart TB
 ![Host and Client](../../../../assets/media/diagrams/chapters-en/02-dsh-and-plugins.gif)
 
 *Figure: Host owns capability; Client owns presentation. Profile contains Bundle; Bundle declares Patch. Jinbao is an app, not a plugin bundle.*
+
+### A plugin-loading trace
+
+This is an **illustrative chain**; exact log names depend on the DSH version. It explains where “installed but no effect” usually gets stuck.
+
+| Stage | What happens | Observable evidence |
+|---|---|---|
+| 1. Install | Package enters the current Profile's dependency environment | Package files and version |
+| 2. Profile resolve | Profile discovers installed bundles | Plugin row appears |
+| 3. Patch | `dsh.bundle.patch` inserts the plugin into config | Patch parses; plugin id matches |
+| 4. Loader / Fiber | Loader loads the entry; Fiber goes PENDING → LOADING → ACTIVE | Load logs, Fiber state, diagnostics |
+| 5. Host `apply` | Tools, commands or services are registered | Tool/command list |
+| 6. Client module | If `dsh.client` exists, the browser loads it and registers slots | Module 200, slot registration |
+| 7. New-session test | Use the capability in a fresh session | A real smoke-test result |
+
+**Any failed step can look like “nothing happened.”** Start from the smallest observable evidence, not from the model.
+
+### Host-only, client-only, or both
+
+| Form | Provides | Good for | Note |
+|---|---|---|---|
+| Host-only | Tools, commands, services, background jobs | Data access, tool extensions, automation | `client.js` is optional |
+| Client-only | Panels, themes, slots, interaction | Pure UI enhancement | Cannot replace host tools |
+| Both | Host capability + client presentation | “Operate and see” features | Split responsibilities; avoid double writes |
+
+Start a minimal plugin as **host-only**: register one tool and pass the smoke test before adding UI. Do not add a Client just to “look complete.”
+
+### When not to build a plugin
+
+- It needs its own process, installer, auto-update and rollback.
+- It needs local game logs/screenshots or real-client input.
+- It needs its own accounts, server and permission model.
+- Its lifecycle differs from the host and must keep running after the host exits.
+
+Those are **applications**, not plugins. A plugin's value is reusing host capabilities and lifecycle, not squeezing a product into `index.js`.
+
+### Compatibility and migration
+
+Record four version signals:
+
+| Signal | Why it matters | Practice |
+|---|---|---|
+| DSH runtime | Loader/Fiber/slot APIs may change | State the supported range in README and `package.json` |
+| Cordis | Entry, Context and lifecycle semantics | Align with the source audit |
+| `dsh.bundle.patch` shape | String or string array | Parse the actual manifest type; do not hard-code |
+| `dsh.client` fields | `platform`, `inject`, `immediately`, etc. | Follow the current manifest and real plugins |
+
+After upgrading DSH, run install → new session → capability smoke test before touching UI. Do not assume old slot names survive.
 
 ## References
 
@@ -83,6 +134,9 @@ Do not use Jinbao as an example of a DSH plugin. Use the dedicated plugin reposi
 
 **Follow-up**: How do you verify a plugin is active?  
 **Answer**: Not by install logs: check the plugin row, a new session, Host/Client diagnostics, and actual capability. Chapter 03 gives the checklist.
+
+**Follow-up 2: Is a host-only plugin without `client.js` incomplete?**  
+**Answer**: No. Host-only plugins provide tools/commands/services and can omit the Client. Conversely, a client-only plugin renders UI but cannot replace host capabilities. Decide whether the plugin provides capability or presentation.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

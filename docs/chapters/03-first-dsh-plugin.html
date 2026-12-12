@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>03 第一个 DSH 插件 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 安装成功和“能力可用”为什么不是一回事？ 概念与问题 最小 Bundle： my-plugin/ ├── package.json ├── cordis.patc">
+<meta name="description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 从文件到“能力可用”，中间要过哪几道门？ 安装成功和“能力可用”为什么不是一回事？ Host-only 插件需要 Client 吗？ 概念与问题 最小 Bundl">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="03 第一个 DSH 插件 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 安装成功和“能力可用”为什么不是一回事？ 概念与问题 最小 Bundle： my-plugin/ ├── package.json ├── cordis.patc">
+<meta property="og:description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 从文件到“能力可用”，中间要过哪几道门？ 安装成功和“能力可用”为什么不是一回事？ Host-only 插件需要 Client 吗？ 概念与问题 最小 Bundl">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="03 第一个 DSH 插件 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 安装成功和“能力可用”为什么不是一回事？ 概念与问题 最小 Bundle： my-plugin/ ├── package.json ├── cordis.patc">
+<meta name="twitter:description" content="本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 从文件到“能力可用”，中间要过哪几道门？ 安装成功和“能力可用”为什么不是一回事？ Host-only 插件需要 Client 吗？ 概念与问题 最小 Bundl">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 第一个 DSH 插件", "description": "本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 安装成功和“能力可用”为什么不是一回事？ 概念与问题 最小 Bundle： my-plugin/ ├── package.json ├── cordis.patc", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 第一个 DSH 插件", "description": "本章要回答什么 一个最小 DSH 插件由哪些文件组成？ package.json 、 cordis.patch.yml 、 index.js 各自负责什么？ 从文件到“能力可用”，中间要过哪几道门？ 安装成功和“能力可用”为什么不是一回事？ Host-only 插件需要 Client 吗？ 概念与问题 最小 Bundl", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -38,7 +38,9 @@
 <ul>
 <li>一个最小 DSH 插件由哪些文件组成？</li>
 <li><code>package.json</code>、<code>cordis.patch.yml</code>、<code>index.js</code> 各自负责什么？</li>
+<li>从文件到“能力可用”，中间要过哪几道门？</li>
 <li>安装成功和“能力可用”为什么不是一回事？</li>
+<li>Host-only 插件需要 Client 吗？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
 <p>最小 Bundle：</p>
@@ -82,14 +84,148 @@
 </tbody>
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/03-first-dsh-plugin-poster.jpg" aria-label="第一个 DSH 插件：文件、安装与验收"><source src="../assets/media/diagrams/chapters/03-first-dsh-plugin.mp4" type="video/mp4"><img alt="第一个 DSH 插件：文件、安装与验收" src="../assets/media/diagrams/chapters/03-first-dsh-plugin.gif" loading="lazy" decoding="async"></video></p>
-<p><em>图：最小 Bundle 的文件、安装链和四道验收；安装成功不代表能力可用。</em></p>
-<h2 id="_3">参考文献</h2>
+<p><em>图：最小 Bundle 的文件、安装链和关键验收点；工程上把“能力可用”拆成五道门，安装成功不代表能力可用。</em></p>
+<h3 id="trace">从文件到能力：一条最小 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>验收证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 准备文件</td>
+<td><code>package.json</code>、<code>cordis.patch.yml</code>、<code>index.js</code> 齐全；<code>files</code> 包含入口</td>
+<td>打包后文件存在</td>
+</tr>
+<tr>
+<td>2. 安装</td>
+<td>包进入当前 Profile 的依赖环境</td>
+<td>包版本、插件行</td>
+</tr>
+<tr>
+<td>3. Patch 生效</td>
+<td>插件行被插入配置并启用</td>
+<td>插件行状态、配置解析</td>
+</tr>
+<tr>
+<td>4. Host 加载</td>
+<td>Loader → Fiber → <code>apply(ctx, config)</code></td>
+<td>Fiber ACTIVE、Host 诊断</td>
+</tr>
+<tr>
+<td>5. 能力 smoke test</td>
+<td>调用一次工具/命令，检查返回值</td>
+<td>真实输出，不是“没有报错”</td>
+</tr>
+</tbody>
+</table>
+<p>如果插件还带 UI，再追加一步：Client 模块加载 → slot 注册 → 会话中实际渲染。</p>
+<h3 id="_3">五道门验收矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>门</th>
+<th>查什么</th>
+<th>失败时的典型表现</th>
+<th>先看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 可安装</td>
+<td>包文件、版本、<code>files</code>、依赖</td>
+<td>安装报错，或装完缺文件</td>
+<td>包内容、安装日志</td>
+</tr>
+<tr>
+<td>2. 插件行</td>
+<td>插件是否出现并启用</td>
+<td>列表里没有，或未启用</td>
+<td>Profile 配置、插件行</td>
+</tr>
+<tr>
+<td>3. Host 加载</td>
+<td>入口是否被 Loader 加载，Fiber 是否 ACTIVE</td>
+<td>无工具/命令，诊断有异常</td>
+<td>Host 日志、Fiber 状态</td>
+</tr>
+<tr>
+<td>4. Client 加载</td>
+<td><code>client.js</code> 是否 200、模块是否执行</td>
+<td>UI 不出现，控制台报错</td>
+<td>浏览器 Network/Console</td>
+</tr>
+<tr>
+<td>5. slot 与能力</td>
+<td>slot 名/kind/scope 是否匹配，能力是否真的可用</td>
+<td>没渲染，或渲染了但点了没反应</td>
+<td>slot 源码、一次 smoke test</td>
+</tr>
+</tbody>
+</table>
+<p><strong>“安装成功”只过了第 1 道门</strong>。第 2–5 道门任何一道失败，用户看到的都可能是“没效果”。</p>
+<h3 id="_4">常见失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>修复方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>files</code> 漏文件</td>
+<td>本地能跑，打包后缺 <code>client.js</code>/资源</td>
+<td>用打包产物做安装验证</td>
+</tr>
+<tr>
+<td>manifest/patch 解析失败</td>
+<td>插件行不出现</td>
+<td>校验 JSON/YAML、包名和 id</td>
+</tr>
+<tr>
+<td>Config 校验失败</td>
+<td>Fiber 进入 FAILED</td>
+<td>对照 Standard Schema，先传最小配置</td>
+</tr>
+<tr>
+<td>slot 名/kind/scope 不匹配</td>
+<td>Client 无报错但不渲染</td>
+<td>以当前版本 slot 源码为准</td>
+</tr>
+<tr>
+<td>缓存/旧版本残留</td>
+<td>改了代码但行为没变</td>
+<td>新会话、重启、确认安装版本</td>
+</tr>
+<tr>
+<td>编码问题</td>
+<td>Windows 下中文脚本解析失败</td>
+<td>UTF-8，必要时处理 BOM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">发布前的最小指标</h3>
+<p>插件不一定要有复杂监控，但至少记录：</p>
+<ul>
+<li>安装成功率；</li>
+<li>新会话激活率；</li>
+<li>Host/Client 诊断错误数；</li>
+<li>一次能力 smoke test 的通过率与耗时；</li>
+<li>插件版本与 DSH runtime 版本。</li>
+</ul>
+<p>这些指标比“安装日志看起来正常”更能说明插件是否真的可用。发布流程见第 15 章。</p>
+<h2 id="_6">参考文献</h2>
 <ul>
 <li>DSH 官方插件文档：<code>dsh-doc</code> 技能的 <code>references/plugin-development.md</code>、<code>references/host-plugin.md</code></li>
 <li>DSH 插件模板：<code>templates/decoration/</code>（<code>package.json</code>、<code>cordis.patch.yml</code>、<code>index.js</code>、<code>client.js</code>）</li>
 <li><a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a>（约 3.2k star）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_7">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -116,7 +252,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_8">本项目怎么做</h2>
 <p>金宝不是 DSH 插件，因此本项目没有“插件入口”。如果要把金宝能力插件化，边界应这样切：</p>
 <pre><code class="language-text">插件只负责：
   - 提供数据/工具
@@ -127,7 +263,7 @@
   - 发布升级
   - 真实对局操作
 </code></pre>
-<h3 id="_6">参考代码片段</h3>
+<h3 id="_9">参考代码片段</h3>
 <p><code>package.json</code> 的关键字段：</p>
 <pre><code class="language-json">{
   &quot;dsh&quot;: {
@@ -151,14 +287,16 @@
   // 注册工具、命令或服务
 }
 </code></pre>
-<h3 id="_7">安装验证要看的四件事</h3>
+<h3 id="_10">安装验证的顺序</h3>
 <ol>
+<li>包是否可安装、打包产物是否完整；</li>
 <li>插件行是否出现并被启用；</li>
-<li>新会话是否加载；</li>
-<li>Host/Client 是否有诊断报错；</li>
-<li>期望的能力是否真的可用。</li>
+<li>Host 入口是否加载、Fiber 是否 ACTIVE；</li>
+<li>Client 模块是否加载（如果声明了 UI）；</li>
+<li>slot 是否注册、能力是否真的可用。</li>
 </ol>
-<h2 id="_8">源码对照</h2>
+<p>顺序不要反：先确认包和插件行，再查 Host/Client；否则很容易在 UI 里追一个其实没装上的插件。</p>
+<h2 id="_11">源码对照</h2>
 <blockquote>
 <p>审计版本：DSH Desktop Runtime <code>0.2.2-rc.5</code>，Cordis <code>4.1.0</code>。</p>
 </blockquote>
@@ -169,7 +307,7 @@
 <li>异步配置校验不支持，源码会直接抛 <code>TypeError</code>；</li>
 <li>官方模板的 <code>package.json</code> / <code>cordis.patch.yml</code> 是“可安装包”的示例，不等于完整 API 清单。</li>
 </ul>
-<h2 id="_9">踩过的坑</h2>
+<h2 id="_12">踩过的坑</h2>
 <ul>
 <li>插件文件是 UTF-8，但缺少 BOM 时，Windows PowerShell 5 读取中文脚本可能直接解析失败。</li>
 <li>只写 <code>index.js</code> 不写 <code>locale</code>/<code>icon</code>，插件列表可能没有可读标题或图标。</li>
@@ -185,7 +323,7 @@
 <p><strong>可继续研究</strong>：研究小工具集与大工具集的不同路由策略，以及工具描述质量对选择准确率的影响。</p>
 <p>精读图与 22 章论文地图：<a href="../research-frontier.html">科研前沿索引</a>。</p>
 </blockquote>
-<h2 id="_10">面试题：插件安装成功，但功能没有出现，怎么排查？</h2>
+<h2 id="_13">面试题：插件安装成功，但功能没有出现，怎么排查？</h2>
 <blockquote>
 <p>来源：<a href="https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/">Harness 工程面试真题</a>、<a href="../dsh-source-audit.html">DSH 源码审计</a>。</p>
 </blockquote>
@@ -201,10 +339,12 @@
 </ol>
 <p><strong>面试官追问</strong>：<code>dsh.client.inject</code> 是服务注入吗？<br />
 <strong>答</strong>：不是。源码注释明确它是客户端包名依赖，不是 Cordis 服务注入；这是常见误读。</p>
+<p><strong>追问 2：最小插件可以先不做 Client 吗？</strong><br />
+<strong>答</strong>：可以。Host-only 插件只注册工具/命令/服务，不需要 <code>client.js</code>。先把第 1–3 道门和 smoke test 跑通，再决定是否加 UI；不要一开始就同时调 Host 和 Client。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_11">小结</h2>
+<h2 id="_14">小结</h2>
 <p>DSH 插件的关键是<strong>可安装的 Bundle 边界 + 明确的 Host/Client 职责 + 安装后的能力验证</strong>，不是把整个应用塞进一个 <code>index.js</code>。</p><div class="prevnext-row"><a class="prevnext prev" href="02-dsh-and-plugins.html">← 02 DSH 与插件模型</a><a class="prevnext next" href="04-tool-use-and-react.html">04 工具调用与 ReAct →</a></div>
 </article>
 <footer class="footer">
