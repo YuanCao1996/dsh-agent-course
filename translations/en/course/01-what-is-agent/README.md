@@ -4,7 +4,9 @@
 
 - How is an agent different from a longer prompt?
 - How do observation, decision, action and feedback form a loop?
+- How do state, context, memory and stopping conditions connect in one turn?
 - What are the differences between Tool, Context and Memory?
+- When should you *not* use an agent?
 
 ## Core concepts
 
@@ -29,6 +31,62 @@ Every agent needs a stopping condition: enough information, a step limit, an unr
 ![Agent loop](../../../../assets/media/diagrams/chapters-en/01-what-is-agent.gif)
 
 *Figure: The agent loop is not a single answer: tools, context and memory have boundaries, and termination stops the loop.*
+
+### A concrete 30-second trace
+
+This is an **illustrative trace**, not a frame-accurate replay. The timestamps explain the rhythm; the module names come from this project.
+
+| Time | Stage | What happens |
+|---|---|---|
+| T+0.0s | Observation | `collector.mjs` reads the LCU phase, Live data and a screenshot; OCR finds three augment cards |
+| T+0.1s | State update | `game-memory.js` records an `augment_offer` event; `offered` is 3, `owned` is unchanged |
+| T+0.2s | Decision | `lol-coaching-plan.js` selects the `postAugment` stage and checks trigger, dedupe and validity |
+| T+0.8s | Action | `cloud-agent.mjs` / `local-agent.mjs` returns which card and why; advice goes to broadcast/overlay, **no keyboard or mouse input** |
+| T+1.0s | Feedback | `overlay-state.mjs` marks it displayed; new events/frames keep arriving; silence if nothing changes within the advice window |
+| T+9.0s | Termination | Advice is displayed with no new evidence and is marked expired; the next trigger needs a new state change |
+
+The loop is implemented with explicit modules, **not one long prompt** that observes, remembers, decides and outputs everything. Much of “agent engineering” is making this chain observable, deduplicatable and expirable.
+
+### The seven parts of a minimal Agent
+
+| Part | In this project | One-line meaning |
+|---|---|---|
+| Policy / Model | `cloud-agent.mjs` / `local-agent.mjs` | Decides the next step from the current context |
+| Observation | `collector.mjs` | Logs, screenshots and tool results from the environment |
+| State | `game-memory.js` | The system's internal representation of the situation |
+| Context | `lol-coaching-plan.js` + `facts` | The small subset actually sent to the model this turn |
+| Action | broadcast / `overlay-state.mjs` | An operation on the environment; currently advice only |
+| Feedback | new events, next frame, player input | The new observation after acting; the loop's key edge |
+| Termination / Budget | `auto-coach.mjs` scheduling and validity checks | When to continue and when to stop |
+
+Three terms, again:
+
+- **State** is what the system remembers about the current situation; it may contain fields never sent to the model.
+- **Context** is the subset actually placed in the model window; it has a token budget.
+- **Memory** is persisted across turns/matches and must be read and trimmed before it enters Context.
+
+The recorded sequence of observations and actions is a **trajectory**. Replay, evaluation and failure attribution depend on it (Chapter 18).
+
+### When not to use an Agent
+
+An agent is not the default answer. Ask three questions:
+
+```mermaid
+flowchart TD
+  Q1["Fixed, verifiable steps?"] -->|Yes| W["Workflow / rules"]
+  Q1 -->|No| Q2["Need to observe and choose tools dynamically?"]
+  Q2 -->|No| W
+  Q2 -->|Yes| Q3["High-risk or irreversible actions?"]
+  Q3 -->|Yes| H["Agent + human approval / sandbox"]
+  Q3 -->|No| A["Agent"]
+```
+
+- Prefer a workflow for fixed, decomposable, verifiable tasks.
+- Without feedback or a way to evaluate success, an agent cannot close the loop.
+- If the latency budget is below model latency, use rules, caching or a fast path.
+- High-risk actions need approval, a sandbox or a read-only fallback, not just a prompt instruction.
+
+See Chapter 20 for selection and Chapters 12 and 19 for safety boundaries.
 
 ## References
 
@@ -61,6 +119,38 @@ The collector observes LCU, Live Client API and game frames. The coaching plan s
 - Attributing a teammate's augment to the player because both use the same champion.
 - Assuming more context is always better; prompts have budgets and hard limits.
 - Omitting stopping conditions causes repeated model calls and duplicate broadcasts.
+
+## Failure modes and termination
+
+The four pitfalls above are project-specific. General agent failures cluster into six patterns:
+
+| Failure mode | Symptom | Engineering response |
+|---|---|---|
+| False observation | Candidates, OCR guesses or model inferences treated as facts | Evidence tiers, explicit `unknown`, cross-source checks |
+| Tool-error propagation | A tool errors or returns empty, but the model keeps inventing | Error feedback, retry/degrade, stop when needed |
+| No-progress loop | The same state is requested repeatedly | State hash, action dedupe, step/time caps |
+| Context drift | The agent gradually forgets the task | Stage task, evidence trimming, re-anchor the goal |
+| Over-permissioned action | High-risk or irreversible operation is attempted | Allowlist, approval, sandbox, read-only default |
+| Duplicate broadcast | The same event is announced repeatedly | Event dedupe, advice TTL, silence policy |
+
+Termination is not a single `if done` string; it is a set of observable states:
+
+```mermaid
+flowchart LR
+  R["running"] --> S["success"]
+  R --> B["budget_exceeded"]
+  R --> N["no_progress"]
+  R --> E["error"]
+  R --> H["human_stop"]
+```
+
+- **success**: the success criterion must be observable, not just “the model says done”;
+- **budget_exceeded**: steps, time or tokens exceed a limit;
+- **no_progress**: the state hash or key fields do not change across rounds;
+- **error**: an unrecoverable tool/model error triggers degradation;
+- **human_stop**: a stop control is always available.
+
+In `auto-coach.mjs` this maps to trigger, dedupe, validity and backpressure. Evaluation should count termination reasons too (Chapter 11), not only whether any output was produced.
 
 ## Research Extension: ReAct, interleaved reasoning and acting
 
