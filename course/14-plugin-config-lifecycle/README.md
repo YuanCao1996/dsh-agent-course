@@ -77,6 +77,18 @@ ctx.effect(() => {
 - 重启时机判断错误，以为已生效其实还是旧代码。
 - 配置文件权限过宽，泄露 token。
 
+## 科研延伸：AgentOps：生命周期可观测性
+
+> 论文：**AgentOps: Enabling Observability of LLM Agents（arXiv 2024）**，[原文](https://arxiv.org/abs/2411.05285)。
+>
+> **核心发现**：系统梳理 Agent 全生命周期应追踪的 artifact 和数据，提出 AgentOps 的分类，用于监控、日志和异常检测。
+>
+> **与本章的关系**：本章的配置/状态/清理/热更新，本质上是生命周期治理；没有 trace，就很难定位“旧代码还在跑”。
+>
+> **可继续研究**：研究插件生命周期的 trace schema：配置版本、Fiber 状态、effect 清理和 live 状态如何关联。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：插件配置、热更新和资源清理怎么设计？
 
 > 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。

@@ -113,6 +113,18 @@ Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Ag
 - 悬浮窗脚本有语法/编码问题时，页面看起来“没效果”，实际是解析失败。
 - 只做仿真不等于真实可用；仿真验证的是接口、时序和回归，不是真实对局胜率。
 
+## 科研延伸：Cradle：统一截图到键鼠的通用控制
+
+> 论文：**Cradle: Empowering Foundation Agents Towards General Computer Control（arXiv 2024）**，[原文](https://arxiv.org/abs/2403.03186)。
+>
+> **核心发现**：用截图作为统一输入、键鼠作为统一输出，通过六个模块完成规划、记忆、执行；在四款商业游戏和 OSWorld 上验证，并完成 RDR2 40 分钟任务。
+>
+> **与本章的关系**：本章 fixture 的目标就是可控地复现“截图→动作→反馈”；Cradle 说明统一接口的收益与代价。
+>
+> **可继续研究**：研究 sim2real 与可复现性：如何让仿真中的策略在真实游戏/软件上保持稳定。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：如何测试一个“不确定”的 Agent？
 
 > 来源：[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[Harness 工程面试](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)。

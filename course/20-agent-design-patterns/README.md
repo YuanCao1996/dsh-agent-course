@@ -79,6 +79,18 @@ flowchart TB
 - 没有 evaluator，错误建议直接播出。
 - 把工作流硬说成 Agent，架构和成本都失真。
 
+## 科研延伸：Reflexion：用语言反思替代权重更新
+
+> 论文：**Reflexion: Language Agents with Verbal Reinforcement Learning（NeurIPS 2023）**，[原文](https://arxiv.org/abs/2303.11366)。
+>
+> **核心发现**：让 Agent 用自然语言总结失败、存入情景记忆，在后续尝试中改进；不更新模型权重，适合工具/环境反馈明确的任务。
+>
+> **与本章的关系**：本章讨论 Workflow/Agent 选型；Reflexion 是“Evaluator + Memory”模式的研究原型。
+>
+> **可继续研究**：研究反思质量：什么时候反思会强化错误，如何用外部验证约束自我评价。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：什么时候用 Workflow，什么时候用 Agent？
 
 > 来源：[Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

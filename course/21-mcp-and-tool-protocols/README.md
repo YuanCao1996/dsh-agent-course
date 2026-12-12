@@ -136,6 +136,18 @@ server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) => {
 - 本地 HTTP/SSE Server 监听 `0.0.0.0`，把工具暴露到局域网。
 - 工具名重复或语义模糊，模型选错工具。
 
+## 科研延伸：MCPXKIT：MCP 的工具投毒与攻击面
+
+> 论文：**MCPXKIT: The Unified Toolkit for Analyzing Model Context Protocol Security（TDSC 2026）**，[原文](https://arxiv.org/abs/2508.12538)。
+>
+> **核心发现**：实现并分类 31 种 MCP 攻击，归为直接/间接工具注入、恶意用户攻击、LLM 固有攻击四类；发现 Agent 盲信工具描述、易受文件攻击、难以区分数据与指令。
+>
+> **与本章的关系**：本章的 MCP 角色/能力/权限分析需要补上安全维度；工具描述和返回数据都是不可信输入。
+>
+> **可继续研究**：研究 MCP Server 的权限最小化、工具描述签名与跨 Server 的链式攻击检测。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：MCP 和 Function Calling 是什么关系？多工具如何路由和安全治理？
 
 > 来源：[工具调用面试指南](https://github.com/bcefghj/ai-agent-interview-guide)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

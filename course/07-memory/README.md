@@ -78,6 +78,18 @@ Lumine 2 除了最近帧，还保存 reasoning episode，并在后续步骤回�
 - 记忆里存隐私数据：玩家名、聊天、账号信息要脱敏。
 - 只写不读：记忆没有检索入口，等于没有。
 
+## 科研延伸：A-MEM：会组织、链接和演化的记忆
+
+> 论文：**A-MEM: Agentic Memory for LLM Agents（NeurIPS 2025）**，[原文](https://arxiv.org/abs/2502.12110)。
+>
+> **核心发现**：借鉴 Zettelkasten：新记忆写成带上下文/关键词/标签的 note，与历史记忆建立链接，并触发旧记忆的属性更新；在六个基础模型上报告提升。
+>
+> **与本章的关系**：本章的记忆分层偏工程快照；A-MEM 提供“记忆网络”的研究视角，尤其是链接和演化。
+>
+> **可继续研究**：研究记忆污染与纠错：错误记忆如何被检测、回滚和隔离。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：Agent 的 Memory 怎么设计？长期记忆如何防止污染？
 
 > 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。

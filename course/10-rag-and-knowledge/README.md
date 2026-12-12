@@ -67,6 +67,18 @@ const result = await search({ game: 'lol', query: champion, filter: { _type: 'au
 - 检索结果太长：挤占上下文预算。
 - 只信检索、不做事实校验：错误描述被播出去。
 
+## 科研延伸：Self-RAG：按需检索与自我反思
+
+> 论文：**Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection（ICLR 2024）**，[原文](https://arxiv.org/abs/2310.11511)。
+>
+> **核心发现**：用 reflection token 让模型判断是否检索、证据是否相关/支持结论/有用；在开放域 QA、推理和事实核查上提升事实性与引用准确率。
+>
+> **与本章的关系**：本章强调名称/版本/新鲜度校验；Self-RAG 把“要不要查、查得对不对”变成可学习策略。
+>
+> **可继续研究**：研究游戏知识的时效性与冲突：版本更新后，旧攻略如何被自动降权。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：RAG 系统怎么评估？混合检索和 Rerank 怎么用？
 
 > 来源：[淘天 Agent 一面 RAG 记录](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

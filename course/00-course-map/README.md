@@ -97,6 +97,18 @@ import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
 - 只列概念、不标源码路径，读者看完仍不知道真实项目长什么样。
 - 不标 Star 和发布日期，读者无法判断资料的新旧与热度。
 
+## 科研延伸：游戏 Agent 的研究地图
+
+> 论文：**A Survey on Large Language Model-Based Game Agents（arXiv 2024）**，[原文](https://arxiv.org/abs/2404.02039)。
+>
+> **核心发现**：综述把游戏 Agent 拆成环境、观察/动作、记忆、规划与评测，并指出统一环境与可复现基准仍然稀缺。
+>
+> **与本章的关系**：课程地图正好对应它的分层：概念 → 宿主 → 证据 → 仿真 → 验收；研究选题可以从“缺少统一评测”切入。
+>
+> **可继续研究**：设计一个跨游戏/跨模式的评测协议，同时记录成功率、子目标、延迟和失败类型。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：如何在 3 分钟内讲清一个 Agent 项目？
 
 > 来源：[字节番茄小说 Agent 一面](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md)：面试官会连续追问“为什么这样做 → 怎么实现 → 怎么证明有效”。

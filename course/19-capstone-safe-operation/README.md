@@ -91,6 +91,18 @@ Lumine 2 证明了端到端游戏 Agent 的能力上限，也暴露了 OS 级输
 - 没有回滚和人工接管，出错只能重启。
 - 一次做完所有能力：无法定位失败层。
 
+## 科研延伸：Lumine 2：长程 AAA 游戏的双时间尺度
+
+> 论文：**Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games（arXiv 2026）**，[原文](https://arxiv.org/abs/2612.02332)。
+>
+> **核心发现**：从原始像素到键鼠动作，结合 24 秒近期历史和多分钟情节记忆，在 30+ 款游戏和完整 AAA 游戏上取得长程进展。
+>
+> **与本章的关系**：本章的 L0-L4 与安全闸门是工程边界；Lumine 2 展示了能力上限，也提醒实时记忆与动作延迟的代价。
+>
+> **可继续研究**：研究“建议有效期”与双时间尺度记忆的结合：短期保动作，长期保目标。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：设计一个实时游戏 Agent，如何同时满足延迟、安全和可降级？
 
 > 来源：[淘天 Agent 延迟优化](https://github.com/yuyouyu32/llm-interview)、[腾讯 Deep Research 系统设计](https://github.com/yuyouyu32/llm-interview)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。

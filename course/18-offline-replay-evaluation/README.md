@@ -80,6 +80,18 @@ Lumine 2 公开了 8,788 小时、134 个游戏的数据，以及每步画面、
 - 回放速度/偏移设置错误，错过卡牌窗口。
 - 用回放结果声称“真实胜率提升”。
 
+## 科研延伸：LOLPlay：实时视觉 Agent 的游戏基准
+
+> 论文：**LOLPlay: Benchmarking Real-Time Visual Agents in League of Legends（arXiv 2026）**，[原文](https://arxiv.org/abs/2611.03685)。
+>
+> **核心发现**：36 个英雄任务、82 个子目标检查；最佳模型任务成功率 25.0%，高推理努力反而没有提升，部分动作在场景变化后才执行。
+>
+> **与本章的关系**：本章的离线回放关注“可复现”；LOLPlay 进一步指出实时性、子目标组合和动作时序必须单独评估。
+>
+> **可继续研究**：研究回放中的时序偏差：记录时间、推理时间和动作生效时间如何对齐。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：离线回放能证明什么？如何避免“用回放冒充真实效果”？
 
 > 来源：[淘天 Agent 一面 RAG 评估](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

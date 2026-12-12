@@ -95,6 +95,18 @@ ctx.effect(() => {
 - 模型不区分“事实”和“候选”，会把候选强化当成已拥有。
 - 只看模型回复，不看 validity/上下文有效期，会把过期建议播出去。
 
+## 科研延伸：Toolformer：模型自学何时调用工具
+
+> 论文：**Toolformer: Language Models Can Teach Themselves to Use Tools（NeurIPS 2023）**，[原文](https://arxiv.org/abs/2302.04761)。
+>
+> **核心发现**：用自监督方式让模型学习在文本中插入 API 调用，并利用调用结果降低语言建模损失；模型可决定何时调用、传什么参数。
+>
+> **与本章的关系**：本章强调工具契约和 Observation 回填；Toolformer 则回答“调用决策能否从数据中学到”。
+>
+> **可继续研究**：研究工具调用的“弃权”能力：证据不足时拒绝调用，而不是编造参数。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：Function Calling 的原理是什么？模型选错工具、参数出错怎么办？
 
 > 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[工具调用面试指南](https://github.com/bcefghj/ai-agent-interview-guide)。

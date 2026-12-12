@@ -78,6 +78,18 @@ Lumine 2 报告了 35 个评测游戏（14 个未见）和完整主线通关时�
 - 指标只看模型延迟，不看用户是否看到播报。
 - 没有固定 fixture，结果无法复现。
 
+## 科研延伸：τ-bench：用 pass^k 测真实交互可靠性
+
+> 论文：**τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains（arXiv 2024）**，[原文](https://arxiv.org/abs/2406.12045)。
+>
+> **核心发现**：用 LLM 模拟用户、领域 API 和数据库终态做评估，提出 pass^k 衡量重复试验的一致性；GPT-4o 任务成功率不足 50%，retail 的 pass^8 不足 25%。
+>
+> **与本章的关系**：本章的分层评测缺少“重复一致性”；pass^k 可以直接用于建议/工具调用的稳定性评估。
+>
+> **可继续研究**：把 pass^k 引入游戏 Agent：同一事件重复触发时，建议是否稳定且不重复。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：如何评估一个 Agent 系统？指标怎么定？
 
 > 来源：[淘天 Agent 一面 RAG 评估](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

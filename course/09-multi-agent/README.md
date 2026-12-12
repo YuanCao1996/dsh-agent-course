@@ -72,6 +72,18 @@ flowchart TB
 - 没有停止条件，Agent 之间互相触发。
 - 为了“多 Agent”而多 Agent，简单任务反而更慢。
 
+## 科研延伸：MAST：多 Agent 失败的分类学
+
+> 论文：**Why Do Multi-Agent LLM Systems Fail?（NeurIPS 2025 D&B）**，[原文](https://arxiv.org/abs/2503.13657)。
+>
+> **核心发现**：分析 1600+ 条执行轨迹，提出 14 种失败模式、3 个类别（系统设计、智能体间错位、任务验证）；报告 41%–86.7% 的失败率，强调很多问题需要结构性重设计。
+>
+> **与本章的关系**：本章讨论主从/分工/辩论/团队，MAST 正好回答“为什么多 Agent 经常不划算”。
+>
+> **可继续研究**：把 MAST 扩展为运行时失败检测器，或比较“加 Reviewer”与“改通信协议”的收益。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：多 Agent 主从架构如何设计通信、异常和 Token 预算？
 
 > 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[字节番茄 Agent 一面](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md)。

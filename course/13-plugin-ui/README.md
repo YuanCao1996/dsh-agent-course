@@ -82,6 +82,18 @@ slot 名 `conversation.composer.dock` 已在 `dsh-client-ui-conversation/src/cli
 - 客户端代码没有清理逻辑，热更新后重复注册。
 - 没有在真实会话中验证，只看了安装日志。
 
+## 科研延伸：OSWorld：真实桌面环境里的 GUI Agent
+
+> 论文：**OSWorld: Benchmarking Multimodal Agents in Real Computer Environments（NeurIPS 2024）**，[原文](https://arxiv.org/abs/2404.07972)。
+>
+> **核心发现**：369 个真实桌面任务；人类完成 72.36%，最佳模型仅 12.24%，主要瓶颈是 GUI grounding 与操作知识。
+>
+> **与本章的关系**：本章的 slot/组件/渲染验证是插件 UI 的工程问题；OSWorld 说明“能看见”不等于“能点对”。
+>
+> **可继续研究**：研究桌面浮窗/插件的可操作性与可观测性，以及多应用工作流的失败恢复。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：插件 UI 安装成功但页面没变化，如何定位？
 
 > 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。

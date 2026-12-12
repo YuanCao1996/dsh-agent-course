@@ -110,6 +110,18 @@ import { createGameMemory } from '../dsh-coach-server/lib/game-memory.js'
 - 只看安装成功，不看插件行是否启用、新会话是否加载、Client 是否报错。
 - 不同 DSH 版本的 slot/API 会变化；文档和真实插件仓库必须一起看。
 
+## 科研延伸：SWE-agent：接口设计影响 Agent 上限
+
+> 论文：**SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering（NeurIPS 2024）**，[原文](https://arxiv.org/abs/2405.15793)。
+>
+> **核心发现**：Agent-Computer Interface（ACI）的反馈格式、命令和错误信息会显著影响 Agent 表现；论文在 SWE-bench 上报告 12.5% pass@1。
+>
+> **与本章的关系**：DSH 的 Host/Client、插件行、诊断和 slot 也是一种 ACI；本章的“五道门”可以看作接口可观测性。
+>
+> **可继续研究**：为游戏 Agent 设计专用 ACI：把截图、状态、工具错误变成模型可行动的反馈。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：如何理解 Agent = Model + Harness？DSH 的 Host/Client 如何体现？
 
 > 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码对照审计](../appendices/dsh-source-audit.md)。

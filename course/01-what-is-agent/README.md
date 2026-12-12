@@ -102,6 +102,18 @@ const facts = {
 - `context` 越长越好是错觉：Prompt 有预算上限，超限会被网关拒绝。
 - 没有终止条件时，Agent 会在同一状态反复请求模型，产生重复播报。
 
+## 科研延伸：ReAct：推理与行动交替
+
+> 论文：**ReAct: Synergizing Reasoning and Acting in Language Models（ICLR 2023）**，[原文](https://arxiv.org/abs/2210.03629)。
+>
+> **核心发现**：让模型交替生成推理轨迹和动作，再把环境观察回填；在知识密集与决策任务上优于只推理或只行动。
+>
+> **与本章的关系**：本章的闭环图就是 ReAct 的工程化版本：观察、决策、行动、反馈，外加工具/记忆边界和终止条件。
+>
+> **可继续研究**：研究“何时值得多想一步”：在实时约束下，推理深度与动作及时性如何权衡。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：Agent 和普通 Chatbot 的本质区别是什么？
 
 > 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。

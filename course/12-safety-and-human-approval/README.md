@@ -78,6 +78,18 @@ Lumine 2 明确警告：OS 级键鼠事件不局限于游戏窗口，Server 默�
 - 没有急停/关闭开关，模型循环时无法立即停止。
 - 只记录成功动作，事故后无法还原。
 
+## 科研延伸：AgentDojo：工具返回数据也是攻击面
+
+> 论文：**AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（NeurIPS 2024）**，[原文](https://arxiv.org/abs/2406.13352)。
+>
+> **核心发现**：提供 97 个真实任务和 629 个安全测试用例，研究工具返回的不可信数据如何劫持 Agent；现有攻击与防御都未完全解决。
+>
+> **与本章的关系**：本章的“工具边界+人工审批”是防御的一层；AgentDojo 提醒：数据与指令必须分离，工具返回值也要按不可信输入处理。
+>
+> **可继续研究**：把注入用例迁移到 OCR、网页检索和本地文件读取，做游戏 Agent 的安全基准。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：如何防止工具调用越权、泄密和提示注入？
 
 > 来源：[工具调用面试指南](https://github.com/bcefghj/ai-agent-interview-guide)、[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

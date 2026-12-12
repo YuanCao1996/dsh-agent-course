@@ -80,6 +80,18 @@ flowchart LR
 - 发布前只跑相关测试，不跑全量回归。
 - 安装包签名失败，但日志被忽略。
 
+## 科研延伸：SWE-bench：真实仓库任务的执行评测
+
+> 论文：**SWE-bench: Can Language Models Resolve Real-World GitHub Issues?（ICLR 2024）**，[原文](https://arxiv.org/abs/2310.06770)。
+>
+> **核心发现**：2,294 个真实 GitHub issue/PR，要求模型修改代码并通过测试；发布时最强模型 Claude 2 仅解决 1.96%。
+>
+> **与本章的关系**：本章的“打包后仍可用”与 SWE-bench 的“执行式验收”同源：不是看日志，而是看最终行为。
+>
+> **可继续研究**：研究发布回归的污染与泄漏：测试集是否被训练数据见过，如何构造 holdout。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：Agent/插件发布如何保证“打包后仍可用”并可回滚？
 
 > 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。

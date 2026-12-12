@@ -118,6 +118,18 @@ export function apply(ctx, config) {
 - 安装成功不等于 slot 注册成功；必须在会话里实际看到效果。
 - 不同 DSH 版本的 slot 名称可能变化，不要硬编码旧模板。
 
+## 科研延伸：ToolLLM：大规模 API 的工具学习
+
+> 论文：**ToolLLM: Facilitating LLMs to Master 16000+ Real-world APIs（ICLR 2024）**，[原文](https://arxiv.org/abs/2307.16789)。
+>
+> **核心发现**：构建 16,464 个真实 REST API 的 ToolBench，用 DFSDT 搜索多步 API 调用路径，并训练神经 API 检索器。
+>
+> **与本章的关系**：本章的插件/工具注册表对应“API 候选集”；工具越多，越需要检索、分组和路径规划。
+>
+> **可继续研究**：研究小工具集与大工具集的不同路由策略，以及工具描述质量对选择准确率的影响。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：插件安装成功，但功能没有出现，怎么排查？
 
 > 来源：[Harness 工程面试真题](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/)、[DSH 源码审计](../appendices/dsh-source-audit.md)。

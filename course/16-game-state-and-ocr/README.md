@@ -72,6 +72,18 @@ const state = compactState(all)
 - OCR 把标签/残字当卡名。
 - 面板动画/原画面 hover 干扰选卡判定。
 
+## 科研延伸：SeeAct：视觉规划不是瓶颈，grounding 才是
+
+> 论文：**GPT-4V(ision) is a Generalist Web Agent, if Grounded（ICML 2024）**，[原文](https://arxiv.org/abs/2401.01614)。
+>
+> **核心发现**：GPT-4V 在真实网站上做 Agent，若人工把文本计划 grounding 到元素，可完成 51.1% 任务；自动 grounding 仍是主要瓶颈，HTML+视觉结合最好。
+>
+> **与本章的关系**：本章的 OCR/卡位/词表归一就是游戏场景的 grounding；名字识别错，后面全错。
+>
+> **可继续研究**：研究游戏 HUD 的视觉 grounding：卡槽、图标、文本、动画干扰下的稳定定位。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：OCR/多模态结果如何融合与校验？
 
 > 来源：[美团多模态 Agent 一面](https://github.com/yuyouyu32/llm-interview)、[字节 Agent 面试](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)。

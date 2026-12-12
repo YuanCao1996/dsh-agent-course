@@ -88,6 +88,18 @@ if (plan.skip) return
 - 触发频率过高，模型请求排队，建议迟到。
 - 只发计划不记录状态，无法判断是否重复。
 
+## 科研延伸：LLMCompiler：先规划 DAG，再并行调用
+
+> 论文：**An LLM Compiler for Parallel Function Calling（ICML 2024）**，[原文](https://arxiv.org/abs/2312.04511)。
+>
+> **核心发现**：把函数调用拆成 Planner、Task Fetching Unit、Executor，先生成依赖图再并行执行；相对 ReAct 报告最高 3.7× 延迟下降、6.7× 成本节省、约 9% 准确率提升。
+>
+> **与本章的关系**：本章的阶段路由是“预定义 DAG”的简化版；LLMCompiler 说明动态 DAG 的收益与调度复杂度。
+>
+> **可继续研究**：研究 deadline-aware 规划：在剩余窗口内选择并行度、模型和降级路径。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：Plan-and-Execute 和 ReAct 有什么区别？什么时候用 DAG？
 
 > 来源：[字节番茄小说 Agent 一面](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。

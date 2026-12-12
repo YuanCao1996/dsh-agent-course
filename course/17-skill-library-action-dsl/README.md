@@ -92,6 +92,18 @@ dx dy wheel + 6 个 33ms 按键 chunk
 - 只记录动作，不记录执行结果。
 - 把真实客户端当 fixture 测试，越过安全边界。
 
+## 科研延伸：Voyager：技能库与自动课程
+
+> 论文：**Voyager: An Open-Ended Embodied Agent with Large Language Models（TMLR 2024）**，[原文](https://arxiv.org/abs/2305.16291)。
+>
+> **核心发现**：在 Minecraft 中用自动课程、技能库和迭代提示进行开放世界探索；技能以可执行代码保存，可组合复用。
+>
+> **与本章的关系**：本章的 Action DSL 是“技能库”的受限版本；Voyager 说明技能复用和课程设计能支撑长程任务。
+>
+> **可继续研究**：研究技能的有效性验证：技能执行失败/环境变化后，如何标记过期并重新生成。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：为什么不让模型直接输出鼠标坐标？如何约束动作空间？
 
 > 来源：[工具调用面试指南](https://github.com/bcefghj/ai-agent-interview-guide)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。

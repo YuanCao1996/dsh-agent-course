@@ -9,4 +9,5 @@ open-source projects, project implementation notes, pitfalls, code snippets and 
 - Chapters: course/
 - Glossary: glossary.md
 - Interview questions: appendices/interview-questions.md
+- Research frontier: appendices/research-frontier.md
 - Security boundary: SECURITY.md

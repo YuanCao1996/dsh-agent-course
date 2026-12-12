@@ -102,6 +102,18 @@ Lumine 2 的 SASH 把上下文分成两个时间尺度：
 | 知识 | 本地知识快照 + 搜索工具 |
 | 规则 | 系统提示 + 阶段任务 |
 
+## 科研延伸：上下文工程：从提示词到系统
+
+> 论文：**A Survey of Context Engineering for Large Language Models（arXiv 2025）**，[原文](https://arxiv.org/abs/2507.13334)。
+>
+> **核心发现**：把上下文拆成指令、知识、工具、记忆、状态等组件，系统梳理检索、压缩、编排与失效模式。
+>
+> **与本章的关系**：本章的预算漏斗（日志→facts→compact→prompt）是上下文工程的一个实例；综述提供更完整的分类。
+>
+> **可继续研究**：研究上下文质量的度量：相关性、覆盖度、冲突率、过期率，而不只是 token 数。
+>
+> 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
 ## 面试题：上下文窗口有限，如何避免“上下文腐化”？
 
 > 来源：[字节 Agent 四面面经](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md)、[阿里云 Agent 65 题](https://developer.aliyun.com/article/1739618)。
