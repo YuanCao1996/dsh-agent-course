@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>07 Memory · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep? Why is cross-match memory more dangerous? Core concepts">
+<meta name="description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep, and in what structure? How is memory written, retrieved">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/07-memory.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/07-memory.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="07 Memory · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep? Why is cross-match memory more dangerous? Core concepts">
+<meta property="og:description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep, and in what structure? How is memory written, retrieved">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/07-memory.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="07 Memory · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep? Why is cross-match memory more dangerous? Core concepts">
+<meta name="twitter:description" content="What this chapter answers How do context, memory and logs differ? What should a match-memory store keep, and in what structure? How is memory written, retrieved">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "07 Memory", "description": "What this chapter answers How do context, memory and logs differ? What should a match-memory store keep? Why is cross-match memory more dangerous? Core concepts", "url": "https://yuancao1996.github.io/dsh-agent-course/en/07-memory.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "07 Memory", "description": "What this chapter answers How do context, memory and logs differ? What should a match-memory store keep, and in what structure? How is memory written, retrieved", "url": "https://yuancao1996.github.io/dsh-agent-course/en/07-memory.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -37,8 +37,10 @@
 <h2 id="what-this-chapter-answers">What this chapter answers</h2>
 <ul>
 <li>How do context, memory and logs differ?</li>
-<li>What should a match-memory store keep?</li>
-<li>Why is cross-match memory more dangerous?</li>
+<li>What should a match-memory store keep, and in what structure?</li>
+<li>How is memory written, retrieved, updated and forgotten?</li>
+<li>How are conflicting memories resolved, and how is cross-match contamination prevented?</li>
+<li>Why is cross-match memory more privacy-sensitive?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
 <div class="mermaid-static"><svg id="mermaid-1797064901219" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 238.45703125px;" viewBox="0 0 238.45703125 382" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797064901219{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797064901219 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797064901219 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797064901219 .error-icon{fill:#a44141;}#mermaid-1797064901219 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797064901219 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797064901219 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797064901219 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797064901219 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797064901219 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797064901219 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797064901219 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797064901219 .marker.cross{stroke:lightgrey;}#mermaid-1797064901219 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797064901219 p{margin:0;}#mermaid-1797064901219 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797064901219 .cluster-label text{fill:#F9FFFE;}#mermaid-1797064901219 .cluster-label span{color:#F9FFFE;}#mermaid-1797064901219 .cluster-label span p{background-color:transparent;}#mermaid-1797064901219 .label text,#mermaid-1797064901219 span{fill:#ccc;color:#ccc;}#mermaid-1797064901219 .node rect,#mermaid-1797064901219 .node circle,#mermaid-1797064901219 .node ellipse,#mermaid-1797064901219 .node polygon,#mermaid-1797064901219 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797064901219 .rough-node .label text,#mermaid-1797064901219 .node .label text,#mermaid-1797064901219 .image-shape .label,#mermaid-1797064901219 .icon-shape .label{text-anchor:middle;}#mermaid-1797064901219 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797064901219 .rough-node .label,#mermaid-1797064901219 .node .label,#mermaid-1797064901219 .image-shape .label,#mermaid-1797064901219 .icon-shape .label{text-align:center;}#mermaid-1797064901219 .node.clickable{cursor:pointer;}#mermaid-1797064901219 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797064901219 .arrowheadPath{fill:lightgrey;}#mermaid-1797064901219 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797064901219 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797064901219 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797064901219 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797064901219 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797064901219 .cluster text{fill:#F9FFFE;}#mermaid-1797064901219 .cluster span{color:#F9FFFE;}#mermaid-1797064901219 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797064901219 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797064901219 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797064901219 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797064901219 rect.text{fill:none;stroke-width:0;}#mermaid-1797064901219 .icon-shape,#mermaid-1797064901219 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797064901219 .icon-shape p,#mermaid-1797064901219 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797064901219 .icon-shape .label rect,#mermaid-1797064901219 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797064901219 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797064901219 .node .neo-node{stroke:#ccc;}#mermaid-1797064901219 [data-look="neo"].node rect,#mermaid-1797064901219 [data-look="neo"].cluster rect,#mermaid-1797064901219 [data-look="neo"].node polygon{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797064901219 [data-look="neo"].node path{stroke:url(#mermaid-1797064901219-gradient);stroke-width:1px;}#mermaid-1797064901219 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797064901219 [data-look="neo"].node circle{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797064901219 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797064901219_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797064901219_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M95.031,62L95.031,66.167C95.031,70.333,95.031,78.667,95.031,86.333C95.031,94,95.031,101,95.031,104.5L95.031,108" id="mermaid-1797064901219-L_L_S_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L_S_0" data-points="W3sieCI6OTUuMDMxMjUsInkiOjYyfSx7IngiOjk1LjAzMTI1LCJ5Ijo4N30seyJ4Ijo5NS4wMzEyNSwieSI6MTEyfV0=" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M65.534,166L60.983,170.167C56.431,174.333,47.327,182.667,42.775,195.5C38.223,208.333,38.223,225.667,38.223,243C38.223,260.333,38.223,277.667,42.283,290.05C46.343,302.433,54.464,309.866,58.524,313.583L62.584,317.299" id="mermaid-1797064901219-L_S_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_C_0" data-points="W3sieCI6NjUuNTM0NDgwMTY4MjY5MjMsInkiOjE2Nn0seyJ4IjozOC4yMjI2NTYyNSwieSI6MTkxfSx7IngiOjM4LjIyMjY1NjI1LCJ5IjoyNDN9LHsieCI6MzguMjIyNjU2MjUsInkiOjI5NX0seyJ4Ijo2NS41MzQ0ODAxNjgyNjkyMywieSI6MzIwfV0=" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M124.528,166L129.08,170.167C133.632,174.333,142.736,182.667,147.288,190.333C151.84,198,151.84,205,151.84,208.5L151.84,212" id="mermaid-1797064901219-L_S_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_M_0" data-points="W3sieCI6MTI0LjUyODAxOTgzMTczMDc3LCJ5IjoxNjZ9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoxOTF9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyMTZ9XQ==" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M151.84,270L151.84,274.167C151.84,278.333,151.84,286.667,147.78,294.55C143.719,302.433,135.599,309.866,131.539,313.583L127.479,317.299" id="mermaid-1797064901219-L_M_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_M_C_0" data-points="W3sieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyNzB9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyOTV9LHsieCI6MTI0LjUyODAxOTgzMTczMDc3LCJ5IjozMjB9XQ==" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_L_S_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_M_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797064901219-flowchart-L-0" data-look="classic" transform="translate(95.03125, 35)"><rect class="basic label-container" style="" x="-61.1328125" y="-27" width="122.265625" height="54"></rect><g class="label" style="" transform="translate(-31.1328125, -12)"><rect></rect><foreignObject width="62.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Raw logs</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-S-1" data-look="classic" transform="translate(95.03125, 139)"><rect class="basic label-container" style="" x="-61.953125" y="-27" width="123.90625" height="54"></rect><g class="label" style="" transform="translate(-31.953125, -12)"><rect></rect><foreignObject width="63.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Snapshot</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-C-3" data-look="classic" transform="translate(95.03125, 347)"><rect class="basic label-container" style="" x="-87.03125" y="-27" width="174.0625" height="54"></rect><g class="label" style="" transform="translate(-57.03125, -12)"><rect></rect><foreignObject width="114.0625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Current context</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-M-5" data-look="classic" transform="translate(151.83984375, 243)"><rect class="basic label-container" style="" x="-78.6171875" y="-27" width="157.234375" height="54"></rect><g class="label" style="" transform="translate(-48.6171875, -12)"><rect></rect><foreignObject width="97.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Memory store</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797064901219-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797064901219-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797064901219-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
@@ -73,6 +75,134 @@
 </tr>
 </tbody>
 </table>
+<h3 id="types-of-memory">Types of memory</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Stores</th>
+<th>Jinbao example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working</td>
+<td>Temporary state for the current step</td>
+<td>Current stage, pending trigger</td>
+</tr>
+<tr>
+<td>Episodic</td>
+<td>What happened</td>
+<td>Key events and broadcasts in a match</td>
+</tr>
+<tr>
+<td>Semantic</td>
+<td>Stable facts/preferences</td>
+<td>Champion preference, common build</td>
+</tr>
+<tr>
+<td>Procedural</td>
+<td>How to do something</td>
+<td>Stage playbook, skill/tool usage</td>
+</tr>
+</tbody>
+</table>
+<p>The psychology labels are optional; what matters is an explicit <strong>lifecycle and retrieval entry point</strong>. Otherwise “memory” is just a log.</p>
+<h3 id="a-memory-lifecycle-trace">A memory lifecycle trace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Event</td>
+<td>Kill, purchase, augment choice</td>
+<td>Belongs to the current match</td>
+</tr>
+<tr>
+<td>2. Extract</td>
+<td>Build a structured memory item</td>
+<td>Fact, not model inference</td>
+</tr>
+<tr>
+<td>3. Write</td>
+<td>Source, time, scope, confidence, TTL</td>
+<td>Permission and redaction</td>
+</tr>
+<tr>
+<td>4. Retrieve</td>
+<td>Filter by user/match/semantics/time</td>
+<td>Current scope only</td>
+</tr>
+<tr>
+<td>5. Rank</td>
+<td>recency + relevance + importance + confidence</td>
+<td>Conflicts flagged</td>
+</tr>
+<tr>
+<td>6. Inject</td>
+<td>Trim and enter this turn's context</td>
+<td>Source and freshness included</td>
+</tr>
+<tr>
+<td>7. Forget</td>
+<td>TTL, user deletion, match cleanup</td>
+<td>Really deleted, not just hidden</td>
+</tr>
+</tbody>
+</table>
+<h3 id="minimum-memory-schema">Minimum memory schema</h3>
+<pre><code class="language-text">id, type, scope, source, created_at, updated_at,
+confidence, ttl, version, content, evidence_ref
+</code></pre>
+<p>Every item should answer: where did it come from, who owns it, when was it true, how confident are we, and when does it expire?</p>
+<h3 id="conflict-resolution-and-forgetting">Conflict resolution and forgetting</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New vs old</td>
+<td>Newer version/timestamp wins; mark old <code>superseded</code></td>
+</tr>
+<tr>
+<td>Source conflict</td>
+<td>Live external data &gt; user confirmation &gt; tool verification &gt; model inference</td>
+</tr>
+<tr>
+<td>Confidence conflict</td>
+<td>Higher confidence wins; if close, mark <code>unknown</code></td>
+</tr>
+<tr>
+<td>Scope conflict</td>
+<td>Current match &gt; cross-match preference; cross-match is a hint</td>
+</tr>
+<tr>
+<td>User deletion</td>
+<td>Hard delete or irreversibly de-identify, with an audit record</td>
+</tr>
+<tr>
+<td>TTL expiry</td>
+<td>Filter on read and clean up periodically</td>
+</tr>
+</tbody>
+</table>
+<h3 id="memory-retrieval-ranking">Memory retrieval ranking</h3>
+<p>Do not rely on vector top-k alone. Score by recency, relevance, importance, confidence and scope; then deduplicate, flag conflicts and trim to the context budget.</p>
+<h3 id="privacy-and-consent">Privacy and consent</h3>
+<p>Cross-match memory requires explicit consent and is off by default. Minimize data (no chat text, player names or account data), support view/export/delete, isolate users/matches, and audit writes and reads.</p>
+<h3 id="failure-modes">Failure modes</h3>
+<p>Logs treated as memory, cross-match contamination, wrong attribution (teammate augment counted as the player's), write-only stores, unbounded growth, privacy leaks. Fix with snapshots + matchId checks, scope filters, player identity, retrieval metrics, TTL/archiving, redaction/consent/deletion.</p>
+<h3 id="memory-metrics">Memory metrics</h3>
+<p>Retrieval hit rate, contamination rate, conflict rate, staleness rate, storage/retrieval latency, deletion completion and audit coverage.</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/07-memory-poster.jpg" aria-label="Memory layers"><source src="../assets/media/diagrams/chapters-en/07-memory.mp4" type="video/mp4"><img alt="Memory layers" src="../assets/media/diagrams/chapters-en/07-memory.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: Logs, match snapshot, turn context and cross-match preferences; read by matchId/TTL and isolate privacy.</em></p>
 <h2 id="references">References</h2>
@@ -152,6 +282,8 @@
 4. <strong>Trade-offs</strong>: write only confirmed/tool-verified facts; read with user/match hard filters; resolve conflicts with timestamps, confidence, and explicit confirmation, not blind overwrite.</p>
 <p><strong>Follow-up</strong>: Is more memory better?<br />
 <strong>Answer</strong>: No. Redundancy increases retrieval latency and distracts the model. Deduplicate, summarize, expire, and keep provenance.</p>
+<p><strong>Follow-up 2: How do you guarantee a user's deletion request really removes memory?</strong><br />
+<strong>Answer</strong>: Delete from the primary store, retrieval index, caches/summaries and backup policy; make it irreversible or controlled-audit; then verify retrieval cannot recall it through an old summary or vector index.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

@@ -3,8 +3,10 @@
 ## What this chapter answers
 
 - How do context, memory and logs differ?
-- What should a match-memory store keep?
-- Why is cross-match memory more dangerous?
+- What should a match-memory store keep, and in what structure?
+- How is memory written, retrieved, updated and forgotten?
+- How are conflicting memories resolved, and how is cross-match contamination prevented?
+- Why is cross-match memory more privacy-sensitive?
 
 ## Core concepts
 
@@ -22,6 +24,65 @@ flowchart TB
 | Match snapshot | Current match | `game-memory.js` |
 | Current context | One request | `cloud-agent.mjs` |
 | Cross-match memory | Multiple matches | Preferences, with explicit consent |
+
+### Types of memory
+
+| Type | Stores | Jinbao example |
+|---|---|---|
+| Working | Temporary state for the current step | Current stage, pending trigger |
+| Episodic | What happened | Key events and broadcasts in a match |
+| Semantic | Stable facts/preferences | Champion preference, common build |
+| Procedural | How to do something | Stage playbook, skill/tool usage |
+
+The psychology labels are optional; what matters is an explicit **lifecycle and retrieval entry point**. Otherwise “memory” is just a log.
+
+### A memory lifecycle trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Event | Kill, purchase, augment choice | Belongs to the current match |
+| 2. Extract | Build a structured memory item | Fact, not model inference |
+| 3. Write | Source, time, scope, confidence, TTL | Permission and redaction |
+| 4. Retrieve | Filter by user/match/semantics/time | Current scope only |
+| 5. Rank | recency + relevance + importance + confidence | Conflicts flagged |
+| 6. Inject | Trim and enter this turn's context | Source and freshness included |
+| 7. Forget | TTL, user deletion, match cleanup | Really deleted, not just hidden |
+
+### Minimum memory schema
+
+```text
+id, type, scope, source, created_at, updated_at,
+confidence, ttl, version, content, evidence_ref
+```
+
+Every item should answer: where did it come from, who owns it, when was it true, how confident are we, and when does it expire?
+
+### Conflict resolution and forgetting
+
+| Case | Policy |
+|---|---|
+| New vs old | Newer version/timestamp wins; mark old `superseded` |
+| Source conflict | Live external data > user confirmation > tool verification > model inference |
+| Confidence conflict | Higher confidence wins; if close, mark `unknown` |
+| Scope conflict | Current match > cross-match preference; cross-match is a hint |
+| User deletion | Hard delete or irreversibly de-identify, with an audit record |
+| TTL expiry | Filter on read and clean up periodically |
+
+### Memory retrieval ranking
+
+Do not rely on vector top-k alone. Score by recency, relevance, importance, confidence and scope; then deduplicate, flag conflicts and trim to the context budget.
+
+### Privacy and consent
+
+Cross-match memory requires explicit consent and is off by default. Minimize data (no chat text, player names or account data), support view/export/delete, isolate users/matches, and audit writes and reads.
+
+### Failure modes
+
+Logs treated as memory, cross-match contamination, wrong attribution (teammate augment counted as the player's), write-only stores, unbounded growth, privacy leaks. Fix with snapshots + matchId checks, scope filters, player identity, retrieval metrics, TTL/archiving, redaction/consent/deletion.
+
+### Memory metrics
+
+Retrieval hit rate, contamination rate, conflict rate, staleness rate, storage/retrieval latency, deletion completion and audit coverage.
 
 ![Memory layers](../../../../assets/media/diagrams/chapters-en/07-memory.gif)
 
@@ -90,6 +151,9 @@ Jinbao's `game-memory.js` is centered on match snapshots and event windows. A st
 
 **Follow-up**: Is more memory better?  
 **Answer**: No. Redundancy increases retrieval latency and distracts the model. Deduplicate, summarize, expire, and keep provenance.
+
+**Follow-up 2: How do you guarantee a user's deletion request really removes memory?**  
+**Answer**: Delete from the primary store, retrieval index, caches/summaries and backup policy; make it irreversible or controlled-audit; then verify retrieval cannot recall it through an old summary or vector index.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

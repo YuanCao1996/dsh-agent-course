@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>06 Context Engineering · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? Why do lo">
+<meta name="description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? How is th">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/06-context-engineering.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/06-context-engineering.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="06 Context Engineering · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? Why do lo">
+<meta property="og:description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? How is th">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/06-context-engineering.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="06 Context Engineering · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? Why do lo">
+<meta name="twitter:description" content="What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? How is th">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "06 Context Engineering", "description": "What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? Why do lo", "url": "https://yuancao1996.github.io/dsh-agent-course/en/06-context-engineering.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "06 Context Engineering", "description": "What this chapter answers What should be in context, and what should be left out? How is structured context different from dumping logs into a prompt? How is th", "url": "https://yuancao1996.github.io/dsh-agent-course/en/06-context-engineering.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -38,6 +38,8 @@
 <ul>
 <li>What should be in context, and what should be left out?</li>
 <li>How is structured context different from dumping logs into a prompt?</li>
+<li>How is the context budget allocated, and what gets cut first?</li>
+<li>How is context built and invalidated?</li>
 <li>Why do long contexts get rejected or become less useful?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
@@ -76,6 +78,134 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/06-context-engineering-poster.jpg" aria-label="Context budget"><source src="../assets/media/diagrams/chapters-en/06-context-engineering.mp4" type="video/mp4"><img alt="Context budget" src="../assets/media/diagrams/chapters-en/06-context-engineering.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: Context is cut down from raw logs to facts, compact data and a budgeted prompt; 7,800/8,000 is a hard constraint.</em></p>
+<h3 id="a-context-construction-trace">A context-construction trace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. State</td>
+<td><code>game-memory</code> provides current match state</td>
+<td>Complete, current match only</td>
+</tr>
+<tr>
+<td>2. Facts</td>
+<td>Build the facts needed for this turn</td>
+<td>Candidate vs owned separated</td>
+</tr>
+<tr>
+<td>3. Compact</td>
+<td>Trim events, enemies and observations by stage</td>
+<td>Trigger reason preserved</td>
+</tr>
+<tr>
+<td>4. Budget fit</td>
+<td><code>fitPromptBudget</code> trims to budget</td>
+<td>Output reserve respected</td>
+</tr>
+<tr>
+<td>5. Prompt</td>
+<td>Rules + facts + task + output format</td>
+<td>Rules were not trimmed</td>
+</tr>
+<tr>
+<td>6. Validity</td>
+<td>Record evidence version; expire old replies</td>
+<td>Stale advice cannot be reused</td>
+</tr>
+</tbody>
+</table>
+<h3 id="budget-reserve-output-before-input">Budget: reserve output before input</h3>
+<p>A common mistake is counting only input tokens and forgetting the model must answer. Illustrative split (adjust to window and task):</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th style="text-align: right;">Suggested share</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System rules</td>
+<td style="text-align: right;">10–15%</td>
+<td>Role, safety, output format</td>
+</tr>
+<tr>
+<td>Current facts</td>
+<td style="text-align: right;">20–25%</td>
+<td>Stage, champion, items, owned augments</td>
+</tr>
+<tr>
+<td>Event window</td>
+<td style="text-align: right;">10–15%</td>
+<td>Recent key events and triggers</td>
+</tr>
+<tr>
+<td>Knowledge/RAG</td>
+<td style="text-align: right;">20–30%</td>
+<td>Rows relevant to the question</td>
+</tr>
+<tr>
+<td>Output reserve</td>
+<td style="text-align: right;">20–30%</td>
+<td>Reply, tool arguments, retry room</td>
+</tr>
+</tbody>
+</table>
+<p>Jinbao's hard limit is 7,800 / 8,000; <strong>8,000 is the window, not the available input budget</strong>. Exceeding the gateway limit is not “slow model”; the request may be rejected.</p>
+<h3 id="trimming-order-when-over-budget">Trimming order when over budget</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Content</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Safety rules, output format</td>
+<td><strong>Never trim</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Current facts (stage/hero/owned)</td>
+<td>Keep only fields required by this stage</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Trigger and recent key events</td>
+<td>Keep last N; summarize the rest</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Knowledge/RAG</td>
+<td>Smaller top-k, shorter excerpts</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Old events and conversation</td>
+<td>Summarize or drop</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Output reserve</td>
+<td>Do not sacrifice output to save input</td>
+</tr>
+</tbody>
+</table>
+<p>Principle: <strong>cut what can be re-retrieved or recomputed first</strong>, and current-decision facts last.</p>
+<h3 id="context-quality-metrics">Context-quality metrics</h3>
+<p>Evidence relevance, evidence coverage, conflict rate, staleness rate, truncation rate, overflow-rejection rate, token cost and p95 latency. Shorter context with missing evidence can reduce task success.</p>
+<h3 id="common-failure-modes">Common failure modes</h3>
+<p>Lost in the middle, over-trimming, conflicting facts, stale context, injected instructions inside retrieved data, and token-estimation errors. Put critical facts early/repeat them, define required fields per stage, resolve by version/source, add validity checks, separate data from instructions (Chapter 12), and use a real tokenizer with a safety margin.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> (2023-07)</li>
@@ -154,6 +284,8 @@
 4. <strong>Trade-offs</strong>: aggressive trimming saves tokens but may drop key evidence; the stage task decides what must stay. After context changes, run a validity check instead of reusing old advice.</p>
 <p><strong>Follow-up</strong>: How do you measure context quality?<br />
 <strong>Answer</strong>: Task accuracy, evidence hit rate, overflow-rejection rate, p95 latency, and cost; prompt length alone is not a quality metric.</p>
+<p><strong>Follow-up 2: What if two facts in context conflict?</strong><br />
+<strong>Answer</strong>: Resolve by source authority, timestamp/version, confidence and explicit confirmation. If unresolved, mark <code>unknown</code> and tell the model not to guess. Current external data wins; old memory is only a hint.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

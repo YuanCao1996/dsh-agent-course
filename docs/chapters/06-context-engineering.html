@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>06 上下文工程 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1797064901193{font-family:&quot;trebuche">
+<meta name="description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 上下文预算怎么分配，超预算时先裁什么？ 上下文如何构造、验证失效？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="06 上下文工程 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1797064901193{font-family:&quot;trebuche">
+<meta property="og:description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 上下文预算怎么分配，超预算时先裁什么？ 上下文如何构造、验证失效？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="06 上下文工程 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1797064901193{font-family:&quot;trebuche">
+<meta name="twitter:description" content="本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 上下文预算怎么分配，超预算时先裁什么？ 上下文如何构造、验证失效？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "06 上下文工程", "description": "本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1797064901193{font-family:\"trebuche", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "06 上下文工程", "description": "本章要回答什么 上下文里到底该放什么、不该放什么？ 结构化上下文和“把日志全塞进去”有什么区别？ 上下文预算怎么分配，超预算时先裁什么？ 上下文如何构造、验证失效？ 超长上下文为什么会被拒绝或变慢？ 概念与问题 Context 是本轮送给模型的全部信息，不等于永久记忆。上下文工程的核心是 取舍 ： #mermaid-1", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -38,6 +38,8 @@
 <ul>
 <li>上下文里到底该放什么、不该放什么？</li>
 <li>结构化上下文和“把日志全塞进去”有什么区别？</li>
+<li>上下文预算怎么分配，超预算时先裁什么？</li>
+<li>上下文如何构造、验证失效？</li>
 <li>超长上下文为什么会被拒绝或变慢？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
@@ -75,13 +77,219 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_3">参考文献</h2>
+<h3 id="trace">一段上下文构造 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. State</td>
+<td><code>game-memory</code> 提供当前对局状态</td>
+<td>字段是否完整、是否属于当前 match</td>
+</tr>
+<tr>
+<td>2. Facts</td>
+<td><code>cloud-agent</code> 选取本轮需要的事实</td>
+<td>候选/已拥有是否分开</td>
+</tr>
+<tr>
+<td>3. Compact</td>
+<td>按阶段裁剪事件、敌人、观察</td>
+<td>是否保留触发原因</td>
+</tr>
+<tr>
+<td>4. Budget fit</td>
+<td><code>fitPromptBudget</code> 按 token 预算继续裁剪</td>
+<td>是否给输出留了空间</td>
+</tr>
+<tr>
+<td>5. Prompt</td>
+<td>系统规则 + 事实 + 任务 + 输出格式</td>
+<td>规则没有被裁掉</td>
+</tr>
+<tr>
+<td>6. Validity</td>
+<td>记录证据版本；状态变化后旧回复失效</td>
+<td>过期建议不能复用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">预算：先留输出，再分输入</h3>
+<p>一个常见错误是只算“输入多少 token”，忘了模型还要输出。示意分配（具体比例按模型窗口和任务调整）：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align: right;">建议占比</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统规则</td>
+<td style="text-align: right;">10–15%</td>
+<td>角色、安全边界、输出格式</td>
+</tr>
+<tr>
+<td>当前事实</td>
+<td style="text-align: right;">20–25%</td>
+<td>阶段、英雄、装备、已拥有强化</td>
+</tr>
+<tr>
+<td>事件窗口</td>
+<td style="text-align: right;">10–15%</td>
+<td>最近关键事件、触发原因</td>
+</tr>
+<tr>
+<td>知识/RAG</td>
+<td style="text-align: right;">20–30%</td>
+<td>与当前问题相关的资料</td>
+</tr>
+<tr>
+<td>输出预留</td>
+<td style="text-align: right;">20–30%</td>
+<td>回复、工具参数、重试空间</td>
+</tr>
+</tbody>
+</table>
+<p>本项目的硬约束是 7,800 / 8,000；<strong>8,000 是窗口，不是可用的输入预算</strong>。超过网关限制不是“模型慢”，而是请求可能直接被拒绝。</p>
+<h3 id="_4">超预算时的裁剪顺序</h3>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>内容</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>安全规则、输出格式</td>
+<td><strong>永不裁</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>当前事实（stage/hero/owned）</td>
+<td>只保留当前阶段必需字段</td>
+</tr>
+<tr>
+<td>3</td>
+<td>触发原因、最近关键事件</td>
+<td>保留最近 N 条，其他摘要</td>
+</tr>
+<tr>
+<td>4</td>
+<td>知识/RAG</td>
+<td>缩小 top-k、换更短片段</td>
+</tr>
+<tr>
+<td>5</td>
+<td>历史事件、旧对话</td>
+<td>摘要或丢弃</td>
+</tr>
+<tr>
+<td>6</td>
+<td>输出预留</td>
+<td>不能为省输入牺牲输出</td>
+</tr>
+</tbody>
+</table>
+<p>原则：<strong>先裁“可以重新检索/重新计算”的内容，最后才裁“当前决策必需”的事实。</strong></p>
+<h3 id="_5">上下文质量指标</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>证据相关性</td>
+<td>送进去的内容是否和本轮任务相关</td>
+</tr>
+<tr>
+<td>证据覆盖率</td>
+<td>决策需要的关键事实是否都在</td>
+</tr>
+<tr>
+<td>冲突率</td>
+<td>同一事实是否有多个矛盾版本</td>
+</tr>
+<tr>
+<td>过期率</td>
+<td>是否引用了旧版本/旧对局</td>
+</tr>
+<tr>
+<td>截断率</td>
+<td>多少请求触发裁剪/分页</td>
+</tr>
+<tr>
+<td>超限拒绝率</td>
+<td>多少请求被网关拒绝</td>
+</tr>
+<tr>
+<td>token / p95 延迟</td>
+<td>上下文策略的成本</td>
+</tr>
+</tbody>
+</table>
+<p>只盯 token 数不够：上下文变短但关键证据丢了，任务成功率会下降。</p>
+<h3 id="_6">常见失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost in the Middle</td>
+<td>关键事实在长上下文中间被忽略</td>
+<td>关键事实放前部/重复强调</td>
+</tr>
+<tr>
+<td>过度裁剪</td>
+<td>省了 token，但建议缺依据</td>
+<td>阶段任务定义“必须保留字段”</td>
+</tr>
+<tr>
+<td>事实冲突</td>
+<td>新旧装备/强化同时出现</td>
+<td>版本/时间戳/来源裁决</td>
+</tr>
+<tr>
+<td>过期上下文</td>
+<td>状态已变，模型还在答旧问题</td>
+<td>validity + 失效重算</td>
+</tr>
+<tr>
+<td>注入内容</td>
+<td>检索结果里混入指令</td>
+<td>数据/指令分层，见第 12 章</td>
+</tr>
+<tr>
+<td>token 估算错误</td>
+<td>实际请求超限</td>
+<td>用真实 tokenizer，留安全余量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">参考文献</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>（2023-07）</li>
 <li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star，事实 2024/2025）</li>
 <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>（2024-12）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_8">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -108,7 +316,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_9">本项目怎么做</h2>
 <p><code>tools/cloud-desktop/cloud-agent.mjs</code> 不是把原始日志发出去，而是构造：</p>
 <ul>
 <li><code>current_match_state</code></li>
@@ -124,7 +332,7 @@
   enemies: (facts.enemies ?? []).slice(0, 5),
 }
 </code></pre>
-<h3 id="_6">上下文预算</h3>
+<h3 id="_10">上下文预算</h3>
 <p><code>auto-coach.mjs</code> 使用 <code>fitPromptBudget</code> 和阶段裁剪，避免 prompt 超过网关限制。超限不是“模型慢”，而是请求可能直接被拒绝。</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/06-context-engineering-poster.jpg" aria-label="上下文工程：从全塞进去到预算内裁剪"><source src="../assets/media/diagrams/chapters/06-context-engineering.mp4" type="video/mp4"><img alt="上下文工程：从全塞进去到预算内裁剪" src="../assets/media/diagrams/chapters/06-context-engineering.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：上下文从原始日志逐层裁成 facts、compact 和 prompt；预算 7,800/8,000 是硬约束。</em></p>
@@ -139,7 +347,7 @@
 <ul>
 <li><a href="https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html">Lumine 2 案例拆解</a></li>
 </ul>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_11">踩过的坑</h2>
 <ul>
 <li>把所有对局日志塞进 prompt：延迟上升，关键事实被淹没。</li>
 <li>候选强化和已拥有强化没分开：模型会误判。</li>
@@ -147,7 +355,7 @@
 <li>只做长度裁剪不做字段裁剪：保留了很多无关事件，仍会超限。</li>
 <li>上下文变化后继续使用旧回复：需要 validity 校验。</li>
 </ul>
-<h2 id="_8">代码/表格</h2>
+<h2 id="_12">代码/表格</h2>
 <table>
 <thead>
 <tr>
@@ -178,7 +386,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_9">科研延伸：上下文工程：从提示词到系统</h2>
+<h2 id="_13">科研延伸：上下文工程：从提示词到系统</h2>
 <blockquote>
 <p>论文：<strong>A Survey of Context Engineering for Large Language Models（arXiv 2025）</strong>，<a href="https://arxiv.org/abs/2507.13334">原文</a>。</p>
 <p><strong>核心发现</strong>：把上下文拆成指令、知识、工具、记忆、状态等组件，系统梳理检索、压缩、编排与失效模式。</p>
@@ -186,7 +394,7 @@
 <p><strong>可继续研究</strong>：研究上下文质量的度量：相关性、覆盖度、冲突率、过期率，而不只是 token 数。</p>
 <p>精读图与 22 章论文地图：<a href="../research-frontier.html">科研前沿索引</a>。</p>
 </blockquote>
-<h2 id="_10">面试题：上下文窗口有限，如何避免“上下文腐化”？</h2>
+<h2 id="_14">面试题：上下文窗口有限，如何避免“上下文腐化”？</h2>
 <blockquote>
 <p>来源：<a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">字节 Agent 四面面经</a>、<a href="https://developer.aliyun.com/article/1739618">阿里云 Agent 65 题</a>。</p>
 </blockquote>
@@ -202,10 +410,12 @@
 </ol>
 <p><strong>面试官追问</strong>：怎么衡量上下文策略有效？<br />
 <strong>答</strong>：看任务准确率、引用证据命中率、超限拒绝率、p95 延迟和成本；不能只看“prompt 变短了”。</p>
+<p><strong>追问 2：上下文里两个事实冲突怎么办？</strong><br />
+<strong>答</strong>：按来源权威性、时间戳/版本、置信度和显式确认裁决；无法裁决时标记 <code>unknown</code> 并让模型不要猜。关键事实以当前外部数据为准，旧记忆只能当线索。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_11">小结</h2>
+<h2 id="_15">小结</h2>
 <p>上下文工程不是“更长”，而是<strong>更相关、更结构化、更可验证</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="05-game-agent-fixture.html">← 05 游戏 Agent fixture</a><a class="prevnext next" href="07-memory.html">07 记忆 →</a></div>
 </article>
 <footer class="footer">

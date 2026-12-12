@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>07 记忆 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么？ 跨对局记忆为什么更容易出隐私和污染问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16">
+<meta name="description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么，按什么结构保存？ 记忆如何写入、检索、更新和遗忘？ 冲突记忆怎么裁决，跨局记忆如何避免污染？ 跨对局记忆为什么更容易出隐私问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuche">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="07 记忆 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么？ 跨对局记忆为什么更容易出隐私和污染问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16">
+<meta property="og:description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么，按什么结构保存？ 记忆如何写入、检索、更新和遗忘？ 冲突记忆怎么裁决，跨局记忆如何避免污染？ 跨对局记忆为什么更容易出隐私问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuche">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="07 记忆 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么？ 跨对局记忆为什么更容易出隐私和污染问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16">
+<meta name="twitter:description" content="本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么，按什么结构保存？ 记忆如何写入、检索、更新和遗忘？ 冲突记忆怎么裁决，跨局记忆如何避免污染？ 跨对局记忆为什么更容易出隐私问题？ 概念与问题 #mermaid-1797064901219{font-family:&quot;trebuche">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "07 记忆", "description": "本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么？ 跨对局记忆为什么更容易出隐私和污染问题？ 概念与问题 #mermaid-1797064901219{font-family:\"trebuchet ms\",verdana,arial,sans-serif;font-size:16", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "07 记忆", "description": "本章要回答什么 Context、Memory、日志三者有什么区别？ 对局记忆应该保存什么，按什么结构保存？ 记忆如何写入、检索、更新和遗忘？ 冲突记忆怎么裁决，跨局记忆如何避免污染？ 跨对局记忆为什么更容易出隐私问题？ 概念与问题 #mermaid-1797064901219{font-family:\"trebuche", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -37,8 +37,10 @@
 <h2 id="_1">本章要回答什么</h2>
 <ul>
 <li>Context、Memory、日志三者有什么区别？</li>
-<li>对局记忆应该保存什么？</li>
-<li>跨对局记忆为什么更容易出隐私和污染问题？</li>
+<li>对局记忆应该保存什么，按什么结构保存？</li>
+<li>记忆如何写入、检索、更新和遗忘？</li>
+<li>冲突记忆怎么裁决，跨局记忆如何避免污染？</li>
+<li>跨对局记忆为什么更容易出隐私问题？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
 <div class="mermaid-static"><svg id="mermaid-1797064901219" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 238.45703125px;" viewBox="0 0 238.45703125 382" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797064901219{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797064901219 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797064901219 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797064901219 .error-icon{fill:#a44141;}#mermaid-1797064901219 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797064901219 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797064901219 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797064901219 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797064901219 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797064901219 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797064901219 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797064901219 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797064901219 .marker.cross{stroke:lightgrey;}#mermaid-1797064901219 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797064901219 p{margin:0;}#mermaid-1797064901219 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797064901219 .cluster-label text{fill:#F9FFFE;}#mermaid-1797064901219 .cluster-label span{color:#F9FFFE;}#mermaid-1797064901219 .cluster-label span p{background-color:transparent;}#mermaid-1797064901219 .label text,#mermaid-1797064901219 span{fill:#ccc;color:#ccc;}#mermaid-1797064901219 .node rect,#mermaid-1797064901219 .node circle,#mermaid-1797064901219 .node ellipse,#mermaid-1797064901219 .node polygon,#mermaid-1797064901219 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797064901219 .rough-node .label text,#mermaid-1797064901219 .node .label text,#mermaid-1797064901219 .image-shape .label,#mermaid-1797064901219 .icon-shape .label{text-anchor:middle;}#mermaid-1797064901219 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797064901219 .rough-node .label,#mermaid-1797064901219 .node .label,#mermaid-1797064901219 .image-shape .label,#mermaid-1797064901219 .icon-shape .label{text-align:center;}#mermaid-1797064901219 .node.clickable{cursor:pointer;}#mermaid-1797064901219 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797064901219 .arrowheadPath{fill:lightgrey;}#mermaid-1797064901219 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797064901219 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797064901219 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797064901219 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797064901219 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797064901219 .cluster text{fill:#F9FFFE;}#mermaid-1797064901219 .cluster span{color:#F9FFFE;}#mermaid-1797064901219 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797064901219 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797064901219 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797064901219 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797064901219 rect.text{fill:none;stroke-width:0;}#mermaid-1797064901219 .icon-shape,#mermaid-1797064901219 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797064901219 .icon-shape p,#mermaid-1797064901219 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797064901219 .icon-shape .label rect,#mermaid-1797064901219 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797064901219 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797064901219 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797064901219 .node .neo-node{stroke:#ccc;}#mermaid-1797064901219 [data-look="neo"].node rect,#mermaid-1797064901219 [data-look="neo"].cluster rect,#mermaid-1797064901219 [data-look="neo"].node polygon{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797064901219 [data-look="neo"].node path{stroke:url(#mermaid-1797064901219-gradient);stroke-width:1px;}#mermaid-1797064901219 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797064901219 [data-look="neo"].node circle{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797064901219 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797064901219-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797064901219 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797064901219_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797064901219_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797064901219_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797064901219_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M95.031,62L95.031,66.167C95.031,70.333,95.031,78.667,95.031,86.333C95.031,94,95.031,101,95.031,104.5L95.031,108" id="mermaid-1797064901219-L_L_S_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L_S_0" data-points="W3sieCI6OTUuMDMxMjUsInkiOjYyfSx7IngiOjk1LjAzMTI1LCJ5Ijo4N30seyJ4Ijo5NS4wMzEyNSwieSI6MTEyfV0=" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M65.534,166L60.983,170.167C56.431,174.333,47.327,182.667,42.775,195.5C38.223,208.333,38.223,225.667,38.223,243C38.223,260.333,38.223,277.667,42.283,290.05C46.343,302.433,54.464,309.866,58.524,313.583L62.584,317.299" id="mermaid-1797064901219-L_S_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_C_0" data-points="W3sieCI6NjUuNTM0NDgwMTY4MjY5MjMsInkiOjE2Nn0seyJ4IjozOC4yMjI2NTYyNSwieSI6MTkxfSx7IngiOjM4LjIyMjY1NjI1LCJ5IjoyNDN9LHsieCI6MzguMjIyNjU2MjUsInkiOjI5NX0seyJ4Ijo2NS41MzQ0ODAxNjgyNjkyMywieSI6MzIwfV0=" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M124.528,166L129.08,170.167C133.632,174.333,142.736,182.667,147.288,190.333C151.84,198,151.84,205,151.84,208.5L151.84,212" id="mermaid-1797064901219-L_S_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_M_0" data-points="W3sieCI6MTI0LjUyODAxOTgzMTczMDc3LCJ5IjoxNjZ9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoxOTF9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyMTZ9XQ==" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path><path d="M151.84,270L151.84,274.167C151.84,278.333,151.84,286.667,147.78,294.55C143.719,302.433,135.599,309.866,131.539,313.583L127.479,317.299" id="mermaid-1797064901219-L_M_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_M_C_0" data-points="W3sieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyNzB9LHsieCI6MTUxLjgzOTg0Mzc1LCJ5IjoyOTV9LHsieCI6MTI0LjUyODAxOTgzMTczMDc3LCJ5IjozMjB9XQ==" data-look="classic" marker-end="url(#mermaid-1797064901219_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_L_S_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_M_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797064901219-flowchart-L-0" data-look="classic" transform="translate(95.03125, 35)"><rect class="basic label-container" style="" x="-61.1328125" y="-27" width="122.265625" height="54"></rect><g class="label" style="" transform="translate(-31.1328125, -12)"><rect></rect><foreignObject width="62.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Raw logs</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-S-1" data-look="classic" transform="translate(95.03125, 139)"><rect class="basic label-container" style="" x="-61.953125" y="-27" width="123.90625" height="54"></rect><g class="label" style="" transform="translate(-31.953125, -12)"><rect></rect><foreignObject width="63.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Snapshot</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-C-3" data-look="classic" transform="translate(95.03125, 347)"><rect class="basic label-container" style="" x="-87.03125" y="-27" width="174.0625" height="54"></rect><g class="label" style="" transform="translate(-57.03125, -12)"><rect></rect><foreignObject width="114.0625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Current context</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797064901219-flowchart-M-5" data-look="classic" transform="translate(151.83984375, 243)"><rect class="basic label-container" style="" x="-78.6171875" y="-27" width="157.234375" height="54"></rect><g class="label" style="" transform="translate(-48.6171875, -12)"><rect></rect><foreignObject width="97.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Memory store</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797064901219-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797064901219-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797064901219-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
@@ -73,13 +75,203 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_3">参考文献</h2>
+<h3 id="_3">记忆的类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>存什么</th>
+<th>本项目的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working memory</td>
+<td>当前步骤的临时状态</td>
+<td>当前阶段、待处理触发</td>
+</tr>
+<tr>
+<td>Episodic memory</td>
+<td>具体发生过什么</td>
+<td>某一局的关键事件、播报历史</td>
+</tr>
+<tr>
+<td>Semantic memory</td>
+<td>稳定事实/偏好</td>
+<td>英雄偏好、常用出装</td>
+</tr>
+<tr>
+<td>Procedural memory</td>
+<td>怎么做某件事</td>
+<td>阶段策略、技能/工具用法</td>
+</tr>
+</tbody>
+</table>
+<p>工程上不必照搬心理学分类，但要有明确的<strong>生命周期和读取入口</strong>，否则“记忆”只是日志。</p>
+<h3 id="trace">一条记忆生命周期 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 事件</td>
+<td>对局里发生击杀/出装/强化选择</td>
+<td>是否属于当前 match</td>
+</tr>
+<tr>
+<td>2. 抽取</td>
+<td>从日志/截图提取结构化记忆项</td>
+<td>是否事实，不是模型推断</td>
+</tr>
+<tr>
+<td>3. 写入</td>
+<td>写入来源、时间、作用域、置信度、TTL</td>
+<td>是否有权限、是否脱敏</td>
+</tr>
+<tr>
+<td>4. 检索</td>
+<td>按用户/对局/语义/时间过滤</td>
+<td>是否只读当前作用域</td>
+</tr>
+<tr>
+<td>5. 排序</td>
+<td>recency + relevance + importance + confidence</td>
+<td>冲突项是否被标记</td>
+</tr>
+<tr>
+<td>6. 注入</td>
+<td>裁剪后进入本轮 Context</td>
+<td>是否带来源、是否过期</td>
+</tr>
+<tr>
+<td>7. 遗忘</td>
+<td>TTL/用户删除/对局结束清理</td>
+<td>是否真的删掉，而不是只隐藏</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schema">记忆项的最小 schema</h3>
+<p>示意字段（不是完整实现）：</p>
+<pre><code class="language-text">id, type, scope, source, created_at, updated_at,
+confidence, ttl, version, content, evidence_ref
+</code></pre>
+<p>关键不是字段多，而是<strong>每条记忆都能回答：从哪来、属于谁、什么时候、有多可信、什么时候过期</strong>。</p>
+<h3 id="_4">冲突裁决与遗忘</h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>裁决策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新旧冲突</td>
+<td>以新版本/新时间戳为准，旧项标记 <code>superseded</code></td>
+</tr>
+<tr>
+<td>来源冲突</td>
+<td>外部实时数据 &gt; 用户确认 &gt; 工具验证 &gt; 模型推断</td>
+</tr>
+<tr>
+<td>置信度冲突</td>
+<td>高置信度优先；差距小则标记 <code>unknown</code></td>
+</tr>
+<tr>
+<td>作用域冲突</td>
+<td>当前对局 &gt; 跨局偏好；跨局只作线索</td>
+</tr>
+<tr>
+<td>用户要求删除</td>
+<td>硬删除或不可恢复化，并记录删除审计</td>
+</tr>
+<tr>
+<td>TTL 到期</td>
+<td>读时过滤 + 定期清理，不能只靠“不再读”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">记忆检索排序</h3>
+<p>不要只做向量 top-k。常见打分：</p>
+<ul>
+<li><strong>recency</strong>：越新越相关，但旧偏好可能仍然有效；</li>
+<li><strong>relevance</strong>：与当前 query/阶段的语义相关度；</li>
+<li><strong>importance</strong>：是否关键事件/用户明确偏好；</li>
+<li><strong>confidence</strong>：来源是否可靠；</li>
+<li><strong>scope</strong>：是否属于当前用户/对局。</li>
+</ul>
+<p>排序后还要做去重、冲突标记和预算裁剪，再进入 Context。</p>
+<h3 id="_6">隐私与授权</h3>
+<ul>
+<li>跨局记忆必须<strong>明确授权</strong>，默认不写；</li>
+<li>最小化：不存聊天正文、玩家名、账号信息；</li>
+<li>可删除：用户能查看、导出、删除；</li>
+<li>可隔离：不同用户/账号/对局不能串；</li>
+<li>可审计：谁在什么时候写入/读取了哪条记忆。</li>
+</ul>
+<h3 id="_7">失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把日志当记忆</td>
+<td>每次重解析，慢且读到旧局</td>
+<td>快照 + matchId 校验</td>
+</tr>
+<tr>
+<td>记忆污染</td>
+<td>上一局英雄/强化带到下一局</td>
+<td>作用域硬过滤 + 版本</td>
+</tr>
+<tr>
+<td>错误归属</td>
+<td>队友强化算到玩家头上</td>
+<td>按玩家身份，不按英雄名</td>
+</tr>
+<tr>
+<td>只写不读</td>
+<td>存了很多，决策没用上</td>
+<td>明确检索入口 + 命中率</td>
+</tr>
+<tr>
+<td>无限增长</td>
+<td>存储和检索越来越慢</td>
+<td>TTL、摘要、归档</td>
+</tr>
+<tr>
+<td>隐私泄漏</td>
+<td>记忆里出现聊天/账号</td>
+<td>脱敏、授权、删除</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">记忆指标</h3>
+<ul>
+<li>检索命中率：需要记忆时是否取到；</li>
+<li>污染率：错误记忆进入 Context 的比例；</li>
+<li>冲突率：同一事实多版本的比例；</li>
+<li>过期率：读到 TTL 外记忆的比例；</li>
+<li>存储/检索延迟；</li>
+<li>删除完成率与审计覆盖率。</li>
+</ul>
+<h2 id="_9">参考文献</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a>（2023-10）</li>
 <li><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a>（2023-04）</li>
 <li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_10">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -111,7 +303,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_11">本项目怎么做</h2>
 <p><code>tools/dsh-coach-server/lib/game-memory.js</code> 负责：</p>
 <ul>
 <li>保存对局快照</li>
@@ -122,7 +314,7 @@
 <p><code>tools/dsh-onboarding/overlay-state.mjs</code> 负责把状态投影成悬浮窗视图；它不是模型记忆，而是显示层状态。</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/07-memory-poster.jpg" aria-label="记忆分层：日志、快照、上下文与跨局偏好"><source src="../assets/media/diagrams/chapters/07-memory.mp4" type="video/mp4"><img alt="记忆分层：日志、快照、上下文与跨局偏好" src="../assets/media/diagrams/chapters/07-memory.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：日志、快照、上下文、跨局偏好的分层；按 matchId/TTL 读取，并做隐私隔离。</em></p>
-<h3 id="_6">代码片段</h3>
+<h3 id="_12">代码片段</h3>
 <pre><code class="language-js">async currentFacts(game, match) {
   const [current, saved] = await Promise.all([load(game, match), preferences(game)])
   return { current, preferences: saved.slice(-6) }
@@ -134,7 +326,7 @@
 <ul>
 <li><a href="https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html">Lumine 2 案例拆解</a></li>
 </ul>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_13">踩过的坑</h2>
 <ul>
 <li>把日志当记忆：每次重新解析，慢且容易读到旧局。</li>
 <li>对局结束后仍用旧快照：需要 matchId 和结束状态校验。</li>
@@ -166,10 +358,12 @@
 </ol>
 <p><strong>面试官追问</strong>：记忆越多越好吗？<br />
 <strong>答</strong>：不是。冗余会抬高检索延迟、干扰召回；要做语义去重、摘要、分层和过期，且每条记忆可追溯来源。</p>
+<p><strong>追问 2：用户要求删除记忆，系统怎么保证真的删了？</strong><br />
+<strong>答</strong>：删除要覆盖主存储、检索索引、缓存/摘要和备份策略；删除后不可恢复化或进入受控审计；再做一次检索验证，确认不会通过旧摘要或向量索引被召回。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_8">小结</h2>
+<h2 id="_14">小结</h2>
 <p>记忆的价值在于<strong>可检索、可过期、可隔离</strong>；不是把更多文本永久保存。</p><div class="prevnext-row"><a class="prevnext prev" href="06-context-engineering.html">← 06 上下文工程</a><a class="prevnext next" href="08-planning.html">08 规划与任务分解 →</a></div>
 </article>
 <footer class="footer">

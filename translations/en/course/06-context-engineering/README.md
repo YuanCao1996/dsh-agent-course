@@ -4,6 +4,8 @@
 
 - What should be in context, and what should be left out?
 - How is structured context different from dumping logs into a prompt?
+- How is the context budget allocated, and what gets cut first?
+- How is context built and invalidated?
 - Why do long contexts get rejected or become less useful?
 
 ## Core concepts
@@ -30,6 +32,52 @@ flowchart LR
 ![Context budget](../../../../assets/media/diagrams/chapters-en/06-context-engineering.gif)
 
 *Figure: Context is cut down from raw logs to facts, compact data and a budgeted prompt; 7,800/8,000 is a hard constraint.*
+
+### A context-construction trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. State | `game-memory` provides current match state | Complete, current match only |
+| 2. Facts | Build the facts needed for this turn | Candidate vs owned separated |
+| 3. Compact | Trim events, enemies and observations by stage | Trigger reason preserved |
+| 4. Budget fit | `fitPromptBudget` trims to budget | Output reserve respected |
+| 5. Prompt | Rules + facts + task + output format | Rules were not trimmed |
+| 6. Validity | Record evidence version; expire old replies | Stale advice cannot be reused |
+
+### Budget: reserve output before input
+
+A common mistake is counting only input tokens and forgetting the model must answer. Illustrative split (adjust to window and task):
+
+| Area | Suggested share | Content |
+|---|---:|---|
+| System rules | 10–15% | Role, safety, output format |
+| Current facts | 20–25% | Stage, champion, items, owned augments |
+| Event window | 10–15% | Recent key events and triggers |
+| Knowledge/RAG | 20–30% | Rows relevant to the question |
+| Output reserve | 20–30% | Reply, tool arguments, retry room |
+
+Jinbao's hard limit is 7,800 / 8,000; **8,000 is the window, not the available input budget**. Exceeding the gateway limit is not “slow model”; the request may be rejected.
+
+### Trimming order when over budget
+
+| Priority | Content | Action |
+|---|---|---|
+| 1 | Safety rules, output format | **Never trim** |
+| 2 | Current facts (stage/hero/owned) | Keep only fields required by this stage |
+| 3 | Trigger and recent key events | Keep last N; summarize the rest |
+| 4 | Knowledge/RAG | Smaller top-k, shorter excerpts |
+| 5 | Old events and conversation | Summarize or drop |
+| 6 | Output reserve | Do not sacrifice output to save input |
+
+Principle: **cut what can be re-retrieved or recomputed first**, and current-decision facts last.
+
+### Context-quality metrics
+
+Evidence relevance, evidence coverage, conflict rate, staleness rate, truncation rate, overflow-rejection rate, token cost and p95 latency. Shorter context with missing evidence can reduce task success.
+
+### Common failure modes
+
+Lost in the middle, over-trimming, conflicting facts, stale context, injected instructions inside retrieved data, and token-estimation errors. Put critical facts early/repeat them, define required fields per stage, resolve by version/source, add validity checks, separate data from instructions (Chapter 12), and use a real tokenizer with a safety margin.
 
 ## References
 
@@ -98,6 +146,9 @@ The lesson is to layer context by timescale rather than simply adding more text.
 
 **Follow-up**: How do you measure context quality?  
 **Answer**: Task accuracy, evidence hit rate, overflow-rejection rate, p95 latency, and cost; prompt length alone is not a quality metric.
+
+**Follow-up 2: What if two facts in context conflict?**  
+**Answer**: Resolve by source authority, timestamp/version, confidence and explicit confirmation. If unresolved, mark `unknown` and tell the model not to guess. Current external data wins; old memory is only a hint.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
