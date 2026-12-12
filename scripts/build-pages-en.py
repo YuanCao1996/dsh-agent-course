@@ -158,6 +158,7 @@ def page(title, content, active, description="DSH Agent Course English edition")
         "inLanguage": "en",
         "dateModified": TODAY,
         "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": SITE},
+        "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": SITE},
         "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"},
         "sameAs": "https://github.com/YuanCao1996/dsh-agent-course",
     }
