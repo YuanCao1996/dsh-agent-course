@@ -345,4 +345,8 @@ for slug, title, rel in simple:
 # --- copy raw text for discovery ---
 for name in ["llms.txt", "LICENSE"]:
     shutil.copyfile(os.path.join(ROOT, name), os.path.join(DOCS, name))
+# IndexNow key file: <32 hex>.txt at repo root, served at site root.
+for name in os.listdir(ROOT):
+    if re.fullmatch(r"[0-9a-f]{32}\.txt", name):
+        shutil.copyfile(os.path.join(ROOT, name), os.path.join(DOCS, name))
 print("built docs:", len(chapters) + 7, "html pages")
