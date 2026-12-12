@@ -3,8 +3,9 @@
 ## What this chapter answers
 
 - How should this reading-first course be used?
+- Which reading path fits job hunting, research, or engineering?
 - What modules make up the Jinbao project?
-- How can a learner connect a concept to a real source file?
+- How can a learner connect a concept to a real source file, and know when they understand it?
 
 ## Core concepts
 
@@ -15,7 +16,23 @@ read the chapter -> follow references -> inspect open-source implementations
 -> compare with this project's source -> write your own code
 ```
 
-Every chapter has the same sections: questions, concepts, references, high-star projects, project implementation, pitfalls, and code/diagrams/tables.
+Every chapter has the same sections: questions, concepts, references, high-star projects, project implementation, pitfalls, research extension, interview question and summary.
+
+The research extension and interview question are not decoration: one trains paper reading and finding open problems, the other trains turning engineering decisions into a defensible answer.
+
+### Three reading paths
+
+| Path | For | Focus chapters | Output |
+|---|---|---|---|
+| Job/interview | Interview prep or portfolio | 01–15, 20–21 | A 3-minute project pitch plus one answer per chapter |
+| Research | Finding a topic/reading papers | 00, 06–11, 18–21 + research frontier | Paper map and one researchable question |
+| Engineering | Shipping an agent/plugin | 02–05, 12–17 | Architecture, test/release/safety checklists |
+
+You do not need to read all 22 chapters in order. Pick a path and fill gaps; chapters are readable independently.
+
+### Suggested pace
+
+30–45 minutes for a careful chapter, 60 minutes with a paper abstract, 60–90 minutes with source comparison, or 2–3 weeks for a full pass at 1–2 chapters per day. These are references, not promises.
 
 ![Course map](../../../../assets/media/diagrams/chapters-en/00-course-map.gif)
 
@@ -52,12 +69,29 @@ Jinbao is a standalone desktop application, not a DSH plugin bundle. Its main mo
 
 A useful reading order is `main.mjs -> collector.mjs -> game-memory.js -> lol-coaching-plan.js -> cloud-agent.mjs -> auto-coach.mjs -> overlay-state.mjs`.
 
+### Four-step source reading
+
+1. **Assembly**: which modules `main.mjs` creates and in what order;
+2. **Contracts**: what structures cross module boundaries (facts/state/action), and who validates them;
+3. **Failure paths**: timeout, empty data, stale state, duplicate triggers;
+4. **Tests/replay**: what is asserted, and what still needs human judgment.
+
+Do not start with the largest file. Read entry → data flow → failure paths, then dive into implementation.
+
+### What “understood” means
+
+If you can answer four questions, you understood the chapter: what problem does it solve, what is the key mechanism/boundary, where is it implemented in this project, and how does it fail/degrade? Repeating terms without drawing the data flow or naming a failure path is not understanding.
+
 ## Pitfalls
 
 - Mixing the product release repository with the course repository makes releases and lessons interfere.
 - Treating "runs locally" as the only proof leaves readers with no way to verify a static page.
 - Listing concepts without source paths makes the lesson hard to apply.
 - Omitting stars and dates makes it hard to judge the age and popularity of a reference.
+
+### Course boundaries
+
+Reading only: no runnable examples, exercises or self-tests. Game-agent chapters use fixture/fake APIs, never a real client. Interview questions come from public reports, not an official bank; research links point to original papers. Code snippets illustrate boundaries, not a runnable setup.
 
 ## Research Extension: A map of game-agent research
 
@@ -85,6 +119,9 @@ A useful reading order is `main.mjs -> collector.mjs -> game-memory.js -> lol-co
 
 **Follow-up**: What was the hardest part?  
 **Answer**: Not generating a sentence, but keeping evidence fresh, making advice invalidatable, and reproducing failures. Separate the data path from the acceptance path.
+
+**Follow-up 2: How do you read an unfamiliar Agent repository?**  
+**Answer**: Read the entry assembly, then module contracts, then failure paths, then tests/replay. Do not start by reading the largest file line by line.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
