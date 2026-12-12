@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>19 Capstone：从建议到安全操作 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-">
+<meta name="description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ L0→L1→L2 的能力升级门槛是什么？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,a">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="19 Capstone：从建议到安全操作 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-">
+<meta property="og:description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ L0→L1→L2 的能力升级门槛是什么？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,a">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="19 Capstone：从建议到安全操作 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-">
+<meta name="twitter:description" content="本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ L0→L1→L2 的能力升级门槛是什么？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:&quot;trebuchet ms&quot;,verdana,a">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "19 Capstone：从建议到安全操作", "description": "本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:\"trebuchet ms\",verdana,arial,sans-serif;font-", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "19 Capstone：从建议到安全操作", "description": "本章要回答什么 如何把前面所有模块组合成一个安全的游戏 Agent？ L0→L1→L2 的能力升级门槛是什么？ 哪些能力可以自动化，哪些必须人工确认？ 如何评估“从建议到操作”的收益与风险？ 目标架构 #mermaid-1797067367772{font-family:\"trebuchet ms\",verdana,a", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -37,6 +37,7 @@
 <h2 id="_1">本章要回答什么</h2>
 <ul>
 <li>如何把前面所有模块组合成一个安全的游戏 Agent？</li>
+<li>L0→L1→L2 的能力升级门槛是什么？</li>
 <li>哪些能力可以自动化，哪些必须人工确认？</li>
 <li>如何评估“从建议到操作”的收益与风险？</li>
 </ul>
@@ -81,7 +82,143 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/19-capstone-safe-operation-poster.jpg" aria-label="Capstone：L0-L4 能力阶梯与安全闸门"><source src="../assets/media/diagrams/chapters/19-capstone-safe-operation.mp4" type="video/mp4"><img alt="Capstone：L0-L4 能力阶梯与安全闸门" src="../assets/media/diagrams/chapters/19-capstone-safe-operation.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：L0-L4 能力阶梯，本项目停在 L0；每升一级都要补对应的安全闸门。</em></p>
-<h2 id="_4">参考文献</h2>
+<h3 id="capstone-trace">一条 Capstone trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 观察</td>
+<td>采集 LCU/Live/截图</td>
+<td>状态完整、matchId 正确</td>
+</tr>
+<tr>
+<td>2. 决策</td>
+<td>阶段路由 + 建议</td>
+<td>建议有依据、可过期</td>
+</tr>
+<tr>
+<td>3. 动作 DSL</td>
+<td>生成结构化动作</td>
+<td>schema/白名单/范围通过</td>
+</tr>
+<tr>
+<td>4. 安全校验</td>
+<td>权限/风险/人工确认</td>
+<td>高风险不放行</td>
+</tr>
+<tr>
+<td>5. fixture 执行</td>
+<td>单步动作</td>
+<td>成功/失败/回滚可记录</td>
+</tr>
+<tr>
+<td>6. 反馈</td>
+<td>新状态/结果</td>
+<td>动作真的改变了状态</td>
+</tr>
+<tr>
+<td>7. 评测/复盘</td>
+<td>回放、指标、审计</td>
+<td>能定位失败层</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">能力升级门槛</h3>
+<table>
+<thead>
+<tr>
+<th>升级</th>
+<th>必须补齐</th>
+<th>退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 建议</td>
+<td>数据/上下文/评测</td>
+<td>有效建议率达标</td>
+</tr>
+<tr>
+<td>L0→L1</td>
+<td>Action DSL、审批、急停</td>
+<td>fixture 单步成功 + 人工确认</td>
+</tr>
+<tr>
+<td>L1→L2</td>
+<td>技能序列、回滚、预算</td>
+<td>宏观技能可复现、可撤销</td>
+</tr>
+<tr>
+<td>L2→L3</td>
+<td>战斗微操、严格评测</td>
+<td>短时决策稳定、误操作可控</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>全自动</td>
+<td><strong>不做</strong></td>
+</tr>
+</tbody>
+</table>
+<p>升级不是“功能做完”，而是“失败也可控”。</p>
+<h3 id="_5">收益/风险评估</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户收益</td>
+<td>建议/操作是否真的更快、更准</td>
+</tr>
+<tr>
+<td>失败成本</td>
+<td>误操作是否可逆、影响范围</td>
+</tr>
+<tr>
+<td>可验证性</td>
+<td>能否离线回放/线上观测</td>
+</tr>
+<tr>
+<td>合规</td>
+<td>是否越过游戏/平台规则</td>
+</tr>
+<tr>
+<td>维护成本</td>
+<td>版本、技能、评测的长期负担</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">安全闸门与回滚</h3>
+<ul>
+<li>全局急停：停止模型、工具、执行；</li>
+<li>单步确认：高风险动作必须人工批准；</li>
+<li>幂等/回滚：写操作可撤销或补偿；</li>
+<li>预算：步数/时间/token 上限；</li>
+<li>审计：动作、参数、结果、trace 可追溯。</li>
+</ul>
+<h3 id="capstone">Capstone 验收清单</h3>
+<ul>
+<li>[ ] 数据可复现（录制/回放）</li>
+<li>[ ] 建议有依据、可过期</li>
+<li>[ ] Action DSL schema + 白名单</li>
+<li>[ ] fixture 单步可执行</li>
+<li>[ ] 急停/预算/人工接管有效</li>
+<li>[ ] 回放/截图/指标齐全</li>
+<li>[ ] 失败可回滚、可审计</li>
+</ul>
+<h3 id="_7">指标</h3>
+<p>有效建议率、动作成功率、误操作率、回滚率、急停响应时间、p95 延迟、单位成本、失败归因覆盖率。</p>
+<h2 id="_8">参考文献</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2305.16291">Voyager</a>（2023-05）</li>
 <li><a href="https://arxiv.org/abs/2403.03186">Cradle</a>（2024-03）</li>
@@ -89,7 +226,7 @@
 <li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
 <li><a href="https://arxiv.org/abs/2410.07166">EAgent</a>（2024-10）</li>
 </ul>
-<h2 id="_5">高赞开源项目</h2>
+<h2 id="_9">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -121,7 +258,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_6">本项目怎么做</h2>
+<h2 id="_10">本项目怎么做</h2>
 <p>金宝当前停在 <strong>L0：只出建议</strong>。</p>
 <p>Capstone 的安全路径：</p>
 <ol>
@@ -132,7 +269,7 @@
 <li>人工确认后执行单步；</li>
 <li>再评估是否值得扩展到宏观技能。</li>
 </ol>
-<h3 id="_7">里程碑表</h3>
+<h3 id="_11">里程碑表</h3>
 <table>
 <thead>
 <tr>
@@ -169,7 +306,7 @@
 <ul>
 <li><a href="https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html">Lumine 2 案例拆解</a></li>
 </ul>
-<h2 id="_8">踩过的坑</h2>
+<h2 id="_12">踩过的坑</h2>
 <ul>
 <li>先做操作、后做评测：无法判断动作是否真的更好。</li>
 <li>把“能点”当成“能赢”：局部动作成功不等于策略正确。</li>
@@ -201,10 +338,12 @@
 </ol>
 <p><strong>面试官追问</strong>：为什么不做全自动？<br />
 <strong>答</strong>：能力越强越需要边界；真实客户端自动操作有账号/合规/误操作风险，L4 明确不做，先把 L0 的建议质量和可验证性做好。</p>
+<p><strong>追问 2：怎么证明 L1 比 L0 更好？</strong><br />
+<strong>答</strong>：先定义可验证目标（建议采纳/单步动作成功率/误操作率），在 fixture 回放里对比 L0 与 L1；再小流量线上验证。若没有明确收益或失败不可控，就停在 L0。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_9">小结</h2>
+<h2 id="_13">小结</h2>
 <p>Capstone 的目标不是“全自动打 LoL”，而是<strong>在可控 fixture 中建立可验证、可停止、可审计的 Agent 操作闭环</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="18-offline-replay-evaluation.html">← 18 离线回放与评测</a><a class="prevnext next" href="20-agent-design-patterns.html">20 Agent 设计模式 →</a></div>
 </article>
 <footer class="footer">

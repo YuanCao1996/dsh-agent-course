@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>18 离线回放与评测 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16p">
+<meta name="description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ timeline 和回放报告应该包含什么？ 如何避免回放过拟合，区分“链路通过”和“策略更好”？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;tre">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="18 离线回放与评测 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16p">
+<meta property="og:description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ timeline 和回放报告应该包含什么？ 如何避免回放过拟合，区分“链路通过”和“策略更好”？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;tre">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="18 离线回放与评测 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-size:16p">
+<meta name="twitter:description" content="本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ timeline 和回放报告应该包含什么？ 如何避免回放过拟合，区分“链路通过”和“策略更好”？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:&quot;tre">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "18 离线回放与评测", "description": "本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:\"trebuchet ms\",verdana,arial,sans-serif;font-size:16p", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "18 离线回放与评测", "description": "本章要回答什么 如何用真实录像复现一局？ 假 LCU/Live 和 fixture 如何协作？ timeline 和回放报告应该包含什么？ 如何避免回放过拟合，区分“链路通过”和“策略更好”？ 离线回放能证明什么、不能证明什么？ 概念与问题 #mermaid-1797067367753{font-family:\"tre", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -38,6 +38,8 @@
 <ul>
 <li>如何用真实录像复现一局？</li>
 <li>假 LCU/Live 和 fixture 如何协作？</li>
+<li>timeline 和回放报告应该包含什么？</li>
+<li>如何避免回放过拟合，区分“链路通过”和“策略更好”？</li>
 <li>离线回放能证明什么、不能证明什么？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
@@ -74,13 +76,139 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/18-offline-replay-evaluation-poster.jpg" aria-label="离线回放：录制一次，回放很多次"><source src="../assets/media/diagrams/chapters/18-offline-replay-evaluation.mp4" type="video/mp4"><img alt="离线回放：录制一次，回放很多次" src="../assets/media/diagrams/chapters/18-offline-replay-evaluation.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：录制一次、回放多次；同一 timeline 驱动假 API、fixture、collector 和断言。</em></p>
-<h2 id="_3">参考文献</h2>
+<h3 id="timeline-schema">timeline 最小 schema</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ts</code> / <code>seq</code></td>
+<td>时间与顺序，防止乱序</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>lcu/live/screenshot/event</td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>原始数据或帧引用</td>
+</tr>
+<tr>
+<td><code>match_id</code> / <code>game_id</code></td>
+<td>防止串局</td>
+</tr>
+<tr>
+<td><code>version</code> / <code>schema</code></td>
+<td>回放兼容性</td>
+</tr>
+<tr>
+<td><code>hash</code></td>
+<td>确认两次跑的是同一实验</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">回放断言与报告</h3>
+<table>
+<thead>
+<tr>
+<th>断言</th>
+<th>例子</th>
+<th>失败意味着</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阶段断言</td>
+<td><code>phase = InProgress</code></td>
+<td>采集/回放时序错</td>
+</tr>
+<tr>
+<td>候选断言</td>
+<td><code>offer</code> 包含三张卡</td>
+<td>OCR/卡位错</td>
+</tr>
+<tr>
+<td>选择断言</td>
+<td><code>picked</code> 在候选中</td>
+<td>决策/状态错</td>
+</tr>
+<tr>
+<td>UI 断言</td>
+<td>悬浮窗出现文本</td>
+<td>渲染/链路错</td>
+</tr>
+<tr>
+<td>时序断言</td>
+<td>建议在窗口内出现</td>
+<td>调度/延迟问题</td>
+</tr>
+</tbody>
+</table>
+<p>报告至少包含：timeline 版本/哈希、环境版本、断言通过/失败、截图 diff、耗时、失败原因。</p>
+<h3 id="_4">离线评测指标</h3>
+<ul>
+<li>断言通过率；</li>
+<li>回放确定性（同输入 N 次一致率）；</li>
+<li>覆盖率（阶段/事件类型/异常分支）；</li>
+<li>flake rate；</li>
+<li>回放耗时；</li>
+<li>过期/重复建议率。</li>
+</ul>
+<h3 id="holdout">过拟合与 holdout</h3>
+<ul>
+<li>不要把录制集同时当训练/调参/测试集；</li>
+<li>留出未见过的对局/版本/英雄组合作为 holdout；</li>
+<li>做扰动测试：换分辨率、换窗口位置、抖动画帧；</li>
+<li>区分“链路通过”和“策略更好”：前者是工程回归，后者需要策略指标/线上验证。</li>
+</ul>
+<h3 id="_5">失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回放只覆盖 happy path</td>
+<td>线上异常全挂</td>
+<td>补负样本/异常 timeline</td>
+</tr>
+<tr>
+<td>录制缺字段</td>
+<td>敌方阵容为空</td>
+<td>录制时校验完整性</td>
+</tr>
+<tr>
+<td>旧 timeline</td>
+<td>代码变了但数据没变</td>
+<td>记录版本/哈希，重录</td>
+</tr>
+<tr>
+<td>断言太弱</td>
+<td>只看“有输出”</td>
+<td>断言阶段/候选/选择/UI</td>
+</tr>
+<tr>
+<td>用回放报胜率</td>
+<td>对外结论失真</td>
+<td>明确边界，线上 A/B</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">参考文献</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a>（2021-06）</li>
 <li><a href="https://arxiv.org/abs/2006.04779">CQL</a>（2020-06）</li>
 <li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_7">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -107,7 +235,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_8">本项目怎么做</h2>
 <p>开发用仿真环境在仓库外 <code>.tmp/jinbao-sim</code>：</p>
 <ul>
 <li><code>record-match.mjs</code>：录制</li>
@@ -116,7 +244,7 @@
 <li><code>run-sim.mjs</code>：collector 闭环</li>
 <li><code>run-full.mjs</code>：真实 main/overlay 闭环</li>
 </ul>
-<h3 id="_6">一次回放的输出</h3>
+<h3 id="_9">一次回放的输出</h3>
 <pre><code class="language-json">{
   &quot;ok&quot;: true,
   &quot;offer&quot;: [&quot;家园卫士&quot;, &quot;炼狱龙魂&quot;, &quot;山脉龙魂&quot;],
@@ -130,7 +258,7 @@
 <ul>
 <li><a href="https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html">Lumine 2 案例拆解</a></li>
 </ul>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_10">踩过的坑</h2>
 <ul>
 <li>录制只有 activePlayer，回放没有敌方五人。</li>
 <li>假 Live 2999 与真实对局冲突。</li>
@@ -146,7 +274,7 @@
 <p><strong>可继续研究</strong>：研究回放中的时序偏差：记录时间、推理时间和动作生效时间如何对齐。</p>
 <p>精读图与 22 章论文地图：<a href="../research-frontier.html">科研前沿索引</a>。</p>
 </blockquote>
-<h2 id="_8">面试题：离线回放能证明什么？如何避免“用回放冒充真实效果”？</h2>
+<h2 id="_11">面试题：离线回放能证明什么？如何避免“用回放冒充真实效果”？</h2>
 <blockquote>
 <p>来源：<a href="https://github.com/yuyouyu32/llm-interview">淘天 Agent 一面 RAG 评估</a>、<a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">字节 Agent 面试</a>。</p>
 </blockquote>
@@ -162,10 +290,12 @@
 </ol>
 <p><strong>面试官追问</strong>：怎么证明改版更好？<br />
 <strong>答</strong>：离线用固定回放做回归，线上做小流量 A/B，看端到端建议有效率、延迟、重复率和用户反馈；不能只看离线准确率。</p>
+<p><strong>追问 2：回放通过但线上效果差，优先查什么？</strong><br />
+<strong>答</strong>：先查录制/线上分布差异（版本、分辨率、英雄组合、玩家行为），再查 holdout 是否覆盖真实场景、断言是否只覆盖 happy path，最后看线上延迟/展示链路是否与回放不同。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_9">小结</h2>
+<h2 id="_12">小结</h2>
 <p>离线回放能证明<strong>链路可复现、识别/决策可回归</strong>；不能替代真实对局效果验证。</p><div class="prevnext-row"><a class="prevnext prev" href="17-skill-library-action-dsl.html">← 17 技能库与 Action DSL</a><a class="prevnext next" href="19-capstone-safe-operation.html">19 Capstone：从建议到安全操作 →</a></div>
 </article>
 <footer class="footer">

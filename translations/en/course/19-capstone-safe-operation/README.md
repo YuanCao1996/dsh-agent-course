@@ -3,6 +3,7 @@
 ## What this chapter answers
 
 - How do all modules combine into a safe game agent?
+- What are the gates for moving from L0 to L1/L2?
 - Which capabilities can be automated, and which require human confirmation?
 - How do we evaluate the benefit and risk of moving from advice to action?
 
@@ -32,6 +33,42 @@ flowchart TB
 ![Capability ladder](../../../../assets/media/diagrams/chapters-en/19-capstone-safe-operation.gif)
 
 *Figure: The L0-L4 capability ladder with matching safety gates; this project stays at L0.*
+
+### A Capstone trace
+
+Observe → decide/advice → Action DSL → safety validation → fixture execution → feedback → replay/audit. Each stage has an explicit acceptance check: state completeness, advice evidence, schema/whitelist, approval, execution record, state change, and failure attribution.
+
+### Capability upgrade gates
+
+| Upgrade | Must add | Exit condition |
+|---|---|---|
+| L0 advice | Data/context/eval | Effective-advice target met |
+| L0→L1 | Action DSL, approval, kill switch | Fixture single-step success + human confirmation |
+| L1→L2 | Skill sequence, rollback, budget | Macro skills reproducible and reversible |
+| L2→L3 | Combat micro, strict eval | Stable short-horizon decisions, controlled misoperation |
+| L4 | Full automation | **Not pursued** |
+
+An upgrade is not “feature complete”; it is “failure is controllable.”
+
+### Benefit/risk assessment
+
+User benefit (faster/more accurate), failure cost (reversible? blast radius), verifiability (replay/online), compliance (game/platform rules), and maintenance cost (versions, skills, eval).
+
+### Safety gates and rollback
+
+Global kill switch, per-step confirmation for high risk, idempotent/rollbackable writes, step/time/token budgets, and an audit of action, arguments, result and trace.
+
+### Capstone acceptance checklist
+
+- [ ] Reproducible data (record/replay)
+- [ ] Advice grounded and expirable
+- [ ] Action DSL schema + whitelist
+- [ ] Fixture single-step execution
+- [ ] Kill switch/budget/human takeover
+- [ ] Replay/screenshot/metrics
+- [ ] Failure rollback and audit
+
+Metrics: effective-advice rate, action success, misoperation rate, rollback rate, kill-switch latency, p95 latency, cost, and failure-attribution coverage.
 
 ## References
 
@@ -98,6 +135,9 @@ This project's capstone stays at L0 (advice only) and fixture validation. Moving
 
 **Follow-up**: Why not go fully automatic?  
 **Answer**: Stronger capability needs stronger boundaries. Real-client automation has account, compliance, and misoperation risks; L4 is explicitly out of scope. Improve L0 quality and verifiability first.
+
+**Follow-up 2: How do you prove L1 is better than L0?**  
+**Answer**: Define verifiable goals (advice adoption, single-step success, misoperation rate), compare L0 and L1 in fixture replay, then validate with a small live canary. If the benefit is unclear or failures are uncontrolled, stay at L0.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

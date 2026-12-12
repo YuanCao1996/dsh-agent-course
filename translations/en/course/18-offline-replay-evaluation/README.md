@@ -4,6 +4,8 @@
 
 - How can a real recording reproduce a match?
 - How do fake LCU/Live and fixture work together?
+- What should the timeline and replay report contain?
+- How do we avoid replay overfitting and separate “pipeline passes” from “policy is better”?
 - What can offline replay prove, and what can it not?
 
 ## Core concepts
@@ -28,6 +30,26 @@ flowchart LR
 ![Offline replay](../../../../assets/media/diagrams/chapters-en/18-offline-replay-evaluation.gif)
 
 *Figure: Record once, replay many times: one timeline drives the fake API, fixture, collector and assertions.*
+
+### Minimum timeline schema
+
+`ts`/`seq`, `type` (lcu/live/screenshot/event), `payload` or frame reference, `match_id`/`game_id`, `version`/`schema`, and a content `hash`. The hash confirms two runs used the same experiment.
+
+### Replay assertions and report
+
+Assert phase (`InProgress`), offers (three cards), pick (in offers), UI (overlay text) and timing (advice within the window). A report includes timeline version/hash, environment version, assertion pass/fail, screenshot diff, latency and failure reason.
+
+### Offline metrics
+
+Assertion pass rate, replay determinism (same input, N runs), coverage of stages/events/negative branches, flake rate, replay latency, and stale/duplicate-advice rate.
+
+### Overfitting and holdout
+
+Do not use the recording set for tuning and testing. Keep unseen matches/patches/compositions as a holdout; perturb resolution, window position and frame timing; separate “pipeline passes” (engineering regression) from “policy is better” (needs policy metrics/online validation).
+
+### Failure modes
+
+Happy-path-only replay, missing fields, stale timelines, weak assertions, and claiming win-rate improvements from replay. Fix with negative timelines, recording-time completeness checks, version/hash guards, multi-level assertions, and explicit boundaries.
 
 ## References
 
@@ -97,6 +119,9 @@ This project's offline replay is a small, controlled fixture setup; Lumine 2 is 
 
 **Follow-up**: How do you show a change is better?  
 **Answer**: Offline regression on fixed replay plus a small online A/B; measure effective-advice rate, latency, duplicate rate, and user feedback, not only offline accuracy.
+
+**Follow-up 2: Replay passes but online results are worse. What do you check first?**  
+**Answer**: Distribution differences (patch, resolution, champion composition, player behavior), whether the holdout covers real cases, whether assertions only cover happy paths, and whether online latency/display differs from replay.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

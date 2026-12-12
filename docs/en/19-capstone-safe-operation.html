@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>19 Capstone: Safe Operation · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers How do all modules combine into a safe game agent? Which capabilities can be automated, and which require human confirmation? How do w">
+<meta name="description" content="What this chapter answers How do all modules combine into a safe game agent? What are the gates for moving from L0 to L1/L2? Which capabilities can be automated">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/19-capstone-safe-operation.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/19-capstone-safe-operation.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="19 Capstone: Safe Operation · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers How do all modules combine into a safe game agent? Which capabilities can be automated, and which require human confirmation? How do w">
+<meta property="og:description" content="What this chapter answers How do all modules combine into a safe game agent? What are the gates for moving from L0 to L1/L2? Which capabilities can be automated">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/19-capstone-safe-operation.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="19 Capstone: Safe Operation · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers How do all modules combine into a safe game agent? Which capabilities can be automated, and which require human confirmation? How do w">
+<meta name="twitter:description" content="What this chapter answers How do all modules combine into a safe game agent? What are the gates for moving from L0 to L1/L2? Which capabilities can be automated">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "19 Capstone: Safe Operation", "description": "What this chapter answers How do all modules combine into a safe game agent? Which capabilities can be automated, and which require human confirmation? How do w", "url": "https://yuancao1996.github.io/dsh-agent-course/en/19-capstone-safe-operation.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "19 Capstone: Safe Operation", "description": "What this chapter answers How do all modules combine into a safe game agent? What are the gates for moving from L0 to L1/L2? Which capabilities can be automated", "url": "https://yuancao1996.github.io/dsh-agent-course/en/19-capstone-safe-operation.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -37,6 +37,7 @@
 <h2 id="what-this-chapter-answers">What this chapter answers</h2>
 <ul>
 <li>How do all modules combine into a safe game agent?</li>
+<li>What are the gates for moving from L0 to L1/L2?</li>
 <li>Which capabilities can be automated, and which require human confirmation?</li>
 <li>How do we evaluate the benefit and risk of moving from advice to action?</li>
 </ul>
@@ -80,6 +81,61 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/19-capstone-safe-operation-poster.jpg" aria-label="Capability ladder"><source src="../assets/media/diagrams/chapters-en/19-capstone-safe-operation.mp4" type="video/mp4"><img alt="Capability ladder" src="../assets/media/diagrams/chapters-en/19-capstone-safe-operation.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: The L0-L4 capability ladder with matching safety gates; this project stays at L0.</em></p>
+<h3 id="a-capstone-trace">A Capstone trace</h3>
+<p>Observe → decide/advice → Action DSL → safety validation → fixture execution → feedback → replay/audit. Each stage has an explicit acceptance check: state completeness, advice evidence, schema/whitelist, approval, execution record, state change, and failure attribution.</p>
+<h3 id="capability-upgrade-gates">Capability upgrade gates</h3>
+<table>
+<thead>
+<tr>
+<th>Upgrade</th>
+<th>Must add</th>
+<th>Exit condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 advice</td>
+<td>Data/context/eval</td>
+<td>Effective-advice target met</td>
+</tr>
+<tr>
+<td>L0→L1</td>
+<td>Action DSL, approval, kill switch</td>
+<td>Fixture single-step success + human confirmation</td>
+</tr>
+<tr>
+<td>L1→L2</td>
+<td>Skill sequence, rollback, budget</td>
+<td>Macro skills reproducible and reversible</td>
+</tr>
+<tr>
+<td>L2→L3</td>
+<td>Combat micro, strict eval</td>
+<td>Stable short-horizon decisions, controlled misoperation</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Full automation</td>
+<td><strong>Not pursued</strong></td>
+</tr>
+</tbody>
+</table>
+<p>An upgrade is not “feature complete”; it is “failure is controllable.”</p>
+<h3 id="benefitrisk-assessment">Benefit/risk assessment</h3>
+<p>User benefit (faster/more accurate), failure cost (reversible? blast radius), verifiability (replay/online), compliance (game/platform rules), and maintenance cost (versions, skills, eval).</p>
+<h3 id="safety-gates-and-rollback">Safety gates and rollback</h3>
+<p>Global kill switch, per-step confirmation for high risk, idempotent/rollbackable writes, step/time/token budgets, and an audit of action, arguments, result and trace.</p>
+<h3 id="capstone-acceptance-checklist">Capstone acceptance checklist</h3>
+<ul>
+<li>[ ] Reproducible data (record/replay)</li>
+<li>[ ] Advice grounded and expirable</li>
+<li>[ ] Action DSL schema + whitelist</li>
+<li>[ ] Fixture single-step execution</li>
+<li>[ ] Kill switch/budget/human takeover</li>
+<li>[ ] Replay/screenshot/metrics</li>
+<li>[ ] Failure rollback and audit</li>
+</ul>
+<p>Metrics: effective-advice rate, action success, misoperation rate, rollback rate, kill-switch latency, p95 latency, cost, and failure-attribution coverage.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2305.16291">Voyager</a> (2023-05)</li>
@@ -159,6 +215,8 @@
 4. <strong>Trade-offs</strong>: lower latency may reduce depth; higher accuracy may miss the window. Measure p95 arrival time, expiry rate, duplicate rate, and cost; the seconds are scheduling parameters, not promises.</p>
 <p><strong>Follow-up</strong>: Why not go fully automatic?<br />
 <strong>Answer</strong>: Stronger capability needs stronger boundaries. Real-client automation has account, compliance, and misoperation risks; L4 is explicitly out of scope. Improve L0 quality and verifiability first.</p>
+<p><strong>Follow-up 2: How do you prove L1 is better than L0?</strong><br />
+<strong>Answer</strong>: Define verifiable goals (advice adoption, single-step success, misoperation rate), compare L0 and L1 in fixture replay, then validate with a small live canary. If the benefit is unclear or failures are uncontrolled, stay at L0.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

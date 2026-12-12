@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>18 Offline Replay and Evaluation · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What can offline replay prove, and what ca">
+<meta name="description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What should the timeline and replay report">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/18-offline-replay-evaluation.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/18-offline-replay-evaluation.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="18 Offline Replay and Evaluation · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What can offline replay prove, and what ca">
+<meta property="og:description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What should the timeline and replay report">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/18-offline-replay-evaluation.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="18 Offline Replay and Evaluation · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What can offline replay prove, and what ca">
+<meta name="twitter:description" content="What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What should the timeline and replay report">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "18 Offline Replay and Evaluation", "description": "What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What can offline replay prove, and what ca", "url": "https://yuancao1996.github.io/dsh-agent-course/en/18-offline-replay-evaluation.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "18 Offline Replay and Evaluation", "description": "What this chapter answers How can a real recording reproduce a match? How do fake LCU/Live and fixture work together? What should the timeline and replay report", "url": "https://yuancao1996.github.io/dsh-agent-course/en/18-offline-replay-evaluation.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -38,6 +38,8 @@
 <ul>
 <li>How can a real recording reproduce a match?</li>
 <li>How do fake LCU/Live and fixture work together?</li>
+<li>What should the timeline and replay report contain?</li>
+<li>How do we avoid replay overfitting and separate “pipeline passes” from “policy is better”?</li>
 <li>What can offline replay prove, and what can it not?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
@@ -74,6 +76,16 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/18-offline-replay-evaluation-poster.jpg" aria-label="Offline replay"><source src="../assets/media/diagrams/chapters-en/18-offline-replay-evaluation.mp4" type="video/mp4"><img alt="Offline replay" src="../assets/media/diagrams/chapters-en/18-offline-replay-evaluation.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: Record once, replay many times: one timeline drives the fake API, fixture, collector and assertions.</em></p>
+<h3 id="minimum-timeline-schema">Minimum timeline schema</h3>
+<p><code>ts</code>/<code>seq</code>, <code>type</code> (lcu/live/screenshot/event), <code>payload</code> or frame reference, <code>match_id</code>/<code>game_id</code>, <code>version</code>/<code>schema</code>, and a content <code>hash</code>. The hash confirms two runs used the same experiment.</p>
+<h3 id="replay-assertions-and-report">Replay assertions and report</h3>
+<p>Assert phase (<code>InProgress</code>), offers (three cards), pick (in offers), UI (overlay text) and timing (advice within the window). A report includes timeline version/hash, environment version, assertion pass/fail, screenshot diff, latency and failure reason.</p>
+<h3 id="offline-metrics">Offline metrics</h3>
+<p>Assertion pass rate, replay determinism (same input, N runs), coverage of stages/events/negative branches, flake rate, replay latency, and stale/duplicate-advice rate.</p>
+<h3 id="overfitting-and-holdout">Overfitting and holdout</h3>
+<p>Do not use the recording set for tuning and testing. Keep unseen matches/patches/compositions as a holdout; perturb resolution, window position and frame timing; separate “pipeline passes” (engineering regression) from “policy is better” (needs policy metrics/online validation).</p>
+<h3 id="failure-modes">Failure modes</h3>
+<p>Happy-path-only replay, missing fields, stale timelines, weak assertions, and claiming win-rate improvements from replay. Fix with negative timelines, recording-time completeness checks, version/hash guards, multi-level assertions, and explicit boundaries.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a> (2021-06)</li>
@@ -153,6 +165,8 @@
 4. <strong>Trade-offs</strong>: replay can overfit recorded data and miss real distributions. Keep a holdout, add perturbations/counterfactuals, and separate “chain passes” from “policy is better.”</p>
 <p><strong>Follow-up</strong>: How do you show a change is better?<br />
 <strong>Answer</strong>: Offline regression on fixed replay plus a small online A/B; measure effective-advice rate, latency, duplicate rate, and user feedback, not only offline accuracy.</p>
+<p><strong>Follow-up 2: Replay passes but online results are worse. What do you check first?</strong><br />
+<strong>Answer</strong>: Distribution differences (patch, resolution, champion composition, player behavior), whether the holdout covers real cases, whether assertions only cover happy paths, and whether online latency/display differs from replay.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>
