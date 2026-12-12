@@ -2,9 +2,11 @@
 
 ## What this chapter answers
 
-- How do we measure agent quality?
+- How do we measure agent quality and build a metric tree?
 - What do unit tests, screenshot regression and offline replay each cover?
-- How do we locate whether a failure is data, model or UI?
+- What must a trace record, and how do we locate the failing layer?
+- How do we tell whether a failure is data, model, tool or UI?
+- How should LLM-as-judge and online A/B be used without misleading ourselves?
 
 ## Core concepts
 
@@ -28,6 +30,56 @@ flowchart TB
 ![Evaluation layers](../../../../assets/media/diagrams/chapters-en/11-evaluation-observability.gif)
 
 *Figure: Evaluation climbs from unit tests to online telemetry; each layer answers only its own question.*
+
+### Metric tree: one north star, a few guardrails
+
+| Layer | Metrics | Purpose |
+|---|---|---|
+| North star | Effective-advice rate / task success | Did it actually help? |
+| Quality | Faithfulness, citation accuracy, human review | Is it trustworthy? |
+| Reliability | pass^k, failure/expiry/duplicate rate | Is it stable? |
+| Performance | p50/p95/p99 latency, timeout rate | Is it timely? |
+| Cost | Tokens/request, model and retrieval cost | Is it affordable? |
+| Safety | Over-permission blocks, injection, sensitive data | Did it cross a boundary? |
+
+Pick one north star and 3–5 guardrails. Every metric should point to an actionable fix.
+
+### What a trace must record
+
+`trace_id`/`session_id`, stage/task, input summary (redacted), tool calls and status, model/version/parameters, tokens/latency/cost, output/displayed/valid, and termination reason/error code. Without a trace, you only see “the final sentence is wrong,” not which layer failed.
+
+### Failure attribution
+
+```mermaid
+flowchart TD
+  F["Failure sample"] --> Q1["Input/capture correct?"]
+  Q1 -->|No| D["Data/capture"]
+  Q1 -->|Yes| Q2["Retrieval/context contains evidence?"]
+  Q2 -->|No| C["Context/retrieval"]
+  Q2 -->|Yes| Q3["Model follows the evidence?"]
+  Q3 -->|No| M["Model/prompt"]
+  Q3 -->|Yes| Q4["UI/broadcast shown?"]
+  Q4 -->|No| U["UI/pipeline"]
+  Q4 -->|Yes| S["Acceptance/eval-set issue"]
+```
+
+Go from data → model → UI, not straight to “change the model.”
+
+### Calibrating LLM-as-judge
+
+Calibrate against human labels and report agreement; freeze judge model/prompt/temperature; swap A/B order to test position bias; use the judge for screening/regression, not as the sole decider for high-risk claims; keep human sampling for key metrics.
+
+### SLOs and alerts
+
+Advice-arrival p95 within the window, effective-advice rate, duplicate rate, safety-block coverage, and cost per request. Alert on user-visible SLOs, not just process liveness.
+
+### Common evaluation failures
+
+Unit-only claims, success-only datasets, single-metric optimization, eval-set leakage, judge bias, and no trace. Fix with replay/screenshot coverage, negative cases, a metric tree, holdouts/time splits, calibration, and a unified trace schema.
+
+### Offline replay vs online A/B
+
+Offline replay is repeatable and cheap, good for regression and diagnosis, but not real distribution. Online A/B reflects real users but has traffic/ethical/rollback cost. Order: offline regression → canary → A/B → full rollout; neither layer replaces the other.
 
 ## References
 
@@ -98,6 +150,9 @@ That is closer to real game-agent evaluation, but expensive and hard to reproduc
 
 **Follow-up**: Is model latency enough?  
 **Answer**: No. The user cares whether advice arrives within the window and is still valid; measure end-to-end p95, expiry rate, duplicate rate, and safety blocks.
+
+**Follow-up 2: Online metrics improve but offline replay fails. How do you investigate?**  
+**Answer**: Check whether the eval sets, versions and traffic distributions match; look for online leakage, changed metric definitions, or a canary covering only easy traffic. An offline regression usually signals a deterministic issue that short-term online metrics should not hide.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
