@@ -43,11 +43,17 @@ def rewrite(text):
             return "](lumine2-case-study.html)"
         if target == "appendices/dsh-source-audit.md":
             return "](dsh-source-audit.html)"
+        if target in ("appendices/interview-questions.md", "../../appendices/interview-questions.md"):
+            return "](interview-questions.html)"
+        if target in ("appendices/research-frontier.md", "../../appendices/research-frontier.md"):
+            return "](research-frontier.html)"
         mm = re.search(r"(?:\.\./)*([a-z0-9-]+)/README\.md$", target)
         if mm:
             return "](" + mm.group(1) + ".html)"
         if target.startswith("../../../../assets/"):
             return "](../assets/" + target[len("../../../../assets/"):] + ")"
+        if target.startswith("../../../assets/"):
+            return "](../assets/" + target[len("../../../assets/"):] + ")"
         return m.group(0)
     return re.sub(r"\]\(([^)]+)\)", repl, text)
 
@@ -110,6 +116,8 @@ def sidebar(prefix="", active=None):
         ("prompt-injection-security.html", "Prompt injection and data security"),
         ("lumine2-case-study.html", "Lumine 2 case study"),
         ("dsh-source-audit.html", "DSH source audit"),
+        ("interview-questions.html", "Interview questions"),
+        ("research-frontier.html", "Research frontier"),
         ("media.html", "Video overview"),
     ] + [(c["slug"] + ".html", c["title"]) for c in chapters]
     out = ['<aside class="sidebar">']
@@ -214,10 +222,12 @@ for slug, title, rel in [
     ("prompt-injection-security", "Prompt injection and data security", "appendices/prompt-injection-security.md"),
     ("lumine2-case-study", "Lumine 2 case study", "appendices/lumine2-case-study.md"),
     ("dsh-source-audit", "DSH source audit", "appendices/dsh-source-audit.md"),
+    ("interview-questions", "Interview questions", "appendices/interview-questions.md"),
+    ("research-frontier", "Research frontier", "appendices/research-frontier.md"),
     ("media", "Video overview", "media.md"),
 ]:
     open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8").write(
         page(title, render(open(os.path.join(SRC, rel), encoding="utf-8").read()), slug + ".html")
     )
 
-print("built English pages", len(chapters) + 4)
+print("built English pages", len(chapters) + 6)

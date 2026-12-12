@@ -60,6 +60,35 @@ Jinbao has a separate release pipeline:
 - Running only targeted tests instead of full regression.
 - Ignoring installer signature failures.
 
+## Research Extension: SWE-bench and execution-based evaluation
+
+> Paper: **SWE-bench: Can Language Models Resolve Real-World GitHub Issues?** (ICLR 2024, [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)).
+
+**Key finding**: 2,294 real GitHub issues across 12 repositories require code edits that pass tests; Claude 2 solved only 1.96% at release.
+
+**Relation to this chapter**: “still works after packaging” and SWE-bench's execution-based evaluation share the same principle: verify behavior, not logs.
+
+**Open question**: study contamination and leakage in release regression — build reliable holdouts and report failure cases.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you ensure a plugin still works after packaging and can be rolled back?
+
+> Source: [Harness interview questions](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/), [DSH source audit](../../appendices/dsh-source-audit.md).
+
+**Question**: It works in the dev directory but breaks after installation. How do you design release checks?
+
+**Answer skeleton**
+1. **Conclusion**: release is reproducible build + file/signature checks + post-install verification in a new session + rollback, not just a tag.
+2. **Mechanism**: use the chapter figure: clean worktree → full regression → package/sign → install → new-session/restart verification → rollback.
+3. **Project**: Jinbao has independent version tags, full/app/patch packages, signed installer and manifest checks, full regression and screenshot regression before release, and a previous version to roll back to.
+4. **Trade-offs**: install logs are not acceptance. For DSH plugins, check `application/warnings`, whether a new session loads it, and whether replacing the package needs restart.
+
+**Follow-up**: Why do dev and packaged behavior differ?  
+**Answer**: File lists, dependencies, Client modules, asset paths, signing, and permissions can differ; test the packaged artifact, not only the source tree.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Release is reproducible build, full tests, file verification and rollback planning, not just a tag.

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview questions · DSH Agent Course</title>
+<meta name="description" content="DSH Agent Course English edition">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="">
+<button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><a href="index.html"><span class="brand-mark">DSH</span><span>Agent Course</span></a></div><div class="nav-label">English edition</div><nav class="nav"><a href="index.html">Home</a><a href="course.html">Course overview</a><a href="learning-paths.html">Learning paths</a><a href="glossary.html">Glossary</a><a href="prompt-injection-security.html">Prompt injection and data security</a><a href="lumine2-case-study.html">Lumine 2 case study</a><a href="dsh-source-audit.html">DSH source audit</a><a href="interview-questions.html" class="active">Interview questions</a><a href="research-frontier.html">Research frontier</a><a href="media.html">Video overview</a><a href="00-course-map.html">00 Course Map and Source Reading</a><a href="01-what-is-agent.html">01 What Is an Agent?</a><a href="02-dsh-and-plugins.html">02 DSH and the Plugin Model</a><a href="03-first-dsh-plugin.html">03 Your First DSH Plugin</a><a href="04-tool-use-and-react.html">04 Tool Use and ReAct</a><a href="05-game-agent-fixture.html">05 Game Agent Fixture</a><a href="06-context-engineering.html">06 Context Engineering</a><a href="07-memory.html">07 Memory</a><a href="08-planning.html">08 Planning and Task Decomposition</a><a href="09-multi-agent.html">09 Multi-Agent Collaboration</a><a href="10-rag-and-knowledge.html">10 RAG and Knowledge</a><a href="11-evaluation-observability.html">11 Evaluation, Regression and Observability</a><a href="12-safety-and-human-approval.html">12 Safety and Human Approval</a><a href="13-plugin-ui.html">13 Plugin UI</a><a href="14-plugin-config-lifecycle.html">14 Plugin Configuration and Lifecycle</a><a href="15-plugin-testing-release.html">15 Plugin Testing and Release</a><a href="16-game-state-and-ocr.html">16 Game State and OCR</a><a href="17-skill-library-action-dsl.html">17 Skill Library and Action DSL</a><a href="18-offline-replay-evaluation.html">18 Offline Replay and Evaluation</a><a href="19-capstone-safe-operation.html">19 Capstone: Safe Operation</a><a href="20-agent-design-patterns.html">20 Agent Design Patterns</a><a href="21-mcp-and-tool-protocols.html">21 MCP and Tool Protocols</a></nav><div class="search-box"><input id="course-search" type="search" placeholder="Search chapters…" autocomplete="off"><div id="search-results"></div></div><div class="sidebar-foot">Reading-first course<br>No runnable examples</div></aside>
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb"><a href="../index.html">DSH Agent Course</a></div>
+  <div class="toplinks"><a class="lang" href="../index.html">中文</a><a class="github" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div>
+<article class="markdown">
+<h1 id="interview-questions-turn-every-chapter-into-an-answer">Interview Questions: Turn Every Chapter into an Answer</h1>
+<blockquote>
+<p>For students and career switchers: after each chapter, you should be able to state the conclusion, draw the mechanism, connect it to a project, and explain the trade-offs.<br />
+The questions are collected from public 2025–2026 interview reports and technical communities. They are not an official question bank; the answers are original and combine Jinbao with the DSH source audit.</p>
+</blockquote>
+<h2 id="1-sources">1. Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Topics</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ByteDance Agent interview (4 rounds)</td>
+<td>Prompt, hallucination, function calling, RAG, Agent, MCP, memory, routing</td>
+<td><a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">Article</a></td>
+</tr>
+<tr>
+<td>ByteDance Fanqie Agent interview</td>
+<td>Hybrid retrieval, 3-layer memory, Plan-and-Execute, Planner/Worker/Reviewer, token budget</td>
+<td><a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md">Article</a></td>
+</tr>
+<tr>
+<td>Alibaba Cloud Agent 65 questions</td>
+<td>Agent architecture, memory, tools, MCP, loops, context overflow</td>
+<td><a href="https://developer.aliyun.com/article/1739618">Article</a></td>
+</tr>
+<tr>
+<td>llm-interview repository</td>
+<td>Taotian/Tencent/Alibaba/Meituan Agent, RAG, system design</td>
+<td><a href="https://github.com/yuyouyu32/llm-interview">GitHub</a></td>
+</tr>
+<tr>
+<td>AI Agent interview guide</td>
+<td>Function calling, routing, orchestration, MCP, security</td>
+<td><a href="https://github.com/bcefghj/ai-agent-interview-guide">GitHub</a></td>
+</tr>
+<tr>
+<td>LeetCode Harness interview</td>
+<td>Harness, state, loop termination, context, observability</td>
+<td><a href="https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/">Article</a></td>
+</tr>
+<tr>
+<td>Anthropic: Building effective agents</td>
+<td>Workflow vs Agent, patterns</td>
+<td><a href="https://www.anthropic.com/research/building-effective-agents">Article</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-answer-framework">2. Answer framework</h2>
+<div class="mermaid-static"><svg id="mermaid-1797046437004" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 754.25px;" viewBox="0 0 754.25 70" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797046437004{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797046437004 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797046437004 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797046437004 .error-icon{fill:#a44141;}#mermaid-1797046437004 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797046437004 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797046437004 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797046437004 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797046437004 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797046437004 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797046437004 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797046437004 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797046437004 .marker.cross{stroke:lightgrey;}#mermaid-1797046437004 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797046437004 p{margin:0;}#mermaid-1797046437004 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797046437004 .cluster-label text{fill:#F9FFFE;}#mermaid-1797046437004 .cluster-label span{color:#F9FFFE;}#mermaid-1797046437004 .cluster-label span p{background-color:transparent;}#mermaid-1797046437004 .label text,#mermaid-1797046437004 span{fill:#ccc;color:#ccc;}#mermaid-1797046437004 .node rect,#mermaid-1797046437004 .node circle,#mermaid-1797046437004 .node ellipse,#mermaid-1797046437004 .node polygon,#mermaid-1797046437004 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797046437004 .rough-node .label text,#mermaid-1797046437004 .node .label text,#mermaid-1797046437004 .image-shape .label,#mermaid-1797046437004 .icon-shape .label{text-anchor:middle;}#mermaid-1797046437004 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797046437004 .rough-node .label,#mermaid-1797046437004 .node .label,#mermaid-1797046437004 .image-shape .label,#mermaid-1797046437004 .icon-shape .label{text-align:center;}#mermaid-1797046437004 .node.clickable{cursor:pointer;}#mermaid-1797046437004 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797046437004 .arrowheadPath{fill:lightgrey;}#mermaid-1797046437004 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797046437004 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797046437004 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797046437004 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437004 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437004 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797046437004 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797046437004 .cluster text{fill:#F9FFFE;}#mermaid-1797046437004 .cluster span{color:#F9FFFE;}#mermaid-1797046437004 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797046437004 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797046437004 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797046437004 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797046437004 rect.text{fill:none;stroke-width:0;}#mermaid-1797046437004 .icon-shape,#mermaid-1797046437004 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797046437004 .icon-shape p,#mermaid-1797046437004 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797046437004 .icon-shape .label rect,#mermaid-1797046437004 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437004 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797046437004 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797046437004 .node .neo-node{stroke:#ccc;}#mermaid-1797046437004 [data-look="neo"].node rect,#mermaid-1797046437004 [data-look="neo"].cluster rect,#mermaid-1797046437004 [data-look="neo"].node polygon{stroke:url(#mermaid-1797046437004-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437004 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797046437004 [data-look="neo"].node path{stroke:url(#mermaid-1797046437004-gradient);stroke-width:1px;}#mermaid-1797046437004 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437004 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797046437004 [data-look="neo"].node circle{stroke:url(#mermaid-1797046437004-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437004 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797046437004 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797046437004-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437004 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797046437004-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437004 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797046437004_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797046437004_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437004_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437004_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437004_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437004_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797046437004_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M144.656,35L148.823,35C152.99,35,161.323,35,168.99,35C176.656,35,183.656,35,187.156,35L190.656,35" id="mermaid-1797046437004-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTQ0LjY1NjI1LCJ5IjozNX0seyJ4IjoxNjkuNjU2MjUsInkiOjM1fSx7IngiOjE5NC42NTYyNSwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797046437004_flowchart-v2-pointEnd)"></path><path d="M332.875,35L337.042,35C341.208,35,349.542,35,357.208,35C364.875,35,371.875,35,375.375,35L378.875,35" id="mermaid-1797046437004-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MzMyLjg3NSwieSI6MzV9LHsieCI6MzU3Ljg3NSwieSI6MzV9LHsieCI6MzgyLjg3NSwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797046437004_flowchart-v2-pointEnd)"></path><path d="M563.688,35L567.854,35C572.021,35,580.354,35,588.021,35C595.688,35,602.688,35,606.188,35L609.688,35" id="mermaid-1797046437004-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NTYzLjY4NzUsInkiOjM1fSx7IngiOjU4OC42ODc1LCJ5IjozNX0seyJ4Ijo2MTMuNjg3NSwieSI6MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1797046437004_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797046437004-flowchart-A-0" data-look="classic" transform="translate(76.328125, 35)"><rect class="basic label-container" style="" x="-68.328125" y="-27" width="136.65625" height="54"></rect><g class="label" style="" transform="translate(-38.328125, -12)"><rect></rect><foreignObject width="76.65625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Conclusion</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437004-flowchart-B-1" data-look="classic" transform="translate(263.765625, 35)"><rect class="basic label-container" style="" x="-69.109375" y="-27" width="138.21875" height="54"></rect><g class="label" style="" transform="translate(-39.109375, -12)"><rect></rect><foreignObject width="78.21875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Mechanism</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437004-flowchart-C-2" data-look="classic" transform="translate(473.28125, 35)"><rect class="basic label-container" style="" x="-90.40625" y="-27" width="180.8125" height="54"></rect><g class="label" style="" transform="translate(-60.40625, -12)"><rect></rect><foreignObject width="120.8125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Project evidence</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437004-flowchart-D-3" data-look="classic" transform="translate(679.96875, 35)"><rect class="basic label-container" style="" x="-66.28125" y="-27" width="132.5625" height="54"></rect><g class="label" style="" transform="translate(-36.28125, -12)"><rect></rect><foreignObject width="72.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Trade-offs</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797046437004-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797046437004-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797046437004-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
+<ol>
+<li><strong>Conclusion</strong>: answer “what/why” in one sentence.</li>
+<li><strong>Mechanism</strong>: draw inputs, state, tools, feedback, and stopping conditions.</li>
+<li><strong>Project</strong>: explain what you implemented, the metrics, and a failure case.</li>
+<li><strong>Trade-offs</strong>: state costs and limits; “guaranteed correct” is not an engineering answer.</li>
+</ol>
+<p>Project deep-dives usually follow three layers:</p>
+<div class="mermaid-static"><svg id="mermaid-1797046437020" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 276px;" viewBox="0 0 276 406" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1797046437020{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797046437020 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797046437020 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797046437020 .error-icon{fill:#a44141;}#mermaid-1797046437020 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1797046437020 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797046437020 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797046437020 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797046437020 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797046437020 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797046437020 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797046437020 .marker{fill:lightgrey;stroke:lightgrey;}#mermaid-1797046437020 .marker.cross{stroke:lightgrey;}#mermaid-1797046437020 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797046437020 p{margin:0;}#mermaid-1797046437020 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1797046437020 .cluster-label text{fill:#F9FFFE;}#mermaid-1797046437020 .cluster-label span{color:#F9FFFE;}#mermaid-1797046437020 .cluster-label span p{background-color:transparent;}#mermaid-1797046437020 .label text,#mermaid-1797046437020 span{fill:#ccc;color:#ccc;}#mermaid-1797046437020 .node rect,#mermaid-1797046437020 .node circle,#mermaid-1797046437020 .node ellipse,#mermaid-1797046437020 .node polygon,#mermaid-1797046437020 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mermaid-1797046437020 .rough-node .label text,#mermaid-1797046437020 .node .label text,#mermaid-1797046437020 .image-shape .label,#mermaid-1797046437020 .icon-shape .label{text-anchor:middle;}#mermaid-1797046437020 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797046437020 .rough-node .label,#mermaid-1797046437020 .node .label,#mermaid-1797046437020 .image-shape .label,#mermaid-1797046437020 .icon-shape .label{text-align:center;}#mermaid-1797046437020 .node.clickable{cursor:pointer;}#mermaid-1797046437020 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mermaid-1797046437020 .arrowheadPath{fill:lightgrey;}#mermaid-1797046437020 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#mermaid-1797046437020 .flowchart-link{stroke:lightgrey;fill:none;}#mermaid-1797046437020 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797046437020 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437020 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437020 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1797046437020 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1797046437020 .cluster text{fill:#F9FFFE;}#mermaid-1797046437020 .cluster span{color:#F9FFFE;}#mermaid-1797046437020 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mermaid-1797046437020 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mermaid-1797046437020 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797046437020 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1797046437020 rect.text{fill:none;stroke-width:0;}#mermaid-1797046437020 .icon-shape,#mermaid-1797046437020 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1797046437020 .icon-shape p,#mermaid-1797046437020 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mermaid-1797046437020 .icon-shape .label rect,#mermaid-1797046437020 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1797046437020 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797046437020 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797046437020 .node .neo-node{stroke:#ccc;}#mermaid-1797046437020 [data-look="neo"].node rect,#mermaid-1797046437020 [data-look="neo"].cluster rect,#mermaid-1797046437020 [data-look="neo"].node polygon{stroke:url(#mermaid-1797046437020-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437020 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1797046437020 [data-look="neo"].node path{stroke:url(#mermaid-1797046437020-gradient);stroke-width:1px;}#mermaid-1797046437020 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437020 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mermaid-1797046437020 [data-look="neo"].node circle{stroke:url(#mermaid-1797046437020-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437020 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1797046437020 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1797046437020-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437020 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1797046437020-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1797046437020 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1797046437020_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1797046437020_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437020_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437020_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437020_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1797046437020_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1797046437020_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M138,62L138,66.167C138,70.333,138,78.667,138,86.333C138,94,138,101,138,104.5L138,108" id="mermaid-1797046437020-L_W_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W_H_0" data-points="W3sieCI6MTM4LCJ5Ijo2Mn0seyJ4IjoxMzgsInkiOjg3fSx7IngiOjEzOCwieSI6MTEyfV0=" data-look="classic" marker-end="url(#mermaid-1797046437020_flowchart-v2-pointEnd)"></path><path d="M138,166L138,170.167C138,174.333,138,182.667,138,190.333C138,198,138,205,138,208.5L138,212" id="mermaid-1797046437020-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTM4LCJ5IjoxNjZ9LHsieCI6MTM4LCJ5IjoxOTF9LHsieCI6MTM4LCJ5IjoyMTZ9XQ==" data-look="classic" marker-end="url(#mermaid-1797046437020_flowchart-v2-pointEnd)"></path><path d="M138,270L138,274.167C138,278.333,138,286.667,138,294.333C138,302,138,309,138,312.5L138,316" id="mermaid-1797046437020-L_P_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_F_0" data-points="W3sieCI6MTM4LCJ5IjoyNzB9LHsieCI6MTM4LCJ5IjoyOTV9LHsieCI6MTM4LCJ5IjozMjB9XQ==" data-look="classic" marker-end="url(#mermaid-1797046437020_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_W_H_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mermaid-1797046437020-flowchart-W-0" data-look="classic" transform="translate(138, 35)"><rect class="basic label-container" style="" x="-73.3359375" y="-27" width="146.671875" height="54"></rect><g class="label" style="" transform="translate(-43.3359375, -12)"><rect></rect><foreignObject width="86.671875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Why build it</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437020-flowchart-H-1" data-look="classic" transform="translate(138, 139)"><rect class="basic label-container" style="" x="-76.3828125" y="-27" width="152.765625" height="54"></rect><g class="label" style="" transform="translate(-46.3828125, -12)"><rect></rect><foreignObject width="92.765625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>How it works</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437020-flowchart-P-2" data-look="classic" transform="translate(138, 243)"><rect class="basic label-container" style="" x="-90.9140625" y="-27" width="181.828125" height="54"></rect><g class="label" style="" transform="translate(-60.9140625, -12)"><rect></rect><foreignObject width="121.828125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>How you prove it</p></span></div></foreignObject></g></g><g class="node default" id="mermaid-1797046437020-flowchart-F-4" data-look="classic" transform="translate(138, 359)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>How it degrades and traces failures</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1797046437020-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mermaid-1797046437020-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mermaid-1797046437020-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div>
+<h2 id="3-chapter-map">3. Chapter map</h2>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Question</th>
+<th>Main source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="00-course-map.html">00 Course map</a></td>
+<td>Explain an Agent project in 3 minutes</td>
+<td>ByteDance Fanqie</td>
+</tr>
+<tr>
+<td><a href="01-what-is-agent.html">01 What is an Agent</a></td>
+<td>Agent vs chatbot</td>
+<td>ByteDance, Alibaba</td>
+</tr>
+<tr>
+<td><a href="02-dsh-and-plugins.html">02 DSH and plugins</a></td>
+<td>Agent = Model + Harness; Host/Client</td>
+<td>Harness</td>
+</tr>
+<tr>
+<td><a href="03-first-dsh-plugin.html">03 First DSH plugin</a></td>
+<td>Installed but no effect</td>
+<td>Harness, source audit</td>
+</tr>
+<tr>
+<td><a href="04-tool-use-and-react.html">04 Tool use and ReAct</a></td>
+<td>Function calling, wrong tool/args</td>
+<td>ByteDance, tool guide</td>
+</tr>
+<tr>
+<td><a href="05-game-agent-fixture.html">05 Game agent fixture</a></td>
+<td>Test a nondeterministic Agent</td>
+<td>ByteDance, Harness</td>
+</tr>
+<tr>
+<td><a href="06-context-engineering.html">06 Context engineering</a></td>
+<td>Context corruption and budget</td>
+<td>ByteDance, Alibaba</td>
+</tr>
+<tr>
+<td><a href="07-memory.html">07 Memory</a></td>
+<td>Memory layers, conflicts, expiry</td>
+<td>ByteDance, Alibaba</td>
+</tr>
+<tr>
+<td><a href="08-planning.html">08 Planning</a></td>
+<td>Plan-and-Execute vs ReAct, DAG</td>
+<td>ByteDance Fanqie</td>
+</tr>
+<tr>
+<td><a href="09-multi-agent.html">09 Multi-agent</a></td>
+<td>Communication, failures, token budget</td>
+<td>ByteDance</td>
+</tr>
+<tr>
+<td><a href="10-rag-and-knowledge.html">10 RAG</a></td>
+<td>RAG evaluation, hybrid retrieval, rerank</td>
+<td>Taotian, Alibaba</td>
+</tr>
+<tr>
+<td><a href="11-evaluation-observability.html">11 Evaluation</a></td>
+<td>Agent metrics</td>
+<td>Taotian, ByteDance</td>
+</tr>
+<tr>
+<td><a href="12-safety-and-human-approval.html">12 Safety</a></td>
+<td>Abuse, leaks, prompt injection</td>
+<td>Tool guide, ByteDance</td>
+</tr>
+<tr>
+<td><a href="13-plugin-ui.html">13 Plugin UI</a></td>
+<td>UI plugin five gates</td>
+<td>Harness, source audit</td>
+</tr>
+<tr>
+<td><a href="14-plugin-config-lifecycle.html">14 Config lifecycle</a></td>
+<td>Config, HMR, cleanup</td>
+<td>Harness, source audit</td>
+</tr>
+<tr>
+<td><a href="15-plugin-testing-release.html">15 Testing and release</a></td>
+<td>Packaged behavior and rollback</td>
+<td>Harness, source audit</td>
+</tr>
+<tr>
+<td><a href="16-game-state-and-ocr.html">16 Game state and OCR</a></td>
+<td>Multisource fusion and OCR validation</td>
+<td>Meituan, ByteDance</td>
+</tr>
+<tr>
+<td><a href="17-skill-library-action-dsl.html">17 Action DSL</a></td>
+<td>Why not raw coordinates</td>
+<td>Tool guide, Alibaba</td>
+</tr>
+<tr>
+<td><a href="18-offline-replay-evaluation.html">18 Offline replay</a></td>
+<td>What replay proves</td>
+<td>Taotian, ByteDance</td>
+</tr>
+<tr>
+<td><a href="19-capstone-safe-operation.html">19 Capstone</a></td>
+<td>Real-time latency, safety, degradation</td>
+<td>Taotian, Tencent</td>
+</tr>
+<tr>
+<td><a href="20-agent-design-patterns.html">20 Design patterns</a></td>
+<td>Workflow vs Agent</td>
+<td>Anthropic, ByteDance</td>
+</tr>
+<tr>
+<td><a href="21-mcp-and-tool-protocols.html">21 MCP</a></td>
+<td>MCP vs function calling, tool governance</td>
+<td>ByteDance, tool guide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-high-frequency-follow-ups">4. High-frequency follow-ups</h2>
+<ul>
+<li><strong>Infinite loops</strong>: step cap, state hash, repeated-action detection, human stop.</li>
+<li><strong>Context overflow</strong>: summarize at 80%, converge at 90%, fail at 95%; do not wait for 100%.</li>
+<li><strong>Wrong tool</strong>: clearer descriptions, routing, schema validation, allowlists, retry/degrade.</li>
+<li><strong>Hallucination</strong>: RAG, structured output, tool verification, fact checks, allow “unknown.”</li>
+<li><strong>Multi-agent</strong>: minimal task packet, global token budget, max depth, result schema, role permissions.</li>
+<li><strong>RAG</strong>: Recall@K, faithfulness, hybrid retrieval, rerank, version/freshness.</li>
+<li><strong>Safety</strong>: model never holds secrets; least privilege; human approval; audit; output redaction.</li>
+<li><strong>Release</strong>: reproducible build, file/signature checks, new-session verification, restart, rollback.</li>
+</ul>
+<h2 id="5-how-to-use-this-page">5. How to use this page</h2>
+<ol>
+<li>Read the chapter and its figure first; then answer the question.</li>
+<li>Write a 200-word spoken answer using conclusion → mechanism → project → trade-off.</li>
+<li>Prepare one failure case: symptom, diagnosis, fix, regression guard.</li>
+<li>If you have not built it, state assumptions and boundaries instead of inventing experience.</li>
+</ol>
+<blockquote>
+<p>Interviewers want to know whether you understand why the system is designed this way and how it fails, not whether you memorized definitions.</p>
+</blockquote>
+</article>
+<footer class="footer">
+  <p>DSH Agent Course · English edition · MIT License</p>
+  <p><a href="https://github.com/YuanCao1996/dsh-game-jinbao" target="_blank" rel="noreferrer">Project: Jinbao game agent</a></p>
+</footer>
+</main>
+</div>
+
+<script src="../assets/search.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

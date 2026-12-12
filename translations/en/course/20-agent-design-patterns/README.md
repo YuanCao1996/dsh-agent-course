@@ -66,6 +66,35 @@ It deliberately avoids an autonomous free-planning loop because match state chan
 - Broadcasting without an evaluator sends wrong advice to users.
 - Calling a fixed workflow an agent distorts architecture and cost.
 
+## Research Extension: Reflexion and verbal reinforcement
+
+> Paper: **Reflexion: Language Agents with Verbal Reinforcement Learning** (NeurIPS 2023, [arXiv:2303.11366](https://arxiv.org/abs/2303.11366)).
+
+**Key finding**: the agent summarizes failures in natural language and stores them in episodic memory for later attempts, improving behavior without weight updates.
+
+**Relation to this chapter**: the chapter compares workflow and Agent patterns; Reflexion is a research prototype of the evaluator + memory pattern.
+
+**Open question**: measure reflection quality — when does self-reflection reinforce errors, and how can external verification constrain it?
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: When should you use a workflow versus an Agent?
+
+> Source: [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents), [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md).
+
+**Question**: Your manager says “add an Agent.” What do you ask first?
+
+**Answer skeleton**
+1. **Conclusion**: ask whether the task needs dynamic decisions. Fixed, splittable, verifiable processes should use a workflow; open-ended paths with tool loops need an Agent.
+2. **Mechanism**: use the chapter figure: ask “do we really need an Agent?”, then choose workflow, Agent, or not yet. Patterns include chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, and ReAct.
+3. **Project**: Jinbao uses fixed stage routing + a single Agent call + rule validation, not free planning and multi-tool loops. Match state changes fast, advice must be explainable and deduplicated, and real actions stay in the fixture.
+4. **Trade-offs**: Agents are flexible but slower, costlier, and less predictable; workflows are controllable but cannot cover open tasks. Choose by predictability, cost, and verifiability, not autonomy.
+
+**Follow-up**: How do you prove an Agent is unnecessary?  
+**Answer**: List the fixed steps and deterministic interfaces, build a workflow baseline, and introduce an Agent only if failures concentrate on dynamic next-step selection; compare on the same evaluation set.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Choose patterns by predictability, cost and verifiability, not by how autonomous they sound.

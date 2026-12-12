@@ -72,6 +72,35 @@ This project's capstone stays at L0 (advice only) and fixture validation. Moving
 - Having no rollback or human takeover.
 - Building every capability at once, making failures impossible to localize.
 
+## Research Extension: Lumine 2 and two-timescale memory
+
+> Paper: **Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games** ([arXiv:2612.02332](https://arxiv.org/abs/2612.02332)).
+
+**Key finding**: raw pixels to keyboard/mouse actions, with a 24-second recent history and multi-minute episodic memory, supports long-horizon progress across 30+ games and full AAA titles.
+
+**Relation to this chapter**: the L0–L4 ladder and safety gates are engineering boundaries; Lumine 2 shows the capability ceiling and the cost of memory and action latency.
+
+**Open question**: combine advice validity with two-timescale memory: short-term for actions, long-term for goals.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: Design a real-time game Agent with latency, safety, and graceful degradation.
+
+> Source: [Taotian latency optimization](https://github.com/yuyouyu32/llm-interview), [Tencent Deep Research design](https://github.com/yuyouyu32/llm-interview), [Alibaba Cloud 65 questions](https://developer.aliyun.com/article/1739618).
+
+**Question**: A player event leaves only ~15 seconds, but the model may take 30. What do you do?
+
+**Answer skeleton**
+1. **Conclusion**: compute the deadline first, then choose the execution path: deep analysis, fast analysis, or drop. Add caching, parallel tools, timeout/degradation, and backpressure.
+2. **Mechanism**: use the chapter figure: L0–L4 capability ladder. The project stays at L0 (advice only); each level needs action validation, human approval, a stop switch, and audit.
+3. **Project**: the scheduler uses remaining window and EWMA latency to choose deep/fast/drop; tower advice has 15 s, item advice 90 s; concurrent sessions isolate account/match state while sharing models and knowledge.
+4. **Trade-offs**: lower latency may reduce depth; higher accuracy may miss the window. Measure p95 arrival time, expiry rate, duplicate rate, and cost; the seconds are scheduling parameters, not promises.
+
+**Follow-up**: Why not go fully automatic?  
+**Answer**: Stronger capability needs stronger boundaries. Real-client automation has account, compliance, and misoperation risks; L4 is explicitly out of scope. Improve L0 quality and verifiability first.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 The capstone is not fully automatic LoL. It is a verifiable, stoppable and auditable agent-operation loop inside a controlled fixture.

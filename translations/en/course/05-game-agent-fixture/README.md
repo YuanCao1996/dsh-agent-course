@@ -80,6 +80,35 @@ It makes the opposite choice from this project: Lumine 2 operates a real game, w
 - Overlay scripts with syntax or encoding errors look like "no effect" but actually fail to parse.
 - Simulation validates interfaces and regressions, not real-match win rate.
 
+## Research Extension: Cradle and general computer control
+
+> Paper: **Cradle: Empowering Foundation Agents Towards General Computer Control** ([arXiv:2403.03186](https://arxiv.org/abs/2403.03186)).
+
+**Key finding**: screenshots as input and keyboard/mouse as output form a unified interface; six modules handle planning, memory, and execution, with a 40-minute RDR2 mission and OSWorld evaluations.
+
+**Relation to this chapter**: the fixture aims to reproduce screenshot → action → feedback in a controlled way; Cradle shows both the payoff and the cost of a unified interface.
+
+**Open question**: study sim-to-real and reproducibility — how policies from simulation remain stable on real games and software.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you test a nondeterministic Agent?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [Harness interview questions](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/).
+
+**Question**: Model outputs vary and game state keeps changing. How do you build repeatable tests?
+
+**Answer skeleton**
+1. **Conclusion**: separate model nondeterminism from environment nondeterminism. Freeze the environment with a fixture and fake APIs; freeze the model with mocks, fixed replies, or recorded replay. Assert what is deterministic; evaluate what is not statistically.
+2. **Mechanism**: use the chapter figure: record → fake LCU/Live → fixture → collector; refuse to start if a real client is running.
+3. **Project**: `record-match.mjs` records a timeline; `fake-client.mjs` replays LCU/Live; `fixture.exe` shows a controlled window; the real collector runs the loop and produces `offer/pick/phase` assertions plus screenshots.
+4. **Trade-offs**: simulation proves interfaces, timing, and regressions, not real-match win rate. State what each layer measures and does not measure.
+
+**Follow-up**: Why not test against the real client?  
+**Answer**: It is not reproducible, has account/compliance risk, and real input crosses the safety boundary. The fixture is an engineering choice, not a capability compromise.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 The hard part of a game agent is stable collection, reproducible simulation and a verifiable action/evaluation loop, not just generating a sentence of advice.

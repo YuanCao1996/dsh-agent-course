@@ -15,7 +15,8 @@ This is the English edition of the Chinese course. It is a **reading course**:
 
 - the GitHub Pages site explains concepts; it does not run code;
 - there are no runnable examples, exercises or self-tests;
-- every chapter includes references, high-star open-source projects, project implementation notes, pitfalls, and code/diagrams/tables.
+- every chapter includes references, high-star open-source projects, project implementation notes, pitfalls, and code/diagrams/tables;
+- every chapter ends with an **interview question** and a **research extension** paper, connecting theory, project evidence, and open problems.
 
 ## Chapters
 
@@ -49,6 +50,8 @@ This is the English edition of the Chinese course. It is a **reading course**:
 - [Prompt injection and data security](appendices/prompt-injection-security.md)
 - [Lumine 2 case study](appendices/lumine2-case-study.md)
 - [DSH source audit](appendices/dsh-source-audit.md)
+- [Interview questions](appendices/interview-questions.md)
+- [Research frontier](appendices/research-frontier.md)
 
 ## If this course helps you
 

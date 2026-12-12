@@ -55,6 +55,35 @@ For a DSH plugin UI, follow the DSH client template instead of copying the Jinba
 - No cleanup logic, so hot reload registers duplicate UI.
 - Checking only installation logs, not real rendering in a session.
 
+## Research Extension: OSWorld and GUI agents on real desktops
+
+> Paper: **OSWorld: Benchmarking Multimodal Agents in Real Computer Environments** (NeurIPS 2024, [arXiv:2404.07972](https://arxiv.org/abs/2404.07972)).
+
+**Key finding**: 369 real desktop tasks; humans complete 72.36%, the best model only 12.24%; GUI grounding and operational knowledge are the main bottlenecks.
+
+**Relation to this chapter**: slots, components, and render checks are plugin-UI engineering; OSWorld shows that “seeing” is not “clicking correctly.”
+
+**Open question**: improve operability and observability of desktop overlays/plugins, and study recovery in multi-app workflows.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: A UI plugin installs but nothing changes. How do you debug it?
+
+> Source: [Harness interview questions](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/), [DSH source audit](../../appendices/dsh-source-audit.md).
+
+**Question**: The plugin appears in the list, but no widget shows up in the conversation. What is your checklist?
+
+**Answer skeleton**
+1. **Conclusion**: check five gates: install/enable, Client module load, slot registration, React render, and cleanup. Install success only passes the first gate.
+2. **Mechanism**: use the chapter figure: `dsh.client` declaration → client-modules scan → `__DSH_BOOT__` → `ModuleLoader` → slot. A mismatch in slot name, kind, or scope can fail silently.
+3. **Project**: Jinbao's overlay is a separate WinForms process, not a DSH Client plugin. For a DSH UI plugin, follow the `client.js` template and slot source instead of copying the overlay.
+4. **Trade-offs**: verify install, enable, Client load, slot registration, and actual rendering; after hot reload, also check duplicate registration and cleanup.
+
+**Follow-up**: What is `conversation.composer.dock`?  
+**Answer**: Source confirms it is a child slot of `conversation.composer.bar`, kind=list, scope=session; the full registration API still depends on the installed version.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Verify five things: installation, enablement, client loading, slot registration and actual rendering.

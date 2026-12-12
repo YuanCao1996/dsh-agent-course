@@ -59,6 +59,35 @@ A useful reading order is `main.mjs -> collector.mjs -> game-memory.js -> lol-co
 - Listing concepts without source paths makes the lesson hard to apply.
 - Omitting stars and dates makes it hard to judge the age and popularity of a reference.
 
+## Research Extension: A map of game-agent research
+
+> Paper: **A Survey on Large Language Model-Based Game Agents** ([arXiv:2404.02039](https://arxiv.org/abs/2404.02039)).
+
+**Key finding**: the survey organizes game agents by environment, observation/action, memory, planning, and evaluation, and highlights the lack of unified, reproducible benchmarks.
+
+**Relation to this chapter**: the course map follows the same layers: concept → host → evidence → simulation → acceptance. A research project can start from the missing evaluation protocol.
+
+**Open question**: design a cross-game protocol that records success, subgoals, latency, and failure types together.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you explain an Agent project in three minutes?
+
+> Source: [ByteDance Fanqie Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md); interviewers keep asking why → how → how do you prove it.
+
+**Question**: Describe an Agent project: the problem, the design, and the evidence that it works.
+
+**Answer skeleton**
+1. **Conclusion**: one sentence on who has what constraint and what the system does for them.
+2. **Mechanism**: draw only the main path. Use the chapter map: concept → host → evidence → simulation → acceptance.
+3. **Project**: Jinbao is a local-first game coach: collector reads LCU/Live/screens → game-memory stores match facts → stage planner builds context → Agent writes advice → overlay renders it. The real client is read-only; actions are limited to a fixture.
+4. **Trade-offs and failures**: real-time windows conflict with model latency, so a scheduler chooses fast/deep/drop; advice expires; the system must say which claims it cannot prove.
+
+**Follow-up**: What was the hardest part?  
+**Answer**: Not generating a sentence, but keeping evidence fresh, making advice invalidatable, and reproducing failures. Separate the data path from the acceptance path.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Read the course as a map of a real project, then use references and source files to go deeper.

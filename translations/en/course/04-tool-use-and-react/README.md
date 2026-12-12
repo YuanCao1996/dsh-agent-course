@@ -66,6 +66,35 @@ Jinbao exposes structured coaching capabilities instead of arbitrary mouse coord
 - Not distinguishing facts from candidates causes the model to treat candidates as owned.
 - Ignoring validity windows publishes stale advice.
 
+## Research Extension: Toolformer and learned tool invocation
+
+> Paper: **Toolformer: Language Models Can Teach Themselves to Use Tools** (NeurIPS 2023, [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)).
+
+**Key finding**: the model learns self-supervised when to insert API calls and what arguments to pass, using the call result to reduce language-modeling loss.
+
+**Relation to this chapter**: the chapter focuses on contracts and observation feedback; Toolformer asks whether the invocation decision itself can be learned from data.
+
+**Open question**: study abstention — refusing to call when evidence is insufficient instead of hallucinating arguments.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How does function calling work, and what do you do when the model picks the wrong tool or arguments?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [tool-calling interview guide](https://github.com/bcefghj/ai-agent-interview-guide).
+
+**Question**: The model does not execute functions. What does it actually produce, and how do you make tool calls reliable?
+
+**Answer skeleton**
+1. **Conclusion**: the model emits a structured `name + arguments`; the host parses, validates, executes, and writes a tool result back. Execution authority stays in the application.
+2. **Mechanism**: use the chapter figure: Thought → Action is separated by a tool contract (JSON Schema, permissions, timeout, error semantics). Observation must be a real result.
+3. **Project**: Jinbao exposes structured coach/query tools, not free shell or mouse coordinates. It enforces a whitelist and schema validation, returns errors to the model for retry, and rejects high-risk actions.
+4. **Trade-offs**: vague descriptions cause misselection; too many tools consume context and need routing/grouping. Parallel calls need dependency checks; writes need idempotency or serialization.
+
+**Follow-up**: What if the model invents a tool?  
+**Answer**: The executor only accepts the registry; unknown tools are blocked. Schema and descriptions reduce hallucination, but never assume 100% correctness.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Tool use is about a smaller action space, strict contracts and explicit stop conditions, not more model freedom.

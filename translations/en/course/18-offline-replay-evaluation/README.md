@@ -71,6 +71,35 @@ This project's offline replay is a small, controlled fixture setup; Lumine 2 is 
 - Wrong speed or offset misses the card window.
 - Using replay results to claim real-match win-rate improvement.
 
+## Research Extension: LOLPlay and real-time game evaluation
+
+> Paper: **LOLPlay: Benchmarking Real-Time Visual Agents in League of Legends** ([arXiv:2611.03685](https://arxiv.org/abs/2611.03685)).
+
+**Key finding**: 36 champion tasks and 82 subgoal checks; the best model reaches 25.0% task success, higher reasoning effort does not help, and some actions execute after the scene has changed.
+
+**Relation to this chapter**: replay focuses on reproducibility; LOLPlay adds timing, subgoal composition, and action validity under a changing scene.
+
+**Open question**: align recording time, inference time, and action-effective time in replay evaluation.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: What can offline replay prove, and how do you avoid passing replay off as real-world impact?
+
+> Source: [Taotian Agent interview](https://github.com/yuyouyu32/llm-interview), [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md).
+
+**Question**: Your replay produces good results. Does that prove the system works online?
+
+**Answer skeleton**
+1. **Conclusion**: replay proves reproducibility, regression safety, and interface timing. It does not prove real-match win rate or user value.
+2. **Mechanism**: use the chapter figure: record a timeline once → fake LCU/Live → fixture → collector → report. The same input can be replayed with assertions and screenshots.
+3. **Project**: `timeline.jsonl` drives the fake client and fixture; the real collector/main/overlay run the loop; the report asserts `offer/pick/phase` and screenshot regression. The 34 tests are regression tests, not proof of effect.
+4. **Trade-offs**: replay can overfit recorded data and miss real distributions. Keep a holdout, add perturbations/counterfactuals, and separate “chain passes” from “policy is better.”
+
+**Follow-up**: How do you show a change is better?  
+**Answer**: Offline regression on fixed replay plus a small online A/B; measure effective-advice rate, latency, duplicate rate, and user feedback, not only offline accuracy.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Offline replay proves pipeline reproducibility and recognition/decision regression; it cannot replace real-match outcome validation.

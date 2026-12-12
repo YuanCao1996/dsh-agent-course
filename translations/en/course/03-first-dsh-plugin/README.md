@@ -76,6 +76,35 @@ Key package fields:
 - Installation success does not prove slot registration; verify in a new session.
 - Slot names can change between DSH versions.
 
+## Research Extension: ToolLLM and large-scale API learning
+
+> Paper: **ToolLLM: Facilitating LLMs to Master 16000+ Real-world APIs** (ICLR 2024, [arXiv:2307.16789](https://arxiv.org/abs/2307.16789)).
+
+**Key finding**: ToolBench collects 16,464 real REST APIs, uses DFSDT to search multi-step API paths, and trains a neural API retriever.
+
+**Relation to this chapter**: a plugin/tool registry is the candidate set; the larger the tool set, the more retrieval, grouping, and path planning matter.
+
+**Open question**: compare routing strategies for small vs large tool sets, and measure how tool-description quality changes selection accuracy.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: A plugin installs successfully but nothing appears. How do you debug it?
+
+> Source: [Harness interview questions](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/), [DSH source audit](../../appendices/dsh-source-audit.md).
+
+**Question**: The user says “installed, but no effect.” What is your debugging order?
+
+**Answer skeleton**
+1. **Conclusion**: split “install success” into five gates: bundle installable, plugin row enabled, Host entry loaded, Client module loaded, slot registered and rendered.
+2. **Mechanism**: use the chapter figure. `dsh.bundle.patch` goes through Loader → Fiber → `apply`; `dsh.client` goes through `__DSH_BOOT__` → `ModuleLoader`.
+3. **Project**: Jinbao is not a plugin, but the same chain exists: package files, startup, new session, capability. Missing files, overlay encoding errors, or a renamed slot all look like “no effect.”
+4. **Trade-offs**: check the smallest observable evidence first (plugin row, diagnostics, new session), then slot name/kind/scope. Do not start by rewriting code.
+
+**Follow-up**: Is `dsh.client.inject` service injection?  
+**Answer**: No. The source comment says it is an informational client package dependency, not Cordis service injection.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 A DSH plugin is an installable bundle boundary with clear host/client responsibilities and an explicit post-install verification.

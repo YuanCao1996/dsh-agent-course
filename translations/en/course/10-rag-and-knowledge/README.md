@@ -56,6 +56,35 @@ Retrieval must be versioned, name-validated and trimmed. A retrieved row is a ca
 - Long retrieval results consume the context budget.
 - Trusting retrieval without validation broadcasts incorrect descriptions.
 
+## Research Extension: Self-RAG, retrieve on demand and self-critique
+
+> Paper: **Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection** (ICLR 2024, [arXiv:2310.11511](https://arxiv.org/abs/2310.11511)).
+
+**Key finding**: reflection tokens let the model decide whether to retrieve, whether evidence is relevant/supportive/useful, and improve factuality and citation accuracy.
+
+**Relation to this chapter**: the chapter checks names, versions, and freshness; Self-RAG turns “should we retrieve and is it right?” into a learned policy.
+
+**Open question**: handle stale game knowledge and version conflicts — automatically downweight old guides after a patch.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you evaluate RAG, and when do you use hybrid retrieval or reranking?
+
+> Source: [Taotian Agent interview](https://github.com/yuyouyu32/llm-interview), [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md).
+
+**Question**: The knowledge base contains the answer, but the model answers incorrectly. Is it retrieval, ranking, or generation?
+
+**Answer skeleton**
+1. **Conclusion**: evaluate in layers: retrieval with Recall@K/MRR/nDCG, generation with faithfulness/relevance, end-to-end with answer accuracy, latency, and cost.
+2. **Mechanism**: use the chapter figure: question → retrieve → validate name/version/freshness → trim → context. Missing terms must be marked unknown, not guessed.
+3. **Project**: Jinbao uses local JSON snapshots plus search tools, not a vector database. It normalizes names and checks version/freshness before trimming to budget. Missing names, stale versions, or oversized results break RAG.
+4. **Trade-offs**: hybrid retrieval (BM25 + vectors + RRF) improves recall but adds latency and tuning; reranking improves precision but costs more. Without labels, start with small human evaluation and bad-case analysis.
+
+**Follow-up**: RAG or fine-tuning?  
+**Answer**: RAG for new knowledge; fine-tuning when the model must learn a stable output/reasoning pattern. Most applications start with RAG.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 RAG requires data versioning, name validation and result trimming; a vector store alone is not a solution.

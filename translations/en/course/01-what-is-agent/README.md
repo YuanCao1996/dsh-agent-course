@@ -62,6 +62,35 @@ The collector observes LCU, Live Client API and game frames. The coaching plan s
 - Assuming more context is always better; prompts have budgets and hard limits.
 - Omitting stopping conditions causes repeated model calls and duplicate broadcasts.
 
+## Research Extension: ReAct, interleaved reasoning and acting
+
+> Paper: **ReAct: Synergizing Reasoning and Acting in Language Models** (ICLR 2023, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)).
+
+**Key finding**: alternating reasoning traces and actions, with observations fed back, outperforms reasoning-only or acting-only baselines on knowledge-intensive and decision tasks.
+
+**Relation to this chapter**: the chapter's loop is the engineering version of ReAct: observe → decide → act → feedback, plus tool/memory boundaries and termination.
+
+**Open question**: when is extra reasoning worth the latency? Study the trade-off between reasoning depth and timely action under real-time constraints.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: What is the essential difference between an Agent and a chatbot?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [Alibaba Cloud 65 questions](https://developer.aliyun.com/article/1739618).
+
+**Question**: Both call an LLM. Why is one an Agent and the other a chatbot?
+
+**Answer skeleton**
+1. **Conclusion**: a chatbot is a single, mostly stateless input-output call. An Agent is goal-driven and closes a loop with tools, memory, feedback, and explicit stopping conditions.
+2. **Mechanism**: use the chapter figure: observe → decide → act → feedback, with Context, Tool, and Memory boundaries.
+3. **Project**: Jinbao uses the same loop, but its “action” is writing advice to a broadcast/overlay. Real operations are not executed; only the fixture can execute actions. Without termination, the model repeats requests on the same state.
+4. **Trade-offs**: more autonomy needs budgets, step limits, approvals, and observability. If a fixed workflow solves the task, do not force an Agent.
+
+**Follow-up**: What are the components of an Agent?  
+**Answer**: Planning, memory, and tool use are the classic trio; engineering adds termination, state management, and safety boundaries.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 The core of an agent is a closed loop with explicit tools, memory boundaries and verifiable stop conditions.

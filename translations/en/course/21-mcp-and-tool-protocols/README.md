@@ -115,6 +115,35 @@ Safety boundary: do not expose real-client input automation, do not put account 
 - A local HTTP/SSE server bound to `0.0.0.0` exposes tools to the LAN.
 - Duplicate or vague tool names cause wrong tool selection.
 
+## Research Extension: MCPXKIT and MCP security
+
+> Paper: **MCPXKIT: The Unified Toolkit for Analyzing Model Context Protocol Security** (TDSC 2026, [arXiv:2508.12538](https://arxiv.org/abs/2508.12538)).
+
+**Key finding**: 31 attack methods across direct/indirect tool injection, malicious-user attacks, and LLM-inherent attacks; agents blindly trust tool descriptions and struggle to separate data from instructions.
+
+**Relation to this chapter**: the MCP role/capability analysis needs a security dimension; tool descriptions and tool outputs are both untrusted input.
+
+**Open question**: least-privilege MCP servers, signed tool descriptions, and detection of cross-server chain attacks.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do MCP and function calling relate, and how do you route and secure many tools?
+
+> Source: [tool-calling interview guide](https://github.com/bcefghj/ai-agent-interview-guide), [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md).
+
+**Question**: We already have function calling. Why MCP? How do you choose among hundreds of tools?
+
+**Answer skeleton**
+1. **Conclusion**: function calling defines how the model expresses a call; MCP defines how tool capabilities are exposed and connected. They complement each other.
+2. **Mechanism**: use the chapter figure: collapse M×N integration into M+N; Host → Client → Server, where Server exposes Tools/Resources/Prompts over stdio or HTTP.
+3. **Project**: Jinbao has no MCP Server/Client yet; it uses its own HTTP/SSE coach service and DSH tools. If MCP-ified: match snapshot → Resource, read-only query → Tool, coach reply → side-effecting Tool with approval, stage prompt → Prompt.
+4. **Trade-offs**: MCP improves reuse and governance but adds protocol, version, permission, and audit complexity. With many tools, route/group them; do not put hundreds of descriptions in context. Never put secrets in model context; writes need approval and idempotency.
+
+**Follow-up**: Is MCP always better than function calling?  
+**Answer**: No. For a single app with a few tools, direct function calling is simpler; use MCP when multiple Hosts need reusable tools with process and permission boundaries.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 MCP standardizes tool/resource boundaries. Before adopting it, ask whether the existing interface is enough; after adopting it, add versioning, permissions, auditing and error semantics.

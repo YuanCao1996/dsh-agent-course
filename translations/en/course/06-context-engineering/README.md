@@ -72,6 +72,35 @@ The lesson is to layer context by timescale rather than simply adding more text.
 - Truncating only by length, not by field relevance, still exceeds budgets.
 - Reusing an old reply after the state changes produces stale advice.
 
+## Research Extension: context engineering as a system
+
+> Paper: **A Survey of Context Engineering for Large Language Models** ([arXiv:2507.13334](https://arxiv.org/abs/2507.13334)).
+
+**Key finding**: context is a system of instructions, knowledge, tools, memory, and state; the survey categorizes retrieval, compression, orchestration, and failure modes.
+
+**Relation to this chapter**: the budget funnel (logs → facts → compact → prompt) is one instance of context engineering; the survey provides a broader taxonomy.
+
+**Open question**: measure context quality by relevance, coverage, conflict rate, and staleness, not only token count.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you avoid context corruption when the window is limited?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [Alibaba Cloud 65 questions](https://developer.aliyun.com/article/1739618).
+
+**Question**: Adding more history makes results worse. Why, and how do you design context?
+
+**Answer skeleton**
+1. **Conclusion**: more context is not better. Irrelevant text dilutes attention, and models suffer from lost-in-the-middle. Select evidence for the current task instead of only truncating length.
+2. **Mechanism**: use the chapter figure: raw logs → field trimming → `compact` → prompt; the 7,800/8,000 budget is a hard boundary.
+3. **Project**: `cloud-agent` sends only `current_match_state`, `equipment_decision`, `client_context`, and `facts`; `compact` keeps the last six events, three triggering observations, and at most five enemies. Offers and owned augments are separate; unknown is explicit.
+4. **Trade-offs**: aggressive trimming saves tokens but may drop key evidence; the stage task decides what must stay. After context changes, run a validity check instead of reusing old advice.
+
+**Follow-up**: How do you measure context quality?  
+**Answer**: Task accuracy, evidence hit rate, overflow-rejection rate, p95 latency, and cost; prompt length alone is not a quality metric.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Context engineering is about relevance, structure and verifiability, not simply a longer prompt.

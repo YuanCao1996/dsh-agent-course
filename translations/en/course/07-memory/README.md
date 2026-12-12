@@ -64,6 +64,35 @@ Jinbao's `game-memory.js` is centered on match snapshots and event windows. A st
 - Storing player names, chat or account data without minimization creates privacy risk.
 - A write-only memory store with no retrieval path is not useful.
 
+## Research Extension: A-MEM and evolving memory
+
+> Paper: **A-MEM: Agentic Memory for LLM Agents** (NeurIPS 2025, [arXiv:2502.12110](https://arxiv.org/abs/2502.12110)).
+
+**Key finding**: inspired by Zettelkasten, new memories become structured notes with context, keywords, and tags; links to historical notes and memory evolution update old representations.
+
+**Relation to this chapter**: the chapter's memory layers are engineering snapshots; A-MEM adds a network view, especially linking and evolution.
+
+**Open question**: detect, roll back, and isolate contaminated memories; study memory conflict resolution at scale.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you design Agent memory and prevent long-term contamination?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [Alibaba Cloud 65 questions](https://developer.aliyun.com/article/1739618).
+
+**Question**: What belongs in working, short-term, and long-term memory? How do you resolve conflicts and expiry?
+
+**Answer skeleton**
+1. **Conclusion**: layer by lifecycle: working memory for the current step, short-term for the session, long-term for cross-session preferences/experience. Current external facts win over old memory.
+2. **Mechanism**: use the chapter figure: logs → match snapshot → turn context → cross-match preferences; read by `matchId`/TTL and isolate privacy.
+3. **Project**: `game-memory` stores snapshots, events, item/augment changes, and broadcast history; `currentFacts` supplies current-match facts to the cloud Agent; cross-match preferences are hints, never “owned” in this match.
+4. **Trade-offs**: write only confirmed/tool-verified facts; read with user/match hard filters; resolve conflicts with timestamps, confidence, and explicit confirmation, not blind overwrite.
+
+**Follow-up**: Is more memory better?  
+**Answer**: No. Redundancy increases retrieval latency and distracts the model. Deduplicate, summarize, expire, and keep provenance.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Useful memory is retrievable, expirable and isolated by match and player.

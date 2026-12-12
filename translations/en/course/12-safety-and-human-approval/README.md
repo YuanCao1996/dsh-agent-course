@@ -69,6 +69,35 @@ This reinforces the point: stronger capability requires stronger execution bound
 - Having no emergency stop when the agent loops.
 - Logging only successful actions, making incidents hard to reconstruct.
 
+## Research Extension: AgentDojo and prompt injection through tools
+
+> Paper: **AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents** (NeurIPS 2024, [arXiv:2406.13352](https://arxiv.org/abs/2406.13352)).
+
+**Key finding**: 97 realistic tasks and 629 security cases show how untrusted tool outputs can hijack an Agent; existing attacks and defenses are both incomplete.
+
+**Relation to this chapter**: tool boundaries and human approval are one defense layer; AgentDojo shows why data and instructions must be separated and tool outputs treated as untrusted.
+
+**Open question**: migrate injection cases to OCR, web retrieval, and local files to build a game-agent security benchmark.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you prevent tool abuse, data leaks, and prompt injection?
+
+> Source: [tool-calling interview guide](https://github.com/bcefghj/ai-agent-interview-guide), [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md).
+
+**Question**: A user tricks the model into reading another user's data or calling a dangerous tool. What stops it?
+
+**Answer skeleton**
+1. **Conclusion**: the model never holds identity or secrets. The server checks the session user/tenant, tools follow least privilege, sensitive actions require human approval, and every call is auditable.
+2. **Mechanism**: use the chapter figure: the model proposes a structured tool call; schema, permissions/approval, and the host execute it. Free coordinates, shell, arbitrary URLs, and unapproved writes are outside the action space.
+3. **Project**: Jinbao is advice-only, with no real-client keyboard/mouse automation; fixture operations are local; the release excludes simulation/automation tools; users can disable broadcast/speech/overlay.
+4. **Trade-offs**: safety adds friction and latency, but high-risk actions cannot rely on “the model is smart.” Treat prompt injection as untrusted input and sanitize tool outputs.
+
+**Follow-up**: Is local execution safe?  
+**Answer**: No. Custom games still run on a server; credentials, chat, and player names can leak. Local reduces operational risk, not data or compliance risk.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Safety is least privilege, human confirmation, auditability and an emergency stop.

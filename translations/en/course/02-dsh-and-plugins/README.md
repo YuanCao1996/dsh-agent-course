@@ -57,6 +57,35 @@ Do not use Jinbao as an example of a DSH plugin. Use the dedicated plugin reposi
 - Checking only that installation succeeded, not that the plugin row is enabled and loaded in a new session.
 - Assuming slot names and optional fields are stable across DSH versions.
 
+## Research Extension: SWE-agent and the agent-computer interface
+
+> Paper: **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering** (NeurIPS 2024, [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)).
+
+**Key finding**: the Agent-Computer Interface (ACI) — command design, feedback format, error messages — strongly affects performance; the paper reports 12.5% pass@1 on SWE-bench.
+
+**Relation to this chapter**: DSH's Host/Client model, plugin rows, diagnostics, and slots are an ACI. The five gates are an observability checklist for that interface.
+
+**Open question**: design an ACI for game agents where screenshots, state, and tool errors become actionable feedback.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: What does “Agent = Model + Harness” mean, and how do DSH Host/Client reflect it?
+
+> Source: [Harness interview questions](https://leetcode.cn/discuss/post/4020674/harnessmian-shi-zhen-ti-jie-xi-by-chow-2-ck1b/), [DSH source audit](../../appendices/dsh-source-audit.md).
+
+**Question**: The model sets the capability ceiling. What does the Harness decide?
+
+**Answer skeleton**
+1. **Conclusion**: the Harness is the execution and governance layer around the model: sessions, tools, context, lifecycle, permissions, and observability. The model decides what is possible; the Harness decides what is engineering-safe.
+2. **Mechanism**: use the chapter figure. Host owns models/tools/sessions; Client owns slots/components/UI. Profile contains Bundle; Bundle uses Patch to insert plugins.
+3. **Project**: Jinbao is not a DSH plugin bundle; it depends on DSH runtime packages and assembles collector, Agent, overlay, and server in its own process. A plugin boundary should expose data/tools/commands/panels, not game capture, release, or real-client control.
+4. **Trade-offs**: Host-only plugins may omit Client; Client may only render UI. Lifecycle, config validation, and cleanup are Harness responsibilities.
+
+**Follow-up**: How do you verify a plugin is active?  
+**Answer**: Not by install logs: check the plugin row, a new session, Host/Client diagnostics, and actual capability. Chapter 03 gives the checklist.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 DSH is a host/plugin runtime; Jinbao is a desktop agent application. Keep the two architectures separate.

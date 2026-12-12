@@ -63,6 +63,35 @@ A future split could be observer, coach, fixture-only executor and offline revie
 - Agents trigger each other without a stop condition.
 - Adding agents to a simple task makes it slower.
 
+## Research Extension: MAST and multi-agent failure taxonomy
+
+> Paper: **Why Do Multi-Agent LLM Systems Fail?** (NeurIPS 2025 D&B, [arXiv:2503.13657](https://arxiv.org/abs/2503.13657)).
+
+**Key finding**: 1,600+ annotated traces lead to 14 failure modes in 3 categories (system design, inter-agent misalignment, task verification); failure rates range from 41% to 86.7%, and many failures need structural redesign.
+
+**Relation to this chapter**: the chapter asks when to use master-worker, pipeline, debate, or team; MAST explains why multi-agent systems often underperform.
+
+**Open question**: turn MAST into a runtime failure detector; compare adding a Reviewer with changing the communication protocol.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: How do you design communication, failures, and token budgets in a multi-agent system?
+
+> Source: [ByteDance Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md), [ByteDance Fanqie Agent interview](https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/bytedance_fanqie_agent_intern_interview.md).
+
+**Question**: A main agent delegates to sub-agents. How do you avoid timeouts, duplication, and token blowups?
+
+**Answer skeleton**
+1. **Conclusion**: the main agent orchestrates and verifies; sub-agents receive minimal task packets. Use messages/events for decoupling, plus timeout, retry, degradation, and result validation.
+2. **Mechanism**: use the chapter figure: master-worker, pipeline, debate, and team topologies. Prove a single-agent bottleneck before splitting.
+3. **Project**: Jinbao is “one main Agent + specialized tasks” (cloud/local/audience/coach scheduler), not a full team. Shared state needs versioning so agents do not overwrite each other.
+4. **Trade-offs**: isolation and parallelism are the gains; communication, inconsistent context, and linear token cost are the price. Cap recursion depth and set a global budget.
+
+**Follow-up**: Do Planner/Worker/Reviewer need the same tools?  
+**Answer**: No. Planner sees planning inputs, Worker gets the minimum tools, Reviewer is read-only plus tests; enforce permissions at the tool gateway, not only in the prompt.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Multi-agent systems are for responsibility isolation and parallelism, not for agent count.

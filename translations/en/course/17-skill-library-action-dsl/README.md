@@ -76,6 +76,35 @@ Jinbao currently gives advice only. If the Action DSL expands inside a fixture, 
 - Only actions are logged, not execution results.
 - Testing against a real client instead of fixture crosses the safety boundary.
 
+## Research Extension: Voyager and reusable skills
+
+> Paper: **Voyager: An Open-Ended Embodied Agent with Large Language Models** (TMLR 2024, [arXiv:2305.16291](https://arxiv.org/abs/2305.16291)).
+
+**Key finding**: automatic curriculum, a skill library, and iterative prompting enable open-ended exploration in Minecraft; skills are executable code and can be composed.
+
+**Relation to this chapter**: the Action DSL is a constrained skill library; Voyager shows how reuse and curriculum support long-horizon tasks.
+
+**Open question**: validate skill validity — detect stale or failing skills after environment changes and regenerate them.
+
+> Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+## Interview Question: Why not let the model output raw mouse coordinates? How do you constrain the action space?
+
+> Source: [tool-calling interview guide](https://github.com/bcefghj/ai-agent-interview-guide), [Alibaba Cloud 65 questions](https://developer.aliyun.com/article/1739618).
+
+**Question**: Letting the model “click here” looks flexible. Why do production systems reject it?
+
+**Answer skeleton**
+1. **Conclusion**: raw coordinates are unverifiable, unauditable, and easy to misuse. Use a structured Action DSL and validate whitelist, range, state, and rate before execution.
+2. **Mechanism**: use the chapter figure: free coordinates vs structured actions; skill name + parameters + preconditions pass validation before entering the fixture.
+3. **Project**: Jinbao only advises and does not act on the real client. If extended, actions must stay in the fixture and include schema, whitelist, range/state checks, failure records, and human approval.
+4. **Trade-offs**: a DSL shrinks the action space and loses expressiveness; skill composition restores some but needs orchestration, rollback, and auditing. Lumine 2's fixed 200 ms action windows show why constrained, checkable actions fit real-time games.
+
+**Follow-up**: What if an action fails?  
+**Answer**: Record the cause and context; apply idempotent retry/rollback. High-risk actions need dry-run or human confirmation, never silent retry.
+
+> Full index: [Interview questions](../../appendices/interview-questions.md).
+
 ## Summary
 
 Action DSL reduces the action space and makes actions verifiable and auditable.
