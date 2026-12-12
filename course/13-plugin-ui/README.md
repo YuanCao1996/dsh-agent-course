@@ -4,7 +4,9 @@
 
 - DSH Client 插件如何注册 UI？
 - Slot / 组件 / 生命周期是什么关系？
+- Host 与 Client 之间如何传数据？
 - 为什么“插件安装成功”不等于“UI 显示”？
+- 热更新后重复注册/泄漏怎么处理？
 
 ## 概念与问题
 
@@ -26,6 +28,71 @@ flowchart TB
 ![插件 UI：五道门都过了才算显示](../../assets/media/diagrams/chapters/13-plugin-ui.gif)
 
 *图：安装、启用、Client 加载、slot 注册、渲染五道门；任何一道失败都可能表现为“页面没变化”。*
+
+### 一条 UI 插件渲染 trace
+
+| 阶段 | 发生什么 | 检查 |
+|---|---|---|
+| 1. 包声明 | `dsh.client` 声明 platform/inject/external | manifest 是否有效 |
+| 2. Client 加载 | 浏览器请求模块，`__ModuleLoader__` 执行 factory | 200、无语法错误 |
+| 3. slot 注册 | 用 name/kind/scope 注册组件 | 与宿主 slot 契约匹配 |
+| 4. React 渲染 | 组件 mount，读取 props/context | 是否有运行时异常 |
+| 5. 数据流 | 通过宿主服务/API 取数据 | 不直接读宿主内部状态 |
+| 6. 更新/卸载 | 热更新或会话结束触发 cleanup | 不重复注册、不泄漏监听器 |
+
+### slot 契约
+
+注册前要确认：
+
+- **name**：完整 slot 名，不能猜；
+- **kind**：list / single / …；
+- **scope**：session / global；
+- **props/context**：组件能拿到什么；
+- **排序/优先级**：多个插件如何共存；
+- **权限**：哪些用户/会话可见。
+
+`conversation.composer.dock` 是 `conversation.composer.bar` 的子 slot，kind=list、scope=session；这是源码确认过的例子，但注册 API 的完整约束仍要以实际版本为准。
+
+### Host ↔ Client 数据流
+
+```mermaid
+flowchart LR
+  H[Host service/tool] --> A[Client API / event]
+  A --> C[React component]
+  C --> U[User interaction]
+  U --> A
+  A --> H
+```
+
+UI 不应该直接读 Host 内部文件/内存；通过明确的服务、事件或 API 取数据，并处理加载/错误/空状态。
+
+### 生命周期与清理
+
+- mount 时注册监听器/定时器；
+- update 时避免重复注册；
+- unmount/热更新时清理监听器、定时器、订阅；
+- 组件卸载后不要再 setState；
+- 失败时显示错误态，不要静默空白。
+
+### 失败模式
+
+| 失败模式 | 现象 | 处理 |
+|---|---|---|
+| Client 模块 404/语法错 | 页面无变化，控制台报错 | 查 Network/Console |
+| slot 名/kind/scope 不匹配 | 注册成功但不渲染 | 对照宿主 slot 源码 |
+| 缺 provider/context | 组件抛异常 | 检查挂载位置 |
+| 数据接口失败 | 空白/旧数据 | 加载/错误/空态 |
+| 重复注册 | 组件出现两次/内存增长 | cleanup + 幂等注册 |
+| 热更新残留 | 旧组件仍响应 | 卸载旧实例、清理订阅 |
+
+### UI 指标
+
+- Client 模块加载成功率；
+- slot 注册成功率；
+- mount 成功/渲染耗时；
+- 前端错误率（console error）；
+- 重复注册/泄漏次数；
+- 用户交互成功率。
 
 ## 参考文献
 
@@ -116,6 +183,9 @@ flowchart LR
 
 **面试官追问**：`conversation.composer.dock` 是什么？  
 **答**：源码确认它是 `conversation.composer.bar` 的子 slot，kind=list、scope=session；注册 API 的完整约束仍需以实际版本为准。
+
+**追问 2：热更新后组件重复出现，怎么排查？**  
+**答**：先看是否重复注册同一个 slot（注册要幂等），再查旧组件是否卸载、监听器/定时器是否清理；如果是模块缓存导致的旧 factory，强制刷新/新会话验证，并把 cleanup 写进组件生命周期。
 
 > 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
 

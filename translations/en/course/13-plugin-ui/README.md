@@ -4,7 +4,9 @@
 
 - How does a DSH client plugin register UI?
 - How do slots, components and lifecycle relate?
+- How does data flow between Host and Client?
 - Why is installation success not UI success?
+- How do you handle duplicate registration or leaks after hot reload?
 
 ## Core concepts
 
@@ -26,6 +28,46 @@ flowchart TB
 ![Plugin UI gates](../../../../assets/media/diagrams/chapters-en/13-plugin-ui.gif)
 
 *Figure: Five gates: install, enable, Client load, slot registration and render. Any failure can look like 'nothing changed'.*
+
+### A UI render trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Manifest | `dsh.client` declares platform/inject/external | Valid manifest |
+| 2. Client load | Browser requests module and runs the factory | 200, no syntax error |
+| 3. Slot register | Register component with name/kind/scope | Matches host contract |
+| 4. React render | Component mounts and reads props/context | No runtime exception |
+| 5. Data flow | Fetch via host service/API | No direct host internals |
+| 6. Update/unmount | Hot reload or session end triggers cleanup | No duplicate registration/leaks |
+
+### Slot contract
+
+Confirm **name**, **kind** (list/single), **scope** (session/global), props/context, ordering/priority and visibility before registering. `conversation.composer.dock` is a child slot of `conversation.composer.bar`, kind=list, scope=session — confirmed in source — but the full registration API depends on the installed version.
+
+### Host ↔ Client data flow
+
+```mermaid
+flowchart LR
+  H[Host service/tool] --> A[Client API / event]
+  A --> C[React component]
+  C --> U[User interaction]
+  U --> A
+  A --> H
+```
+
+The UI should not read host files/memory directly. Use explicit services/events/APIs and handle loading, error and empty states.
+
+### Lifecycle and cleanup
+
+Register listeners/timers on mount; avoid duplicate registration on update; clean up listeners, timers and subscriptions on unmount/hot reload; never call setState after unmount; show an error state instead of a silent blank.
+
+### Failure modes
+
+Client module 404/syntax error, slot name/kind/scope mismatch, missing provider/context, failed data API, duplicate registration, stale hot-reload instances. Check Network/Console, the host slot source, mount position, load/error/empty states, cleanup and a fresh session.
+
+### UI metrics
+
+Client-load success, slot-registration success, mount success/render time, console error rate, duplicate-registration/leak count, and user interaction success.
 
 ## References
 
@@ -81,6 +123,9 @@ For a DSH plugin UI, follow the DSH client template instead of copying the Jinba
 
 **Follow-up**: What is `conversation.composer.dock`?  
 **Answer**: Source confirms it is a child slot of `conversation.composer.bar`, kind=list, scope=session; the full registration API still depends on the installed version.
+
+**Follow-up 2: Why does a component appear twice after hot reload?**  
+**Answer**: Check duplicate slot registration (make registration idempotent), whether the old component unmounted, and whether listeners/timers were cleaned. A stale factory from module caching needs a hard refresh/new session; put cleanup in the component lifecycle.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
