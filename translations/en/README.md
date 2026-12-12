@@ -53,6 +53,14 @@ This is the English edition of the Chinese course. It is a **reading course**:
 - [Interview questions](appendices/interview-questions.md)
 - [Research frontier](appendices/research-frontier.md)
 
+## Indexing and citation
+
+- [Sitemap](https://yuancao1996.github.io/dsh-agent-course/sitemap.xml)
+- [robots.txt](https://yuancao1996.github.io/dsh-agent-course/robots.txt)
+- [llms.txt](https://yuancao1996.github.io/dsh-agent-course/llms.txt): course index for AI agents
+- [llms-full.txt](https://yuancao1996.github.io/dsh-agent-course/llms-full.txt): machine-readable chapter list
+- [CITATION.cff](https://github.com/YuanCao1996/dsh-agent-course/blob/main/CITATION.cff)
+
 ## If this course helps you
 
 If it saves you one pitfall, please consider starring the repository. Issues with chapter requests are welcome.

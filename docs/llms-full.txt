@@ -1,0 +1,44 @@
+# DSH Agent Course — full inventory
+
+Canonical: https://yuancao1996.github.io/dsh-agent-course/
+Language: zh-CN, en
+
+## Chinese chapters
+- 00 课程地图与源码阅读方法: https://yuancao1996.github.io/dsh-agent-course/chapters/00-course-map.html
+- 01 Agent 是什么: https://yuancao1996.github.io/dsh-agent-course/chapters/01-what-is-agent.html
+- 02 DSH 与插件模型: https://yuancao1996.github.io/dsh-agent-course/chapters/02-dsh-and-plugins.html
+- 03 第一个 DSH 插件: https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html
+- 04 工具调用与 ReAct: https://yuancao1996.github.io/dsh-agent-course/chapters/04-tool-use-and-react.html
+- 05 游戏 Agent fixture: https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html
+- 06 上下文工程: https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html
+- 07 记忆: https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html
+- 08 规划与任务分解: https://yuancao1996.github.io/dsh-agent-course/chapters/08-planning.html
+- 09 多 Agent 协作: https://yuancao1996.github.io/dsh-agent-course/chapters/09-multi-agent.html
+- 10 RAG 与知识库: https://yuancao1996.github.io/dsh-agent-course/chapters/10-rag-and-knowledge.html
+- 11 评测、回归与可观测性: https://yuancao1996.github.io/dsh-agent-course/chapters/11-evaluation-observability.html
+- 12 安全与人工审批: https://yuancao1996.github.io/dsh-agent-course/chapters/12-safety-and-human-approval.html
+- 13 插件 UI: https://yuancao1996.github.io/dsh-agent-course/chapters/13-plugin-ui.html
+- 14 插件配置与生命周期: https://yuancao1996.github.io/dsh-agent-course/chapters/14-plugin-config-lifecycle.html
+- 15 插件测试与发布: https://yuancao1996.github.io/dsh-agent-course/chapters/15-plugin-testing-release.html
+- 16 游戏状态与 OCR: https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html
+- 17 技能库与 Action DSL: https://yuancao1996.github.io/dsh-agent-course/chapters/17-skill-library-action-dsl.html
+- 18 离线回放与评测: https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html
+- 19 Capstone：从建议到安全操作: https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html
+- 20 Agent 设计模式: https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html
+- 21 MCP 与工具协议: https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html
+
+## Key pages
+- https://yuancao1996.github.io/dsh-agent-course/interview-questions.html
+- https://yuancao1996.github.io/dsh-agent-course/research-frontier.html
+- https://yuancao1996.github.io/dsh-agent-course/course.html
+- https://yuancao1996.github.io/dsh-agent-course/learning-paths.html
+- https://yuancao1996.github.io/dsh-agent-course/glossary.html
+
+## English edition
+- https://yuancao1996.github.io/dsh-agent-course/en/
+- https://yuancao1996.github.io/dsh-agent-course/en/interview-questions.html
+- https://yuancao1996.github.io/dsh-agent-course/en/research-frontier.html
+
+## Citation
+- CITATION.cff: https://github.com/YuanCao1996/dsh-agent-course/blob/main/CITATION.cff
+- Repository: https://github.com/YuanCao1996/dsh-agent-course

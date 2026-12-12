@@ -28,6 +28,8 @@ jobs:
         run: python scripts/build-pages.py
       - name: Build English pages
         run: python scripts/build-pages-en.py
+      - name: Build discovery files
+        run: python scripts/build-discovery.py
       - name: Check local links
         run: node scripts/check-links.mjs
       - uses: actions/configure-pages@v5

@@ -10,6 +10,7 @@
 - 新增面试题专题：22 章每章一道题、答题骨架、项目例证与追问，并附来源索引与答题框架图
 - 新增科研前沿专题：22 章各配一篇近年论文，含核心发现、与项目关系、研究切入点；精选 6 篇重绘示意图
 - 英文版 22 章同步面试题与科研延伸，并新增英文索引页与 6 张英文重绘论文图
+- 发现性优化：新增 sitemap.xml、robots.txt、llms.txt/llms-full.txt、canonical/Open Graph/hreflang/JSON-LD
 - 页面性能：章节动图在 Pages 改用 MP4 循环（约为 GIF 的 1/7），图片懒加载；Mermaid 预渲染为静态 SVG，不再加载 Mermaid CDN
 
 ## 2026-12-04

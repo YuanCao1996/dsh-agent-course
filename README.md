@@ -106,6 +106,14 @@
 - [v1.0.0 Release](https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0)
 - [在线课程](https://yuancao1996.github.io/dsh-agent-course/)
 
+## 索引、引用与机器可读入口
+
+- [sitemap.xml](https://yuancao1996.github.io/dsh-agent-course/sitemap.xml)：全部中英文页面
+- [robots.txt](https://yuancao1996.github.io/dsh-agent-course/robots.txt)：允许搜索引擎与 AI 爬虫
+- [llms.txt](https://yuancao1996.github.io/dsh-agent-course/llms.txt)：给 AI Agent 的课程索引
+- [llms-full.txt](https://yuancao1996.github.io/dsh-agent-course/llms-full.txt)：章节机器清单
+- [CITATION.cff](https://github.com/YuanCao1996/dsh-agent-course/blob/main/CITATION.cff)：论文/教学引用信息
+
 ## 贡献与许可
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。MIT License。

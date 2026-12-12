@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-import os, re, shutil, html, json, hashlib
+import os, re, shutil, html, json, hashlib, datetime
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 ASSETS = os.path.join(DOCS, "assets")
+SITE = "https://yuancao1996.github.io/dsh-agent-course/"
+TODAY = datetime.date.today().isoformat()
 MERMAID_DIR = os.path.join(ROOT, "assets", "mermaid")
 MERMAID_MANIFEST = {}
 try:
@@ -176,7 +178,40 @@ def sidebar(prefix, active=None):
     out.append('<div class="sidebar-foot">阅读型课程<br>不提供可运行示例</div></aside>')
     return "".join(out)
 
+def derive_description(content, title):
+    text = re.sub(r"<[^>]+>", " ", content)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if text.startswith(title):
+        text = text[len(title):].strip()
+    return (text or title)[:160].rstrip()
+
 def page_html(title, content, prefix, active=None, description="DSH Agent Course"):
+    path = "" if active in (None, "index.html") else active
+    canonical = SITE + path
+    is_article = bool(active and active.startswith("chapters/"))
+    if is_article:
+        alt_en = SITE + "en/" + os.path.basename(active)
+    else:
+        alt_en = SITE + "en/" + ("" if not active or active == "index.html" else active)
+    alt_zh = canonical
+    ogtype = "article" if is_article else "website"
+    desc = description if description and description != "DSH Agent Course" else derive_description(content, title)
+    desc = html.escape(desc)
+    image = SITE + "assets/social-preview.png"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Course" if active in (None, "index.html") else "TechArticle",
+        "name" if active in (None, "index.html") else "headline": ("DSH Agent Course" if active in (None, "index.html") else title),
+        "description": html.unescape(desc),
+        "url": canonical,
+        "inLanguage": "zh-CN",
+        "dateModified": TODAY,
+        "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": SITE},
+        "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"},
+        "sameAs": "https://github.com/YuanCao1996/dsh-agent-course",
+    }
+    schema_json = json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")
     mermaid_script = '<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>' if 'class="mermaid"' in content else ''
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -184,7 +219,23 @@ def page_html(title, content, prefix, active=None, description="DSH Agent Course
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · DSH Agent Course</title>
-<meta name="description" content="{html.escape(description)}">
+<meta name="description" content="{desc}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
+<link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="x-default" href="{alt_zh}">
+<meta property="og:site_name" content="DSH Agent Course">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:title" content="{html.escape(title)} · DSH Agent Course">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)} · DSH Agent Course">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{image}">
+<script type="application/ld+json">{schema_json}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body data-root="{prefix}">

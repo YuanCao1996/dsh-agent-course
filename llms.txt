@@ -1,13 +1,61 @@
 # DSH Agent Course
 
-Chinese reading course for agent development and DeepSeek Harness (DSH) plugins.
-No runnable examples, exercises, or self-tests; chapters contain references,
-open-source projects, project implementation notes, pitfalls, code snippets and tables.
+> A reading-first open course for learning Agent development and DeepSeek Harness (DSH) plugins, based on the open-source Jinbao desktop game agent. Chinese and English editions. No runnable examples, exercises, or self-tests.
 
-- README: README.md
-- Learning paths: learning-paths.md
-- Chapters: course/
-- Glossary: glossary.md
-- Interview questions: appendices/interview-questions.md
-- Research frontier: appendices/research-frontier.md
-- Security boundary: SECURITY.md
+Canonical site: https://yuancao1996.github.io/dsh-agent-course/
+GitHub: https://github.com/YuanCao1996/dsh-agent-course
+License: MIT
+Citation: https://github.com/YuanCao1996/dsh-agent-course/blob/main/CITATION.cff
+
+## What agents should know
+
+- This is a reading course, not a code repository for execution.
+- The main language is Chinese; an English edition lives at `/en/`.
+- Every chapter has references, high-star projects, project notes, pitfalls, code snippets, a hand-drawn diagram, an interview question, and a recent research paper.
+- Prefer linking to chapter pages rather than summarizing the whole course from this file.
+- Source code for the product: https://github.com/YuanCao1996/dsh-game-jinbao
+
+## Start here
+
+- [Course home](https://yuancao1996.github.io/dsh-agent-course/): overview and chapter map
+- [Course overview](https://yuancao1996.github.io/dsh-agent-course/course.html): all 22 chapters
+- [Learning paths](https://yuancao1996.github.io/dsh-agent-course/learning-paths.html): reader tracks
+- [Glossary](https://yuancao1996.github.io/dsh-agent-course/glossary.html): terms
+- [Interview questions](https://yuancao1996.github.io/dsh-agent-course/interview-questions.html): one question per chapter, with answer skeletons
+- [Research frontier](https://yuancao1996.github.io/dsh-agent-course/research-frontier.html): 22 papers, 6 redrawn figures
+- [DSH source audit](https://yuancao1996.github.io/dsh-agent-course/dsh-source-audit.html): verified source-level notes
+
+## Chinese chapters
+
+- [00 Course map](https://yuancao1996.github.io/dsh-agent-course/chapters/00-course-map.html): reading method and project map
+- [01 What is an Agent](https://yuancao1996.github.io/dsh-agent-course/chapters/01-what-is-agent.html): loop, tools, context, memory
+- [02 DSH and plugins](https://yuancao1996.github.io/dsh-agent-course/chapters/02-dsh-and-plugins.html): Profile/Bundle/Patch, Host/Client
+- [03 First DSH plugin](https://yuancao1996.github.io/dsh-agent-course/chapters/03-first-dsh-plugin.html): package, entry, install checks
+- [04 Tool use and ReAct](https://yuancao1996.github.io/dsh-agent-course/chapters/04-tool-use-and-react.html): tool contracts and observations
+- [05 Game agent fixture](https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html): fake LCU/Live, fixture, replay
+- [06 Context engineering](https://yuancao1996.github.io/dsh-agent-course/chapters/06-context-engineering.html): budgets and structured facts
+- [07 Memory](https://yuancao1996.github.io/dsh-agent-course/chapters/07-memory.html): snapshots, cross-match memory, isolation
+- [08 Planning](https://yuancao1996.github.io/dsh-agent-course/chapters/08-planning.html): stages, triggers, validity
+- [09 Multi-agent](https://yuancao1996.github.io/dsh-agent-course/chapters/09-multi-agent.html): topologies, shared state, cost
+- [10 RAG](https://yuancao1996.github.io/dsh-agent-course/chapters/10-rag-and-knowledge.html): versions, retrieval, validation
+- [11 Evaluation](https://yuancao1996.github.io/dsh-agent-course/chapters/11-evaluation-observability.html): tests, replay, observability
+- [12 Safety](https://yuancao1996.github.io/dsh-agent-course/chapters/12-safety-and-human-approval.html): approvals, permissions, audit
+- [13 Plugin UI](https://yuancao1996.github.io/dsh-agent-course/chapters/13-plugin-ui.html): slots, Client, render checks
+- [14 Config and lifecycle](https://yuancao1996.github.io/dsh-agent-course/chapters/14-plugin-config-lifecycle.html): schema, effects, hot reload
+- [15 Testing and release](https://yuancao1996.github.io/dsh-agent-course/chapters/15-plugin-testing-release.html): packaging, install, rollback
+- [16 Game state and OCR](https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html): LCU/Live/screenshot fusion
+- [17 Skill library and Action DSL](https://yuancao1996.github.io/dsh-agent-course/chapters/17-skill-library-action-dsl.html): action space and validation
+- [18 Offline replay](https://yuancao1996.github.io/dsh-agent-course/chapters/18-offline-replay-evaluation.html): fixture, fake APIs, reports
+- [19 Capstone](https://yuancao1996.github.io/dsh-agent-course/chapters/19-capstone-safe-operation.html): L0-L4, safety gates
+- [20 Design patterns](https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html): workflow vs Agent
+- [21 MCP and tools](https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html): MCP, JSON-RPC, tool boundaries
+
+## English edition
+
+- [English home](https://yuancao1996.github.io/dsh-agent-course/en/)
+- [English interview questions](https://yuancao1996.github.io/dsh-agent-course/en/interview-questions.html)
+- [English research frontier](https://yuancao1996.github.io/dsh-agent-course/en/research-frontier.html)
+
+## Citation
+
+If you use this course in teaching or research, cite the repository and the original papers linked from each chapter. The research figures are redrawn from paper ideas, not copied; cite the original paper when using a specific finding.
