@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>16 Game State and OCR · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers Where does game-agent data come from? What do LCU, Live Client API and screenshots/OCR each provide? Why must OCR output be validated">
+<meta name="description" content="What this chapter answers Where does game-agent data come from, and which source is authoritative? What do LCU, Live Client API and screenshots/OCR each provide">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/16-game-state-and-ocr.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/16-game-state-and-ocr.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="16 Game State and OCR · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers Where does game-agent data come from? What do LCU, Live Client API and screenshots/OCR each provide? Why must OCR output be validated">
+<meta property="og:description" content="What this chapter answers Where does game-agent data come from, and which source is authoritative? What do LCU, Live Client API and screenshots/OCR each provide">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/16-game-state-and-ocr.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="16 Game State and OCR · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers Where does game-agent data come from? What do LCU, Live Client API and screenshots/OCR each provide? Why must OCR output be validated">
+<meta name="twitter:description" content="What this chapter answers Where does game-agent data come from, and which source is authoritative? What do LCU, Live Client API and screenshots/OCR each provide">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "16 Game State and OCR", "description": "What this chapter answers Where does game-agent data come from? What do LCU, Live Client API and screenshots/OCR each provide? Why must OCR output be validated", "url": "https://yuancao1996.github.io/dsh-agent-course/en/16-game-state-and-ocr.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "16 Game State and OCR", "description": "What this chapter answers Where does game-agent data come from, and which source is authoritative? What do LCU, Live Client API and screenshots/OCR each provide", "url": "https://yuancao1996.github.io/dsh-agent-course/en/16-game-state-and-ocr.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -36,8 +36,10 @@
 <h1 id="16-game-state-and-ocr">16 Game State and OCR</h1>
 <h2 id="what-this-chapter-answers">What this chapter answers</h2>
 <ul>
-<li>Where does game-agent data come from?</li>
+<li>Where does game-agent data come from, and which source is authoritative?</li>
 <li>What do LCU, Live Client API and screenshots/OCR each provide?</li>
+<li>What is the full OCR pipeline, and how is it validated?</li>
+<li>Which source wins when they conflict?</li>
 <li>Why must OCR output be validated before it is treated as fact?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
@@ -70,6 +72,103 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/16-game-state-and-ocr-poster.jpg" aria-label="Game state and OCR"><source src="../assets/media/diagrams/chapters-en/16-game-state-and-ocr.mp4" type="video/mp4"><img alt="Game state and OCR" src="../assets/media/diagrams/chapters-en/16-game-state-and-ocr.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: LCU, Live and OCR converge into candidates; only confirmation writes owned state, and unknown stays unknown.</em></p>
+<h3 id="a-state-fusion-trace">A state-fusion trace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Capture</td>
+<td>LCU phase, Live <code>allgamedata</code>, screenshot</td>
+<td>Same match and current frame?</td>
+</tr>
+<tr>
+<td>2. Structure</td>
+<td>Parse fields, normalize names</td>
+<td>Missing fields → explicit unknown</td>
+</tr>
+<tr>
+<td>3. OCR</td>
+<td>Detect slots/text and recognize</td>
+<td>Confidence available?</td>
+</tr>
+<tr>
+<td>4. Candidate</td>
+<td>OCR writes <code>offered</code>, not <code>owned</code></td>
+<td>Multiple reads agree?</td>
+</tr>
+<tr>
+<td>5. Cross-check</td>
+<td>LCU/Live/player confirmation</td>
+<td>How is conflict resolved?</td>
+</tr>
+<tr>
+<td>6. State write</td>
+<td>Source, time, confidence, matchId</td>
+<td>Stale match rejected</td>
+</tr>
+<tr>
+<td>7. Agent</td>
+<td>Trim into facts</td>
+<td>Evidence chain traceable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="state-fields-and-sources">State fields and sources</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Source</th>
+<th>Authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase/session</td>
+<td>LCU</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Champion/items/health</td>
+<td>Live API</td>
+<td>High when present</td>
+</tr>
+<tr>
+<td>Enemy roster</td>
+<td>Live <code>allPlayers</code></td>
+<td>Medium (may omit enemies)</td>
+</tr>
+<tr>
+<td>Augment offer/owned</td>
+<td>Screenshot + OCR + confirmation</td>
+<td>Medium → high with confirmation</td>
+</tr>
+<tr>
+<td>Preferences</td>
+<td>Memory/settings</td>
+<td>Medium (hint only)</td>
+</tr>
+</tbody>
+</table>
+<p>Attach <code>source</code>, <code>updated_at</code> and <code>confidence</code>; never present a source-less field as fact.</p>
+<h3 id="ocr-pipeline">OCR pipeline</h3>
+<pre><code class="language-text">find window → foreground/size check → capture/PrintWindow → preprocess
+→ slot/text detection → recognize → normalize → vote
+→ candidate/confirmation → write state
+</code></pre>
+<p>Any step can fail; degrade or mark unknown rather than returning a plausible wrong value.</p>
+<h3 id="ocr-validation-matrix">OCR validation matrix</h3>
+<p>Foreground/lost focus, resolution/DPI, animation/hover, lookalike/partial characters, confidence thresholds, and source conflicts. Use stable frames, slot constraints, dictionaries, multi-read agreement, <code>unknown</code> on conflict, and authority-based conflict resolution.</p>
+<h3 id="failure-modes-and-metrics">Failure modes and metrics</h3>
+<p>Wrong window, resolution shift, <code>allPlayers</code> missing enemies, labels read as names, animation interference, stale frames. Track OCR accuracy/unknown rate, recognition latency, state freshness, capture fallback rate, conflict rate and wrong-write rate.</p>
+<h3 id="when-not-to-use-ocr">When not to use OCR</h3>
+<p>Prefer structured APIs when available; use OCR to fill gaps (panels, offers, chat). Do not replace a stable API with OCR, and do not force recognition when foreground/resolution cannot be guaranteed.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://developer.riotgames.com/docs/lol#game-client-api">Riot Live Client Data API</a></li>
@@ -137,6 +236,8 @@
 4. <strong>Trade-offs</strong>: full-screen VLMs generalize but are slow, expensive, and unstable; fixed slots plus a dictionary are fast and explainable but need maintenance when layouts change. The window must be foreground.</p>
 <p><strong>Follow-up</strong>: How do you reduce OCR errors?<br />
 <strong>Answer</strong>: slot constraints, dictionary/lookalike normalization, agreement within a slot, null on conflict, and player confirmation; keep the evidence chain for replay.</p>
+<p><strong>Follow-up 2: Which source wins when they conflict?</strong><br />
+<strong>Answer</strong>: Structured, authoritative LCU/Live data wins; OCR is observation/candidate; player confirmation can raise confidence. If unresolved, mark <code>unknown</code> and record the conflict evidence instead of guessing.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

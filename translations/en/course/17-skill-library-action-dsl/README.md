@@ -3,8 +3,9 @@
 ## What this chapter answers
 
 - Why should the model not output raw mouse coordinates?
-- How should a skill library be designed?
-- How can an Action DSL be validated, rolled back and audited?
+- What should the Action DSL schema contain?
+- How do validation, execution, rollback and audit connect?
+- How does a skill library manage versions, preconditions and deprecation?
 
 ## Core concepts
 
@@ -27,6 +28,38 @@ flowchart LR
 ![Action DSL](../../../../assets/media/diagrams/chapters-en/17-skill-library-action-dsl.gif)
 
 *Figure: Free coordinates versus a structured Action DSL; whitelist, range, state and rate checks precede fixture execution.*
+
+### An action trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Plan | Planner selects a skill/action | Exists in the skill library |
+| 2. DSL | Emit type + params | Schema valid |
+| 3. Validate | Whitelist/range/state/rate/permission | Any failure → reject |
+| 4. Preview/dry-run | Simulate high-risk actions | Impact acceptable |
+| 5. Execute | Fixture/authorized environment only | Timeout, idempotency, rollback |
+| 6. Observe | Result/error code | Did it take effect? |
+| 7. Audit | Record action, params, result, trace | Reproducible |
+
+### Action DSL schema
+
+`type`/`skill`, `version`, `params`, `preconditions`, `deadline`, `idempotency_key`, `rollback`, and `risk` (approval requirement).
+
+### Validation layers
+
+Syntax/schema, whitelist, bounds, state, rate/budget, permissions, and risk approval. A DSL is a contract, not a suggestion.
+
+### Skill library entries
+
+Each skill needs name, version, preconditions, parameter schema, execution steps, failure modes, rollback strategy, tests, and supported patch. A skill is a testable asset, not a prompt paragraph.
+
+### Failure and rollback
+
+Bad params → field-level error; preconditions → replan; timeout → abort/retry only if idempotent; partial execution → compensate and record intermediate state; stale skill → deprecate/regenerate; over-permission → reject and alert.
+
+### Metrics and when not to act
+
+Track action success, invalid-action rate, validation rejection, retry/rollback rate, p95, skill coverage, stale-skill hits and audit coverage. Do not enable actions without reliable observation, rollback, permission boundaries and result verification.
 
 ## References
 
@@ -102,6 +135,9 @@ Jinbao currently gives advice only. If the Action DSL expands inside a fixture, 
 
 **Follow-up**: What if an action fails?  
 **Answer**: Record the cause and context; apply idempotent retry/rollback. High-risk actions need dry-run or human confirmation, never silent retry.
+
+**Follow-up 2: What happens when a game patch breaks a skill?**  
+**Answer**: Version skills by supported patch; check environment version and preconditions before execution; deprecate broken skills and block calls. Re-verify through replay/tests and regenerate the skill rather than forcing an old one to run.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

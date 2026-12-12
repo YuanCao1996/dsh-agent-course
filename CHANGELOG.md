@@ -20,6 +20,7 @@
 - 第十、十一章扩充：RAG trace/索引分块/混合检索/版本新鲜度/分层评估/失败模式；指标树/trace 字段/失败归因/LLM judge 校准/SLO/离线与 A/B（中英同步）
 - 第十二、十三章扩充：审批 trace/风险分级/注入防御/审批 UX/审计/急停/安全指标/红队清单；UI 渲染 trace/slot 契约/Host-Client 数据流/生命周期/失败模式/UI 指标（中英同步）
 - 第十四、十五章扩充：配置变更 trace/schema/HMR 与 restart/effect 清理/生命周期状态/指标；发布 trace/产物矩阵/可复现构建/版本兼容/升级回滚/失败模式（中英同步）
+- 第十六、十七章扩充：状态融合 trace/OCR pipeline/校验矩阵/多源冲突/指标；Action trace/DSL schema/校验层/技能库条目/失败回滚/指标（中英同步）
 - 页面性能：章节动图在 Pages 改用 MP4 循环（约为 GIF 的 1/7），图片懒加载；Mermaid 预渲染为静态 SVG，不再加载 Mermaid CDN
 
 ## 2026-12-04

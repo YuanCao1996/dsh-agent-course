@@ -2,8 +2,10 @@
 
 ## What this chapter answers
 
-- Where does game-agent data come from?
+- Where does game-agent data come from, and which source is authoritative?
 - What do LCU, Live Client API and screenshots/OCR each provide?
+- What is the full OCR pipeline, and how is it validated?
+- Which source wins when they conflict?
 - Why must OCR output be validated before it is treated as fact?
 
 ## Core concepts
@@ -26,6 +28,52 @@ flowchart LR
 ![Game state and OCR](../../../../assets/media/diagrams/chapters-en/16-game-state-and-ocr.gif)
 
 *Figure: LCU, Live and OCR converge into candidates; only confirmation writes owned state, and unknown stays unknown.*
+
+### A state-fusion trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Capture | LCU phase, Live `allgamedata`, screenshot | Same match and current frame? |
+| 2. Structure | Parse fields, normalize names | Missing fields → explicit unknown |
+| 3. OCR | Detect slots/text and recognize | Confidence available? |
+| 4. Candidate | OCR writes `offered`, not `owned` | Multiple reads agree? |
+| 5. Cross-check | LCU/Live/player confirmation | How is conflict resolved? |
+| 6. State write | Source, time, confidence, matchId | Stale match rejected |
+| 7. Agent | Trim into facts | Evidence chain traceable |
+
+### State fields and sources
+
+| Field | Source | Authority |
+|---|---|---|
+| Phase/session | LCU | High |
+| Champion/items/health | Live API | High when present |
+| Enemy roster | Live `allPlayers` | Medium (may omit enemies) |
+| Augment offer/owned | Screenshot + OCR + confirmation | Medium → high with confirmation |
+| Preferences | Memory/settings | Medium (hint only) |
+
+Attach `source`, `updated_at` and `confidence`; never present a source-less field as fact.
+
+### OCR pipeline
+
+```text
+find window → foreground/size check → capture/PrintWindow → preprocess
+→ slot/text detection → recognize → normalize → vote
+→ candidate/confirmation → write state
+```
+
+Any step can fail; degrade or mark unknown rather than returning a plausible wrong value.
+
+### OCR validation matrix
+
+Foreground/lost focus, resolution/DPI, animation/hover, lookalike/partial characters, confidence thresholds, and source conflicts. Use stable frames, slot constraints, dictionaries, multi-read agreement, `unknown` on conflict, and authority-based conflict resolution.
+
+### Failure modes and metrics
+
+Wrong window, resolution shift, `allPlayers` missing enemies, labels read as names, animation interference, stale frames. Track OCR accuracy/unknown rate, recognition latency, state freshness, capture fallback rate, conflict rate and wrong-write rate.
+
+### When not to use OCR
+
+Prefer structured APIs when available; use OCR to fill gaps (panels, offers, chat). Do not replace a stable API with OCR, and do not force recognition when foreground/resolution cannot be guaranteed.
 
 ## References
 
@@ -82,6 +130,9 @@ Game state should be cross-validated across sources. OCR is an observation, not 
 
 **Follow-up**: How do you reduce OCR errors?  
 **Answer**: slot constraints, dictionary/lookalike normalization, agreement within a slot, null on conflict, and player confirmation; keep the evidence chain for replay.
+
+**Follow-up 2: Which source wins when they conflict?**  
+**Answer**: Structured, authoritative LCU/Live data wins; OCR is observation/candidate; player confirmation can raise confidence. If unresolved, mark `unknown` and record the conflict evidence instead of guessing.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

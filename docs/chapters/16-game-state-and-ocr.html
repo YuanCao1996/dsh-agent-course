@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>16 游戏状态与 OCR · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 游戏 Agent 的数据从哪里来？ LCU、Live API、截图/OCR 各负责什么？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-si">
+<meta name="description" content="本章要回答什么 游戏 Agent 的数据从哪里来，哪个来源更权威？ LCU、Live API、截图/OCR 各负责什么？ OCR 的完整流水线是什么，如何校验？ 多源冲突时以谁为准？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuch">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="16 游戏状态与 OCR · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 游戏 Agent 的数据从哪里来？ LCU、Live API、截图/OCR 各负责什么？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-si">
+<meta property="og:description" content="本章要回答什么 游戏 Agent 的数据从哪里来，哪个来源更权威？ LCU、Live API、截图/OCR 各负责什么？ OCR 的完整流水线是什么，如何校验？ 多源冲突时以谁为准？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuch">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="16 游戏状态与 OCR · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 游戏 Agent 的数据从哪里来？ LCU、Live API、截图/OCR 各负责什么？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuchet ms&quot;,verdana,arial,sans-serif;font-si">
+<meta name="twitter:description" content="本章要回答什么 游戏 Agent 的数据从哪里来，哪个来源更权威？ LCU、Live API、截图/OCR 各负责什么？ OCR 的完整流水线是什么，如何校验？ 多源冲突时以谁为准？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:&quot;trebuch">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "16 游戏状态与 OCR", "description": "本章要回答什么 游戏 Agent 的数据从哪里来？ LCU、Live API、截图/OCR 各负责什么？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:\"trebuchet ms\",verdana,arial,sans-serif;font-si", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "16 游戏状态与 OCR", "description": "本章要回答什么 游戏 Agent 的数据从哪里来，哪个来源更权威？ LCU、Live API、截图/OCR 各负责什么？ OCR 的完整流水线是什么，如何校验？ 多源冲突时以谁为准？ 为什么 OCR 结果不能直接当事实？ 概念与问题 #mermaid-1797067367713{font-family:\"trebuch", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/16-game-state-and-ocr.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -36,8 +36,10 @@
 <h1 id="16-ocr">16 游戏状态与 OCR</h1>
 <h2 id="_1">本章要回答什么</h2>
 <ul>
-<li>游戏 Agent 的数据从哪里来？</li>
+<li>游戏 Agent 的数据从哪里来，哪个来源更权威？</li>
 <li>LCU、Live API、截图/OCR 各负责什么？</li>
+<li>OCR 的完整流水线是什么，如何校验？</li>
+<li>多源冲突时以谁为准？</li>
 <li>为什么 OCR 结果不能直接当事实？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
@@ -70,14 +72,159 @@
 </table>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/16-game-state-and-ocr-poster.jpg" aria-label="游戏状态与 OCR：多源交叉验证"><source src="../assets/media/diagrams/chapters/16-game-state-and-ocr.mp4" type="video/mp4"><img alt="游戏状态与 OCR：多源交叉验证" src="../assets/media/diagrams/chapters/16-game-state-and-ocr.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：LCU/Live/截图三源汇合，OCR 结果先成为候选，经确认才写入 owned；未知不猜。</em></p>
-<h2 id="_3">参考文献</h2>
+<h3 id="trace">一条状态融合 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 采集</td>
+<td>LCU 阶段、Live <code>allgamedata</code>、窗口截图</td>
+<td>是否同一 match、是否当前帧</td>
+</tr>
+<tr>
+<td>2. 结构化</td>
+<td>解析字段、归一名称</td>
+<td>缺字段是否显式 unknown</td>
+</tr>
+<tr>
+<td>3. OCR</td>
+<td>检测卡位/标题/标签并识别</td>
+<td>是否有置信度</td>
+</tr>
+<tr>
+<td>4. 候选</td>
+<td>OCR 结果进入 <code>offered</code>，不直接进 <code>owned</code></td>
+<td>是否多读一致</td>
+</tr>
+<tr>
+<td>5. 交叉验证</td>
+<td>与 LCU/Live/玩家确认对比</td>
+<td>冲突如何裁决</td>
+</tr>
+<tr>
+<td>6. 写入状态</td>
+<td>带来源、时间、置信度、matchId</td>
+<td>过期/旧局不能写入</td>
+</tr>
+<tr>
+<td>7. 供 Agent</td>
+<td>裁剪成 facts 进入上下文</td>
+<td>证据链可追溯</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">状态字段与来源</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>来源</th>
+<th>权威性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阶段/对局 session</td>
+<td>LCU</td>
+<td>高</td>
+</tr>
+<tr>
+<td>英雄/装备/血量</td>
+<td>Live API</td>
+<td>高（有字段时）</td>
+</tr>
+<tr>
+<td>敌方阵容</td>
+<td>Live <code>allPlayers</code></td>
+<td>中（可能只有本人）</td>
+</tr>
+<tr>
+<td>强化候选/已拥有</td>
+<td>截图 + OCR + 确认</td>
+<td>中→高（需确认）</td>
+</tr>
+<tr>
+<td>玩家偏好</td>
+<td>用户记忆/设置</td>
+<td>中（仅作线索）</td>
+</tr>
+</tbody>
+</table>
+<p>每条状态都尽量带 <code>source</code>、<code>updated_at</code>、<code>confidence</code>；没有来源的字段不要伪装成事实。</p>
+<h3 id="ocr-pipeline">OCR pipeline</h3>
+<pre><code class="language-text">找窗口 → 前台/尺寸校验 → 截图/PrintWindow → 预处理
+→ 卡位/文本检测 → 识别 → 名称归一 → 多读投票
+→ 候选/确认 → 写入状态
+</code></pre>
+<p>任何一步失败都要能降级/标记未知，而不是返回一个看似完整的错误结果。</p>
+<h3 id="ocr">OCR 校验矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>检查</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>窗口不在前台</td>
+<td>前台标题/进程</td>
+<td>中止或重试</td>
+</tr>
+<tr>
+<td>分辨率/DPI 变化</td>
+<td>窗口尺寸/缩放</td>
+<td>重新定位卡位</td>
+</tr>
+<tr>
+<td>动画/hover 干扰</td>
+<td>稳定帧/多帧一致</td>
+<td>冻结帧或跳过</td>
+</tr>
+<tr>
+<td>形近字/残字</td>
+<td>词表 + 编辑距离</td>
+<td>归一或 unknown</td>
+</tr>
+<tr>
+<td>低置信度</td>
+<td>阈值</td>
+<td>不写入 owned</td>
+</tr>
+<tr>
+<td>多源冲突</td>
+<td>LCU/Live/OCR 对比</td>
+<td>以权威源为准并记录</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">多源冲突规则</h3>
+<ol>
+<li>结构化且权威的 LCU/Live 优先；</li>
+<li>OCR 只作为观察/候选；</li>
+<li>玩家显式确认可提升置信度；</li>
+<li>无法裁决时标记 <code>unknown</code>，不猜；</li>
+<li>冲突要记录证据链，便于回放定位。</li>
+</ol>
+<h3 id="_5">失败模式与指标</h3>
+<p>常见失败：截到桌面、分辨率偏移、<code>allPlayers</code> 只有本人、OCR 把标签当卡名、动画干扰、旧帧写入。指标包括 OCR 准确率/unknown 率、识别延迟、状态新鲜度、截图回退率、冲突率、错误写入率。</p>
+<h3 id="ocr_1">什么时候不要 OCR</h3>
+<p>有结构化 API 时优先 API；OCR 适合补 API 缺失的面板/候选/聊天信息。不要用 OCR 去替代稳定接口，也不要在无法保证前台/分辨率时强行识别。</p>
+<h2 id="_6">参考文献</h2>
 <ul>
 <li><a href="https://developer.riotgames.com/docs/lol#game-client-api">Riot Live Client Data API</a>（官方文档）</li>
 <li><a href="https://github.com/tesseract-ocr/tesseract">Tesseract OCR</a>（约 78k star）</li>
 <li><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a>（约 94k star）</li>
 <li><a href="https://export.arxiv.org/pdf/2611.03685">LOLPlay</a>（2026-11）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_7">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -104,7 +251,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_8">本项目怎么做</h2>
 <p><code>tools/lol-companion/collector.mjs</code>：</p>
 <ul>
 <li>轮询 LCU 阶段/session</li>
@@ -118,11 +265,11 @@
 <li>OCR 标题/标签</li>
 <li>输出 <code>augment_offer</code></li>
 </ul>
-<h3 id="_6">代码片段</h3>
+<h3 id="_9">代码片段</h3>
 <pre><code class="language-js">const all = await liveRequest('/liveclientdata/allgamedata')
 const state = compactState(all)
 </code></pre>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_10">踩过的坑</h2>
 <ul>
 <li>窗口不在前台，截到桌面。</li>
 <li>分辨率不是 1920×1080，坐标/OCR 全偏。</li>
@@ -138,7 +285,7 @@ const state = compactState(all)
 <p><strong>可继续研究</strong>：研究游戏 HUD 的视觉 grounding：卡槽、图标、文本、动画干扰下的稳定定位。</p>
 <p>精读图与 22 章论文地图：<a href="../research-frontier.html">科研前沿索引</a>。</p>
 </blockquote>
-<h2 id="ocr">面试题：OCR/多模态结果如何融合与校验？</h2>
+<h2 id="ocr_2">面试题：OCR/多模态结果如何融合与校验？</h2>
 <blockquote>
 <p>来源：<a href="https://github.com/yuyouyu32/llm-interview">美团多模态 Agent 一面</a>、<a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">字节 Agent 面试</a>。</p>
 </blockquote>
@@ -154,10 +301,12 @@ const state = compactState(all)
 </ol>
 <p><strong>面试官追问</strong>：怎么降低 OCR 误判？<br />
 <strong>答</strong>：卡位约束、词表/形近字归一、同一槽位多读一致才采纳、冲突置空、必要时让玩家确认；同时记录证据链，便于回放定位。</p>
+<p><strong>追问 2：多源数据冲突时以谁为准？</strong><br />
+<strong>答</strong>：结构化且权威的 LCU/Live 优先，OCR 只作观察/候选，玩家确认可提升置信度；无法裁决就标 <code>unknown</code>，并记录冲突证据，不能为了“看起来完整”而猜。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_8">小结</h2>
+<h2 id="_11">小结</h2>
 <p>游戏状态要<strong>多源交叉验证</strong>；OCR 是观察，不是事实本身。</p><div class="prevnext-row"><a class="prevnext prev" href="15-plugin-testing-release.html">← 15 插件测试与发布</a><a class="prevnext next" href="17-skill-library-action-dsl.html">17 技能库与 Action DSL →</a></div>
 </article>
 <footer class="footer">
