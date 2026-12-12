@@ -69,6 +69,25 @@ Agent 必须有**终止条件**：信息足够、步数上限、不可恢复错�
 
 把一次任务里的 Observation → Action 序列记下来，就是 **trajectory（轨迹）**。后续做回放、评测和失败归因，主要靠它（第 18 章）。
 
+### 一段示意伪代码
+
+下面只是**示意伪代码，不是可运行示例**，用来说明循环必须有哪些控制点：
+
+```text
+while steps < MAX_STEPS and not done(state):
+    obs = observe()
+    state = update(state, obs)
+    if no_progress(state):
+        return "no_progress"
+    ctx = build_context(state, task)
+    action = policy(ctx)
+    result = execute(action)
+    state = update(state, result)
+return "success" if done(state) else "budget_exceeded"
+```
+
+真正落地时，`observe`、`policy`、`execute` 都会比这复杂；但**步数上限、状态更新、无进展检测、上下文构造、终止原因**这五个控制点不能省。
+
 ### 什么时候不该用 Agent
 
 Agent 不是默认答案。先问三个问题：
@@ -90,11 +109,32 @@ flowchart TD
 
 选型细节见第 20 章；安全边界见第 12、19 章。
 
+### 从经典 Agent 到 LLM Agent
+
+“Agent”不是大模型时代才出现的词。经典教材（Russell & Norvig《AIMA》）里的 agent 是：
+
+> 通过传感器感知环境，通过执行器作用于环境，并根据目标选择行动的系统。
+
+换成 LLM Agent 的工程语言：
+
+| 经典概念 | LLM Agent 里的对应 |
+|---|---|
+| 传感器 / 观察 | 日志、截图、工具返回、用户输入 |
+| 执行器 / 动作 | 文本输出、工具调用、API、键鼠操作 |
+| 策略 | LLM + prompt + 规划/路由逻辑 |
+| 目标 / 效用 | 任务成功标准 + 延迟/成本/安全约束 |
+| 环境 | 开放的数字环境：网页、软件、游戏、代码库 |
+
+所以 LLM Agent 不是“新物种”，而是**用 LLM 充当策略、把自然语言和工具纳入动作空间**的 agent。变化在于：动作空间更大、环境更开放、反馈更不可靠，因此上下文、工具契约、评测和安全比经典环境里更重要。
+
 ## 参考文献
 
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)（2022-10）
 - [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)（2023-04）
 - [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568)（2024-01）
+- [The Rise and Potential of Large Language Model Based Agents](https://arxiv.org/abs/2309.07864)（2023-09）
+- [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688)（ICLR 2024）
+- [Russell & Norvig, Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu/)（经典 Agent 定义）
 
 ## 高赞开源项目
 
@@ -104,6 +144,12 @@ flowchart TD
 | [joonspk-research/generative_agents](https://github.com/joonspk-research/generative_agents) | 约 22k | 记忆流、反思、计划 |
 | [MineDojo/Voyager](https://github.com/MineDojo/Voyager) | 约 7.3k | LLM 规划 + 技能库 + 自动课程 |
 | [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | 约 82k | 课程化讲解 Agent 构件 |
+
+再补三个偏工程视角的项目（Star 数会变化，不写死）：
+
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)：把 Agent 步骤显式建成图和状态，适合观察“循环如何被编排”。
+- [openai/openai-agents-python](https://github.com/openai/openai-agents-python)：轻量 Agent SDK，适合看工具、handoff、tracing 的最小抽象。
+- [mem0ai/mem0](https://github.com/mem0ai/mem0)：记忆层实现，适合对照本章的 State / Memory / Context 区分。
 
 ## 本项目怎么做
 
@@ -192,6 +238,35 @@ flowchart LR
 
 `auto-coach.mjs` 里对应的就是触发、去重、有效性和背压；评测时要把这些终止原因一起统计（第 11 章），而不是只看“最后有没有输出”。
 
+## 指标与动作边界
+
+### 指标：不要只数“调了几次模型”
+
+| 指标 | 回答什么问题 | 金宝怎么看 |
+|---|---|---|
+| 有效建议率 | 建议是否在窗口内、针对当前证据 | 过期/重复/无依据都算无效 |
+| 任务成功率 | 玩家问题是否被解决 | 需要人工抽样或可验证目标 |
+| 平均步数 / 工具调用数 | 是否绕远路 | 步数突然变多通常是循环信号 |
+| p95 端到端延迟 | 建议是否来得及 | 不是模型单次耗时 |
+| 单次成本 / token | 是否可规模化 | 深/快路径分别统计 |
+| 人工介入率 | 多少任务需要人接管 | 安全与体验的平衡 |
+| 终止原因分布 | 系统为什么停 | success/budget/error/no_progress/human_stop |
+
+先选一个**北极星指标**（例如“有效建议率”），再配几个 guardrail（延迟、成本、安全、重复率）。指标不是越多越好，细节见第 11 章。
+
+### 动作风险分级
+
+| 等级 | 例子 | 默认策略 |
+|---|---|---|
+| R0 只读 / 建议 | 悬浮窗建议、只读查询 | 可直接执行，但要可追溯 |
+| R1 草稿 / 待确认 | 生成操作草稿、预填表单 | 人工确认后执行 |
+| R2 可逆自动执行 | 本地 fixture 内的模拟操作 | 可执行，但要有撤销/回放 |
+| R3 不可逆 / 真实客户端 | 真实键鼠、支付、删除 | 默认禁止，或强审批 + 审计 |
+
+这里的 R0–R3 是**动作风险等级**，不是第 19 章的 L0–L4 能力阶梯。
+
+金宝当前停在 **R0**：模型输出只写广播/悬浮窗；fixture 里才允许模拟动作；真实客户端操作不做。动作越往右，越不能只靠 prompt 约束，要靠白名单、审批、沙箱和审计（第 12、19 章）。
+
 ## 科研延伸：ReAct：推理与行动交替
 
 > 论文：**ReAct: Synergizing Reasoning and Acting in Language Models（ICLR 2023）**，[原文](https://arxiv.org/abs/2210.03629)。
@@ -203,6 +278,8 @@ flowchart LR
 > **可继续研究**：研究“何时值得多想一步”：在实时约束下，推理深度与动作及时性如何权衡。
 >
 > 精读图与 22 章论文地图：[科研前沿索引](../appendices/research-frontier.md)。
+
+> **延伸阅读**：[AgentBench](https://arxiv.org/abs/2308.03688)（ICLR 2024）把 Agent 放进操作系统、数据库、知识图谱、网页等多个环境评测。它提醒我们：“会聊天”不等于“会行动”，评测必须分环境、分能力，而不是只看一个总分。
 
 ## 面试题：Agent 和普通 Chatbot 的本质区别是什么？
 
@@ -227,8 +304,11 @@ flowchart LR
 **面试官追问**：Agent 的组成部分？  
 **答**：规划、记忆、工具使用是经典三件套；工程上还要补终止条件、状态管理和安全边界。只背“Planning/Memory/Tool”不够，要能落回本章图的反馈边。
 
+**追问 2：Agent 一定比 Workflow 好吗？**  
+**答**：不一定。固定、可拆、可验证的任务，Workflow 更便宜、更可控；Agent 的价值在“边做边看、动态选工具”。选型看可预测性、延迟、成本、可验证性，而不是看谁更“自主”。高风险任务还需要人工审批或沙箱。
+
 > 完整题目与来源：[面试题索引](../appendices/interview-questions.md)。
 
 ## 小结
 
-Agent 的关键是**闭环 + 明确的工具/记忆边界 + 可验证的终止条件**，而不是把一切塞进 prompt。
+Agent 的关键是**先判断是否真的需要循环，再设计闭环、工具/记忆边界和可验证的终止条件**，而不是把一切塞进 prompt。

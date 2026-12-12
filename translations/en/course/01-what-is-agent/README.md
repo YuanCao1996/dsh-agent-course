@@ -67,6 +67,25 @@ Three terms, again:
 
 The recorded sequence of observations and actions is a **trajectory**. Replay, evaluation and failure attribution depend on it (Chapter 18).
 
+### Illustrative pseudo-code
+
+This is **pseudo-code for explanation, not a runnable example**. It shows the control points every loop needs:
+
+```text
+while steps < MAX_STEPS and not done(state):
+    obs = observe()
+    state = update(state, obs)
+    if no_progress(state):
+        return "no_progress"
+    ctx = build_context(state, task)
+    action = policy(ctx)
+    result = execute(action)
+    state = update(state, result)
+return "success" if done(state) else "budget_exceeded"
+```
+
+Real implementations are more complex, but **step cap, state update, no-progress detection, context construction and termination reason** cannot be omitted.
+
 ### When not to use an Agent
 
 An agent is not the default answer. Ask three questions:
@@ -88,11 +107,32 @@ flowchart TD
 
 See Chapter 20 for selection and Chapters 12 and 19 for safety boundaries.
 
+### From classical agents to LLM agents
+
+“Agent” did not appear with LLMs. In the classical definition (Russell & Norvig, *AIMA*), an agent:
+
+> perceives its environment through sensors, acts through actuators, and chooses actions to pursue a goal.
+
+In LLM-agent engineering:
+
+| Classical concept | LLM agent counterpart |
+|---|---|
+| Sensors / observation | Logs, screenshots, tool results, user input |
+| Actuators / action | Text output, tool calls, APIs, keyboard/mouse |
+| Policy | LLM + prompt + planning/routing logic |
+| Goal / utility | Task success plus latency, cost and safety constraints |
+| Environment | Open digital environments: web, software, games, code |
+
+An LLM agent is not a new species: it is an agent whose **policy is an LLM and whose action space includes language and tools**. What changes is scale and uncertainty — larger action space, more open environments, less reliable feedback — so context, tool contracts, evaluation and safety matter more.
+
 ## References
 
 - [ReAct](https://arxiv.org/abs/2210.03629) (2022-10)
 - [Generative Agents](https://arxiv.org/abs/2304.03442) (2023-04)
 - [Agent AI survey](https://arxiv.org/abs/2401.03568) (2024-01)
+- [The Rise and Potential of Large Language Model Based Agents](https://arxiv.org/abs/2309.07864) (2023-09)
+- [AgentBench](https://arxiv.org/abs/2308.03688) (ICLR 2024)
+- [Russell & Norvig, Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu/) (classical agent definition)
 
 ## High-star open-source projects
 
@@ -101,6 +141,12 @@ See Chapter 20 for selection and Chapters 12 and 19 for safety boundaries.
 | [ysymyth/ReAct](https://github.com/ysymyth/ReAct) | ~4.3k | Thought / Action / Observation loop |
 | [joonspk-research/generative_agents](https://github.com/joonspk-research/generative_agents) | ~22k | Memory stream, reflection and planning |
 | [MineDojo/Voyager](https://github.com/MineDojo/Voyager) | ~7.3k | LLM planning plus a skill library |
+
+Three more engineering-oriented projects (star counts change; not pinned):
+
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph): explicit graph/state orchestration; good for seeing how loops are composed.
+- [openai/openai-agents-python](https://github.com/openai/openai-agents-python): a lightweight agent SDK; minimal tools, handoffs and tracing.
+- [mem0ai/mem0](https://github.com/mem0ai/mem0): a memory layer; compare State / Memory / Context from this chapter.
 
 ## How this project does it
 
@@ -152,6 +198,35 @@ flowchart LR
 
 In `auto-coach.mjs` this maps to trigger, dedupe, validity and backpressure. Evaluation should count termination reasons too (Chapter 11), not only whether any output was produced.
 
+## Metrics and action boundaries
+
+### Metrics: do not just count model calls
+
+| Metric | Question it answers | Jinbao view |
+|---|---|---|
+| Effective-advice rate | Is advice on time and grounded in current evidence? | Expired, duplicated or unsupported advice is ineffective |
+| Task success | Was the player's problem solved? | Needs human sampling or verifiable goals |
+| Steps / tool calls | Is the agent taking a detour? | A sudden increase often signals a loop |
+| p95 end-to-end latency | Is advice early enough? | Not the same as one model call |
+| Cost / tokens | Is it affordable at scale? | Track fast and deep paths separately |
+| Human-intervention rate | How often must a human take over? | Balance safety and experience |
+| Termination reasons | Why did the system stop? | success/budget/error/no_progress/human_stop |
+
+Pick one **north-star metric** (for example, effective-advice rate) and a few guardrails (latency, cost, safety, duplicate rate). More metrics is not better; see Chapter 11.
+
+### Action risk levels
+
+| Level | Example | Default policy |
+|---|---|---|
+| R0 read-only / advice | Overlay advice, read-only query | Allowed, but traceable |
+| R1 draft / confirm | Operation draft, prefilled form | Human confirms before execution |
+| R2 reversible automation | Simulated actions inside a local fixture | Allowed with undo/replay |
+| R3 irreversible / real client | Real keyboard/mouse, payment, deletion | Forbidden by default, or strong approval + audit |
+
+R0–R3 are **action-risk levels**, not the L0–L4 capability ladder in Chapter 19.
+
+Jinbao stays at **R0**: model output only writes to broadcast/overlay; simulated actions are allowed only in the fixture; real-client input is out of scope. The further right you go, the less prompt instructions are enough — use allowlists, approval, sandboxing and audit (Chapters 12 and 19).
+
 ## Research Extension: ReAct, interleaved reasoning and acting
 
 > Paper: **ReAct: Synergizing Reasoning and Acting in Language Models** (ICLR 2023, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)).
@@ -163,6 +238,8 @@ In `auto-coach.mjs` this maps to trigger, dedupe, validity and backpressure. Eva
 **Open question**: when is extra reasoning worth the latency? Study the trade-off between reasoning depth and timely action under real-time constraints.
 
 > Featured figures and the 22-chapter map: [Research frontier](../../appendices/research-frontier.md).
+
+> **Further reading**: [AgentBench](https://arxiv.org/abs/2308.03688) (ICLR 2024) evaluates agents across operating systems, databases, knowledge graphs and the web. It is a reminder that “can chat” is not “can act”: evaluation must separate environments and capabilities, not collapse into one score.
 
 ## Interview Question: What is the essential difference between an Agent and a chatbot?
 
@@ -179,8 +256,11 @@ In `auto-coach.mjs` this maps to trigger, dedupe, validity and backpressure. Eva
 **Follow-up**: What are the components of an Agent?  
 **Answer**: Planning, memory, and tool use are the classic trio; engineering adds termination, state management, and safety boundaries.
 
+**Follow-up 2: Is an Agent always better than a workflow?**  
+**Answer**: No. Fixed, decomposable and verifiable tasks are cheaper and more controllable as workflows; an Agent earns its keep when the path requires observing and choosing tools dynamically. Choose by predictability, latency, cost and verifiability, not by “autonomy.” High-risk tasks also need approval or a sandbox.
+
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
 ## Summary
 
-The core of an agent is a closed loop with explicit tools, memory boundaries and verifiable stop conditions.
+The core of an agent is **first deciding whether a loop is really needed**, then designing the loop, tool/memory boundaries and verifiable stop conditions — not putting everything into one prompt.

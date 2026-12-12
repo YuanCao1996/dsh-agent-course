@@ -12,6 +12,7 @@
 - 英文版 22 章同步面试题与科研延伸，并新增英文索引页与 6 张英文重绘论文图
 - 发现性优化：新增 sitemap.xml、robots.txt、llms.txt/llms-full.txt、canonical/Open Graph/hreflang/JSON-LD
 - 第一章扩充：具体对局 trace、最小 Agent 七部件、何时不该用 Agent、通用失败模式与终止状态机（中英同步）
+- 第一章继续补充：指标表、示意伪代码、R0–R3 动作风险分级、经典 Agent 定义、AgentBench 延伸阅读与 Workflow 追问（中英同步）
 - 页面性能：章节动图在 Pages 改用 MP4 循环（约为 GIF 的 1/7），图片懒加载；Mermaid 预渲染为静态 SVG，不再加载 Mermaid CDN
 
 ## 2026-12-04
