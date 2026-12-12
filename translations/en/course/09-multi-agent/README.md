@@ -4,6 +4,8 @@
 
 - When is multi-agent worth the cost?
 - How can observer, planner and executor roles be separated?
+- How should communication, shared state and tool permissions be designed?
+- How do you control recursion, token budgets and failure propagation?
 - What consistency and cost risks appear?
 
 ## Core concepts
@@ -28,6 +30,53 @@ flowchart TB
 ![Multi-agent topologies](../../../../assets/media/diagrams/chapters-en/09-multi-agent.gif)
 
 *Figure: Four multi-agent topologies; prove the single-agent bottleneck before splitting the team.*
+
+### Prove that one agent is not enough
+
+```mermaid
+flowchart TD
+  A["Can one agent + tools do it?"] -->|Yes| S["Do not split"]
+  A -->|No| B["Is the bottleneck context, responsibility, or parallelism?"]
+  B -->|Context| C["Split observation/retrieval"]
+  B -->|Responsibility| D["Planner / Worker / Reviewer"]
+  B -->|Parallelism| E["Orchestrator + Workers"]
+  C --> F["Version shared state"]
+  D --> F
+  E --> F
+```
+
+The gain is isolation and parallelism; the cost is communication, inconsistent context, extra tokens and a larger failure surface. **Without a single-agent baseline, do not claim multi-agent is better.**
+
+### A supervisor trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Decompose | Main agent creates a minimal task packet | Goal, inputs, tools, budget, deadline |
+| 2. Dispatch | Worker starts with independent context | Do not copy the whole conversation |
+| 3. Execute | Worker calls tools and produces a result | Only role-scoped tools |
+| 4. Return | Structured result + evidence references | No full reasoning transcript |
+| 5. Verify | Main agent/Reviewer checks | Schema, factual consistency |
+| 6. Merge | Update shared state | Version and conflict checks |
+
+### Minimum message schema
+
+`task_id`/`parent_id`, `role`, `goal`, `inputs`, `tools`, `budget`, `deadline`, `output_schema`, `status`. Messages must be serializable and auditable; do not pass critical state through natural-language “shouting.”
+
+### Roles and tool permissions
+
+Planner: read-only planning; Worker: minimum tools for its task; Reviewer: read-only plus tests; Orchestrator: scheduling/budget/conflict, not business actions. Enforce permissions at the tool gateway, not only in prompts.
+
+### Budget and recursion control
+
+Set a global token budget and allocate from parent to child; cap recursion depth (e.g. 2) and disallow arbitrary recursion by default; return summaries/evidence rather than full trajectories; paginate tool output; stop spawning at a budget threshold; track ancestor chains to prevent A→B→A loops.
+
+### Failure taxonomy (MAST)
+
+System design (roles, flow, stopping), inter-agent misalignment (withheld/ignored input, task derailment), and task verification (premature/incomplete/incorrect verification). Fixes are structural: topology, structured messages, state versioning, independent review.
+
+### Multi-agent metrics
+
+Task success vs a single-agent baseline, token/cost multiplier, p95 latency, communication rounds/size, worker failure/retry rate, state conflicts/overwrites, and termination reasons.
 
 ## References
 
@@ -89,6 +138,9 @@ A future split could be observer, coach, fixture-only executor and offline revie
 
 **Follow-up**: Do Planner/Worker/Reviewer need the same tools?  
 **Answer**: No. Planner sees planning inputs, Worker gets the minimum tools, Reviewer is read-only plus tests; enforce permissions at the tool gateway, not only in the prompt.
+
+**Follow-up 2: How do you stop sub-agents from recursing forever and burning tokens?**  
+**Answer**: Global budget with parent allocation, max depth, no arbitrary recursion, minimal task packets, summarized results with evidence refs, paginated tool output, a spawn cutoff at a budget threshold, and ancestor tracking to prevent cycles.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

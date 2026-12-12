@@ -3,8 +3,9 @@
 ## What this chapter answers
 
 - How can a complex task be decomposed into executable stages?
+- What fields should a plan contain?
 - When should the agent plan, and when should it stay silent?
-- How do we prevent duplicate, stale or contradictory plans?
+- How do we prevent duplicate, stale, oscillating or contradictory plans?
 
 ## Core concepts
 
@@ -29,6 +30,60 @@ flowchart LR
 ![Planning and invalidation](../../../../assets/media/diagrams/chapters-en/08-planning.gif)
 
 *Figure: Stage routing plus dependency fingerprints: reuse a plan only when the fingerprint is unchanged; otherwise invalidate and regenerate.*
+
+### A planning trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Trigger | Event arrives (purchase/death/augment/fight) | New and important enough? |
+| 2. Stage | Select `opening` / `purchase` / … | Has the stage changed? |
+| 3. Facts | Build facts required by this stage | Trigger reason included |
+| 4. Plan | Goal, steps, tools, output constraints | Executable and grounded |
+| 5. Dedupe/priority | Compare with prior plan | Unchanged state → reuse or skip |
+| 6. Validity | Record fingerprint and expiry | New evidence invalidates |
+| 7. Output/next | Publish advice, wait for trigger | Avoid repeated triggers |
+
+### Minimum plan structure
+
+| Field | Purpose | Anti-pattern |
+|---|---|---|
+| goal | What this turn should achieve | “Depends” |
+| preconditions | When execution is valid | No stage/item check |
+| steps | Executable steps/tools | Long prose |
+| dependencies | Ordering constraints | Parallelizing dependent work |
+| budget | Steps/time/tokens | Infinite retry |
+| validity | Fingerprint/expiry | TTL only |
+| fallback | Failure/timeout behavior | Silent failure |
+
+### Planning granularity
+
+| Granularity | Example | Good for |
+|---|---|---|
+| Stage | “Enter item-build stage” | Fast-changing matches |
+| Step | “Buy X, then Y” | Clear dependencies |
+| Tool | “Call query/write tool” | Execution orchestration |
+| Code | Generate a script/DSL | Verifiable, replayable tasks |
+
+Finer plans are more controllable but cost more to generate and replan. Jinbao uses **stage + structured facts**, not a free-form plan every step.
+
+### When to replan
+
+Replan on key fact changes (items, augments, stage, enemy roster), fingerprint changes, execution failure/timeout, or repeated no-progress. Do not replan for wording changes, no new evidence, or the same event firing twice.
+
+### Failure modes
+
+| Failure | Symptom | Fix |
+|---|---|---|
+| Oscillation | A→B→A repeatedly | Hysteresis, cooldown, minimum dwell |
+| Duplicate plans | Contradictory builds | Prior plan + fingerprint |
+| Over-planning | Long but unusable | Stage goals and constraints only |
+| Stale plan | Old-state advice | Validity check |
+| Priority conflict | Plans compete for resources | Explicit priority + backpressure |
+| No termination | Replans forever | Step/time budget + no-progress |
+
+### Planning metrics
+
+Trigger-to-advice p95 latency, duplicate/reuse rate, invalidation rate, replans per task, plan execution success, and triggers dropped by backpressure.
 
 ## References
 
@@ -83,6 +138,9 @@ A plan should be a small state machine, not a paragraph the model must remember.
 
 **Follow-up**: What if the plan is wrong halfway?  
 **Answer**: Replan only the affected subgraph and keep checkpoints for completed nodes; do not restart the whole task.
+
+**Follow-up 2: How do you prevent plan oscillation (A→B→A)?**  
+**Answer**: Add hysteresis/cooldown and a minimum dwell time; use a dependency fingerprint to detect real change; define preemption rules for priority conflicts; budget replans and stop on no-progress.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
