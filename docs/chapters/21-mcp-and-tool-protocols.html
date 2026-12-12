@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21 MCP 与工具协议 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 本项目的工具接口离 MCP 还有多远？ 概念与问题 Agent 接工具的历史问题是 M×N 集成 ：M 个模型/宿主，N 个工具，每个">
+<meta name="description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 一次 MCP 调用的生命周期和能力协商是什么？ stdio / HTTP 传输怎么选，安全边界在哪？ 本项目的工具接口离 MCP 还有">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="21 MCP 与工具协议 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 本项目的工具接口离 MCP 还有多远？ 概念与问题 Agent 接工具的历史问题是 M×N 集成 ：M 个模型/宿主，N 个工具，每个">
+<meta property="og:description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 一次 MCP 调用的生命周期和能力协商是什么？ stdio / HTTP 传输怎么选，安全边界在哪？ 本项目的工具接口离 MCP 还有">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="21 MCP 与工具协议 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 本项目的工具接口离 MCP 还有多远？ 概念与问题 Agent 接工具的历史问题是 M×N 集成 ：M 个模型/宿主，N 个工具，每个">
+<meta name="twitter:description" content="本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 一次 MCP 调用的生命周期和能力协商是什么？ stdio / HTTP 传输怎么选，安全边界在哪？ 本项目的工具接口离 MCP 还有">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "21 MCP 与工具协议", "description": "本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 本项目的工具接口离 MCP 还有多远？ 概念与问题 Agent 接工具的历史问题是 M×N 集成 ：M 个模型/宿主，N 个工具，每个", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "21 MCP 与工具协议", "description": "本章要回答什么 MCP 解决什么问题，和普通 function calling 有什么区别？ Host、Client、Server、Tool、Resource、Prompt 各是什么？ 一次 MCP 调用的生命周期和能力协商是什么？ stdio / HTTP 传输怎么选，安全边界在哪？ 本项目的工具接口离 MCP 还有", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/21-mcp-and-tool-protocols.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -38,6 +38,8 @@
 <ul>
 <li>MCP 解决什么问题，和普通 function calling 有什么区别？</li>
 <li>Host、Client、Server、Tool、Resource、Prompt 各是什么？</li>
+<li>一次 MCP 调用的生命周期和能力协商是什么？</li>
+<li>stdio / HTTP 传输怎么选，安全边界在哪？</li>
 <li>本项目的工具接口离 MCP 还有多远？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
@@ -160,7 +162,138 @@
 <li>权限与超时；</li>
 <li>幂等/重试策略。</li>
 </ul>
-<h2 id="_3">参考文献</h2>
+<h3 id="mcp-trace">一条 MCP 调用 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 初始化</td>
+<td>Client 连接 Server，交换协议版本/能力</td>
+<td>版本兼容</td>
+</tr>
+<tr>
+<td>2. 发现</td>
+<td><code>tools/list</code> / <code>resources/list</code></td>
+<td>schema 是否可解析</td>
+</tr>
+<tr>
+<td>3. 选择</td>
+<td>Host/模型选工具</td>
+<td>路由/白名单</td>
+</tr>
+<tr>
+<td>4. 调用</td>
+<td><code>tools/call</code> + 参数</td>
+<td>schema、权限、超时</td>
+</tr>
+<tr>
+<td>5. 返回</td>
+<td>结构化 content/错误</td>
+<td>大小、错误语义</td>
+</tr>
+<tr>
+<td>6. 审计</td>
+<td>记录 trace/tool/结果</td>
+<td>可追溯</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">传输与部署</h3>
+<table>
+<thead>
+<tr>
+<th>传输</th>
+<th>适合</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stdio</td>
+<td>本地子进程 Server</td>
+<td>stdout 被日志污染、进程生命周期</td>
+</tr>
+<tr>
+<td>Streamable HTTP/SSE</td>
+<td>远程/多 Client</td>
+<td>认证、网络、SSRF、监听地址</td>
+</tr>
+<tr>
+<td>本地 HTTP</td>
+<td>本机工具</td>
+<td>默认监听 <code>0.0.0.0</code> 会暴露局域网</td>
+</tr>
+</tbody>
+</table>
+<p>本地 Server 默认只监听 loopback，远程 Server 必须有认证/授权/限流；不要把密钥放进模型上下文。</p>
+<h3 id="_4">生命周期与能力协商</h3>
+<ul>
+<li>初始化时确认协议版本和 Server 能力；</li>
+<li>工具/资源列表可能变化，需要缓存失效/刷新；</li>
+<li>版本升级后 schema 可能不兼容，要做版本检查；</li>
+<li>连接断开/重连要有状态恢复策略；</li>
+<li>通知（notifications）和请求（requests）要区分。</li>
+</ul>
+<h3 id="_5">安全威胁模型</h3>
+<table>
+<thead>
+<tr>
+<th>威胁</th>
+<th>例子</th>
+<th>防御</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具投毒</td>
+<td>描述里藏指令</td>
+<td>描述签名/审查/不可信处理</td>
+</tr>
+<tr>
+<td>混淆代理</td>
+<td>Server 用高权限替用户执行</td>
+<td>每请求鉴权、最小权限</td>
+</tr>
+<tr>
+<td>凭据透传</td>
+<td>把 token 传给第三方 Server</td>
+<td>不把密钥给模型/Server</td>
+</tr>
+<tr>
+<td>SSRF/内网访问</td>
+<td>远程 Server 拉任意 URL</td>
+<td>出口白名单/网络隔离</td>
+</tr>
+<tr>
+<td>本地暴露</td>
+<td>Server 监听 <code>0.0.0.0</code></td>
+<td>默认 loopback + 认证</td>
+</tr>
+<tr>
+<td>输出注入</td>
+<td>工具返回夹带指令</td>
+<td>数据/指令分离</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">多工具路由</h3>
+<p>工具上百个时，不能把全部 schema 塞给模型：</p>
+<ul>
+<li>按领域/权限分组，先选组再选工具；</li>
+<li>用检索/小模型做候选召回；</li>
+<li>工具描述写清“何时不用”；</li>
+<li>只读工具可并行，写工具需审批/幂等；</li>
+<li>记录工具选择与失败，持续优化描述。</li>
+</ul>
+<h3 id="_7">失败模式与指标</h3>
+<p>常见失败：stdout 日志污染 JSON-RPC、版本不兼容、schema 变化、工具名重复、输出过大、写操作重复、Server 暴露公网。指标包括工具选择准确率、调用成功率、p95、错误率、schema 解析失败率、注入拦截率、连接可用性。</p>
+<h2 id="_8">参考文献</h2>
 <ul>
 <li><a href="https://modelcontextprotocol.io/">Model Context Protocol specification</a>（官方规范）</li>
 <li><a href="https://www.anthropic.com/news/model-context-protocol">Anthropic: Introducing the Model Context Protocol</a>（2024-11）</li>
@@ -168,7 +301,7 @@
 <li><a href="https://platform.openai.com/docs/guides/function-calling">OpenAI function calling</a>（官方文档）</li>
 <li>DSH MCP 连接文档（以本机 DSH 安装版本为准）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_9">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -200,7 +333,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_10">本项目怎么做</h2>
 <p>目前金宝<strong>没有 MCP Server/Client 实现</strong>（公开仓库中未检索到 MCP 代码）。它使用的是自己的教练服务和 DSH 运行时：</p>
 <ul>
 <li><code>tools/dsh-coach-server/lib/index.js</code>：HTTP/SSE 教练服务与工具入口</li>
@@ -221,13 +354,13 @@
 <li>写操作必须有人工审批/白名单；</li>
 <li>本地 Server 不应默认监听公网。</li>
 </ul>
-<h3 id="_6">代码片段（示意）</h3>
+<h3 id="_11">代码片段（示意）</h3>
 <pre><code class="language-js">// 说明性片段：注册一个只读工具
 server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) =&gt; {
   return { content: [{ type: 'text', text: JSON.stringify(await memory.current(matchId)) }] }
 })
 </code></pre>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_12">踩过的坑</h2>
 <ul>
 <li>把 <code>console.log</code> 写到 stdout，stdio 传输的 JSON-RPC 被日志污染。</li>
 <li>Server 版本升级后工具 schema 变化，Client 没有能力协商/版本检查。</li>
@@ -261,10 +394,12 @@ server.tool('get_match_state', { matchId: z.string() }, async ({ matchId }) =&gt
 </ol>
 <p><strong>面试官追问</strong>：MCP 一定比 Function Calling 好吗？<br />
 <strong>答</strong>：不一定。单应用、少量工具时直接 Function Calling 更简单；需要跨 Host 复用、独立进程/权限边界时再上 MCP。</p>
+<p><strong>追问 2：stdio Server 为什么不能随便 <code>console.log</code>？</strong><br />
+<strong>答</strong>：stdio 传输用 stdout 承载 JSON-RPC 消息，日志会污染协议流导致解析失败。日志应写 stderr 或文件；Server 要严格区分协议输出和调试输出。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_8">小结</h2>
+<h2 id="_13">小结</h2>
 <p>MCP 的价值是<strong>标准化的工具/资源边界</strong>。引入前先问：现有工具接口是否已经足够？引入后要补的是版本、权限、审计和错误语义，而不只是“多一个协议”。</p><div class="prevnext-row"><a class="prevnext prev" href="20-agent-design-patterns.html">← 20 Agent 设计模式</a></div>
 </article>
 <footer class="footer">

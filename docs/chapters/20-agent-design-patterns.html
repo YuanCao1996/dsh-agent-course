@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>20 Agent 设计模式 · DSH Agent Course</title>
-<meta name="description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 本项目实际用了哪些模式？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-family:&quot;trebuchet ms&quot;,verdan">
+<meta name="description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 模式如何组合，升级门槛是什么？ 本项目实际用了哪些模式，如何证明选型正确？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-fam">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="20 Agent 设计模式 · DSH Agent Course">
-<meta property="og:description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 本项目实际用了哪些模式？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-family:&quot;trebuchet ms&quot;,verdan">
+<meta property="og:description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 模式如何组合，升级门槛是什么？ 本项目实际用了哪些模式，如何证明选型正确？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-fam">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="20 Agent 设计模式 · DSH Agent Course">
-<meta name="twitter:description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 本项目实际用了哪些模式？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-family:&quot;trebuchet ms&quot;,verdan">
+<meta name="twitter:description" content="本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 模式如何组合，升级门槛是什么？ 本项目实际用了哪些模式，如何证明选型正确？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-fam">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "20 Agent 设计模式", "description": "本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 本项目实际用了哪些模式？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-family:\"trebuchet ms\",verdan", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "20 Agent 设计模式", "description": "本章要回答什么 Agent 常见的设计模式有哪些？ 什么时候该用工作流，什么时候该用自主 Agent？ 模式如何组合，升级门槛是什么？ 本项目实际用了哪些模式，如何证明选型正确？ 概念与问题 Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用： #mermaid-1797067367802{font-fam", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/20-agent-design-patterns.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -38,7 +38,8 @@
 <ul>
 <li>Agent 常见的设计模式有哪些？</li>
 <li>什么时候该用工作流，什么时候该用自主 Agent？</li>
-<li>本项目实际用了哪些模式？</li>
+<li>模式如何组合，升级门槛是什么？</li>
+<li>本项目实际用了哪些模式，如何证明选型正确？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
 <p>Agent 设计模式不是“更复杂的提示词”，而是对控制流的复用：</p>
@@ -87,13 +88,112 @@
 <p><strong>先问：这个任务真的需要 Agent 吗？</strong> 固定流程用工作流往往更便宜、更稳定。</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/20-agent-design-patterns-poster.jpg" aria-label="设计模式：先问需不需要 Agent"><source src="../assets/media/diagrams/chapters/20-agent-design-patterns.mp4" type="video/mp4"><img alt="设计模式：先问需不需要 Agent" src="../assets/media/diagrams/chapters/20-agent-design-patterns.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：先判断任务是否需要 Agent，再在工作流、Agent 和“先不要”之间选型。</em></p>
-<h2 id="_3">参考文献</h2>
+<h3 id="_3">模式选型决策表</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>倾向 Workflow</th>
+<th>倾向 Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>步骤</td>
+<td>固定、可拆分</td>
+<td>需要边做边看</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>少量、确定</td>
+<td>需要动态选择</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>可验证、结构化</td>
+<td>开放、需要探索</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>严格</td>
+<td>可接受更长</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>高/不可逆</td>
+<td>低/可回滚</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>敏感</td>
+<td>可接受多次调用</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>端到端可断言</td>
+<td>需要轨迹/策略评估</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">模式组合</h3>
+<pre><code class="language-text">Routing → Parallelization → Evaluator-optimizer
+        ↘ Orchestrator-workers → ReAct（仅在必要时）
+</code></pre>
+<p>模式不是互斥的：常见组合是“路由先分流，独立子任务并行，最后 evaluator 校验”；ReAct 只留给真正需要动态探索的子任务。</p>
+<h3 id="workflow-agent">从 Workflow 升级到 Agent 的门槛</h3>
+<ol>
+<li>先做 Workflow 基线，记录失败样本；</li>
+<li>失败是否集中在“需要动态选择下一步/工具”；</li>
+<li>是否有评测能比较两种方案；</li>
+<li>是否有预算、终止条件和回滚；</li>
+<li>升级后用同一评测集对比，而不是只看 demo。</li>
+</ol>
+<h3 id="_5">失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过度 Agent 化</td>
+<td>延迟/成本上升，重复播报</td>
+<td>回到 Workflow 基线</td>
+</tr>
+<tr>
+<td>路由太细</td>
+<td>状态一变就找不到阶段</td>
+<td>合并类别/默认路由</td>
+</tr>
+<tr>
+<td>没有 evaluator</td>
+<td>错误建议直接发布</td>
+<td>加规则/模型/人工校验</td>
+</tr>
+<tr>
+<td>模式堆叠</td>
+<td>架构复杂但收益不明</td>
+<td>一次只加一个模式</td>
+</tr>
+<tr>
+<td>把 Workflow 叫 Agent</td>
+<td>成本/预期失真</td>
+<td>明确命名与边界</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">模式指标</h3>
+<p>任务成功率、p95 延迟、单次成本、重复率、人工介入率、失败归因覆盖率、相对基线提升。没有基线，不要宣称“Agent 更好”。</p>
+<h2 id="_7">参考文献</h2>
 <ul>
 <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>（2024-12）</li>
 <li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>（2022-10）</li>
 <li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（约 28k star）</li>
 </ul>
-<h2 id="_4">高赞开源项目</h2>
+<h2 id="_8">高赞开源项目</h2>
 <table>
 <thead>
 <tr>
@@ -125,7 +225,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">本项目怎么做</h2>
+<h2 id="_9">本项目怎么做</h2>
 <p>金宝的主链路更接近<strong>固定阶段路由 + 单 Agent 生成 + 规则校验</strong>：</p>
 <ul>
 <li><code>lol-coaching-plan.js</code>：阶段路由（opening / purchase / death / postAugment 等）</li>
@@ -139,7 +239,7 @@
 <li>建议必须可解释、可去重；</li>
 <li>真实操作被限制在 fixture。</li>
 </ul>
-<h3 id="_6">选型表</h3>
+<h3 id="_10">选型表</h3>
 <table>
 <thead>
 <tr>
@@ -166,7 +266,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_7">踩过的坑</h2>
+<h2 id="_11">踩过的坑</h2>
 <ul>
 <li>为了“Agent 感”引入多步自主循环，结果延迟和重复播报都上升。</li>
 <li>路由分类太细，状态一变化就找不到合适阶段。</li>
@@ -181,7 +281,7 @@
 <p><strong>可继续研究</strong>：研究反思质量：什么时候反思会强化错误，如何用外部验证约束自我评价。</p>
 <p>精读图与 22 章论文地图：<a href="../research-frontier.html">科研前沿索引</a>。</p>
 </blockquote>
-<h2 id="workflow-agent">面试题：什么时候用 Workflow，什么时候用 Agent？</h2>
+<h2 id="workflow-agent_1">面试题：什么时候用 Workflow，什么时候用 Agent？</h2>
 <blockquote>
 <p>来源：<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>、<a href="https://raw.githubusercontent.com/youngyangyang04/llm-master/refs/heads/main/docs/interview/llm/20260506bytedance.md">字节 Agent 四面面经</a>。</p>
 </blockquote>
@@ -197,10 +297,12 @@
 </ol>
 <p><strong>面试官追问</strong>：怎么证明不该用 Agent？<br />
 <strong>答</strong>：列出固定步骤和确定性接口，用 Workflow 先跑基线；如果失败主要集中在“需要动态选择下一步”，再引入 Agent，并用同一评测集对比。</p>
+<p><strong>追问 2：怎么用数据证明 Agent 比 Workflow 好？</strong><br />
+<strong>答</strong>：同一任务集、同一模型/预算、同一评测口径下对比任务成功率、p95、成本、重复率和人工介入率；如果 Agent 只提升 demo 效果但拉高成本/不可预测性，就不算更好。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_8">小结</h2>
+<h2 id="_12">小结</h2>
 <p>模式选择的标准是<strong>可预测性、成本、可验证性</strong>，不是“越自主越先进”。</p><div class="prevnext-row"><a class="prevnext prev" href="19-capstone-safe-operation.html">← 19 Capstone：从建议到安全操作</a><a class="prevnext next" href="21-mcp-and-tool-protocols.html">21 MCP 与工具协议 →</a></div>
 </article>
 <footer class="footer">

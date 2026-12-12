@@ -4,7 +4,8 @@
 
 - Which agent design patterns are worth knowing?
 - When should we use a workflow instead of an autonomous agent?
-- Which patterns does this project actually use?
+- How do patterns compose, and what is the upgrade gate?
+- Which patterns does this project use, and how do we prove the choice?
 
 ## Core concepts
 
@@ -32,6 +33,30 @@ Ask first: does this task really need an agent? A fixed workflow is often cheape
 ![Design pattern choice](../../../../assets/media/diagrams/chapters-en/20-agent-design-patterns.gif)
 
 *Figure: Ask whether the task needs an agent, then choose among workflow, agent and 'not yet'.*
+
+### Pattern selection matrix
+
+| Dimension | Workflow | Agent |
+|---|---|---|
+| Steps | Fixed, separable | Observe-and-decide |
+| Tools | Few, known | Dynamic selection |
+| Output | Verifiable/structured | Open exploration |
+| Latency | Strict | Longer acceptable |
+| Risk | High/irreversible | Low/reversible |
+| Cost | Sensitive | Multiple calls acceptable |
+| Evaluation | End-to-end assertions | Trajectory/policy evaluation |
+
+### Pattern composition
+
+Routing → parallelization → evaluator-optimizer; orchestrator-workers only when decomposition is dynamic; ReAct only for subtasks that truly need feedback-driven exploration. Patterns are combinable, not mutually exclusive.
+
+### Upgrade gate from workflow to agent
+
+Run a workflow baseline and collect failures; check whether failures concentrate on dynamic next-step/tool selection; confirm an evaluation can compare both; add budget/termination/rollback; compare on the same evaluation set, not a demo.
+
+### Failure modes and metrics
+
+Over-agentification, over-fine routing, missing evaluator, pattern stacking, and calling a workflow an agent. Track task success, p95, cost, duplicate rate, human intervention, failure-attribution coverage, and improvement over baseline. Without a baseline, do not claim “agent is better.”
 
 ## References
 
@@ -92,6 +117,9 @@ It deliberately avoids an autonomous free-planning loop because match state chan
 
 **Follow-up**: How do you prove an Agent is unnecessary?  
 **Answer**: List the fixed steps and deterministic interfaces, build a workflow baseline, and introduce an Agent only if failures concentrate on dynamic next-step selection; compare on the same evaluation set.
+
+**Follow-up 2: How do you use data to prove an Agent beats a workflow?**  
+**Answer**: Compare task success, p95, cost, duplicate rate and human intervention on the same tasks/models/budget. If it only improves a demo while raising cost or unpredictability, it is not better.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

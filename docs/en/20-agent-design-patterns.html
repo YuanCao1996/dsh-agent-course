@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>20 Agent Design Patterns · DSH Agent Course</title>
-<meta name="description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? Which patterns does this">
+<meta name="description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? How do patterns compose,">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/en/20-agent-design-patterns.html">
 <link rel="alternate" hreflang="en" href="https://yuancao1996.github.io/dsh-agent-course/en/20-agent-design-patterns.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="20 Agent Design Patterns · DSH Agent Course">
-<meta property="og:description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? Which patterns does this">
+<meta property="og:description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? How do patterns compose,">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/en/20-agent-design-patterns.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="20 Agent Design Patterns · DSH Agent Course">
-<meta name="twitter:description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? Which patterns does this">
+<meta name="twitter:description" content="What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? How do patterns compose,">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "20 Agent Design Patterns", "description": "What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? Which patterns does this", "url": "https://yuancao1996.github.io/dsh-agent-course/en/20-agent-design-patterns.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "20 Agent Design Patterns", "description": "What this chapter answers Which agent design patterns are worth knowing? When should we use a workflow instead of an autonomous agent? How do patterns compose,", "url": "https://yuancao1996.github.io/dsh-agent-course/en/20-agent-design-patterns.html", "inLanguage": "en", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="">
@@ -38,7 +38,8 @@
 <ul>
 <li>Which agent design patterns are worth knowing?</li>
 <li>When should we use a workflow instead of an autonomous agent?</li>
-<li>Which patterns does this project actually use?</li>
+<li>How do patterns compose, and what is the upgrade gate?</li>
+<li>Which patterns does this project use, and how do we prove the choice?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
 <p>Design patterns are reusable control-flow choices:</p>
@@ -87,6 +88,59 @@
 <p>Ask first: does this task really need an agent? A fixed workflow is often cheaper and more reliable.</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/20-agent-design-patterns-poster.jpg" aria-label="Design pattern choice"><source src="../assets/media/diagrams/chapters-en/20-agent-design-patterns.mp4" type="video/mp4"><img alt="Design pattern choice" src="../assets/media/diagrams/chapters-en/20-agent-design-patterns.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: Ask whether the task needs an agent, then choose among workflow, agent and 'not yet'.</em></p>
+<h3 id="pattern-selection-matrix">Pattern selection matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Workflow</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps</td>
+<td>Fixed, separable</td>
+<td>Observe-and-decide</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Few, known</td>
+<td>Dynamic selection</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Verifiable/structured</td>
+<td>Open exploration</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Strict</td>
+<td>Longer acceptable</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>High/irreversible</td>
+<td>Low/reversible</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Sensitive</td>
+<td>Multiple calls acceptable</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>End-to-end assertions</td>
+<td>Trajectory/policy evaluation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pattern-composition">Pattern composition</h3>
+<p>Routing → parallelization → evaluator-optimizer; orchestrator-workers only when decomposition is dynamic; ReAct only for subtasks that truly need feedback-driven exploration. Patterns are combinable, not mutually exclusive.</p>
+<h3 id="upgrade-gate-from-workflow-to-agent">Upgrade gate from workflow to agent</h3>
+<p>Run a workflow baseline and collect failures; check whether failures concentrate on dynamic next-step/tool selection; confirm an evaluation can compare both; add budget/termination/rollback; compare on the same evaluation set, not a demo.</p>
+<h3 id="failure-modes-and-metrics">Failure modes and metrics</h3>
+<p>Over-agentification, over-fine routing, missing evaluator, pattern stacking, and calling a workflow an agent. Track task success, p95, cost, duplicate rate, human intervention, failure-attribution coverage, and improvement over baseline. Without a baseline, do not claim “agent is better.”</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> (2024-12)</li>
@@ -163,6 +217,8 @@
 4. <strong>Trade-offs</strong>: Agents are flexible but slower, costlier, and less predictable; workflows are controllable but cannot cover open tasks. Choose by predictability, cost, and verifiability, not autonomy.</p>
 <p><strong>Follow-up</strong>: How do you prove an Agent is unnecessary?<br />
 <strong>Answer</strong>: List the fixed steps and deterministic interfaces, build a workflow baseline, and introduce an Agent only if failures concentrate on dynamic next-step selection; compare on the same evaluation set.</p>
+<p><strong>Follow-up 2: How do you use data to prove an Agent beats a workflow?</strong><br />
+<strong>Answer</strong>: Compare task success, p95, cost, duplicate rate and human intervention on the same tasks/models/budget. If it only improves a demo while raising cost or unpredictability, it is not better.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

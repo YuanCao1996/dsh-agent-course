@@ -38,6 +38,8 @@
 <ul>
 <li>What problem does MCP solve, and how is it different from plain function calling?</li>
 <li>What are Host, Client, Server, Tool, Resource and Prompt?</li>
+<li>What is the lifecycle and capability negotiation of an MCP call?</li>
+<li>How do you choose stdio vs HTTP, and where are the security boundaries?</li>
 <li>How far is this project's tool interface from MCP?</li>
 </ul>
 <h2 id="core-concepts">Core concepts</h2>
@@ -150,6 +152,58 @@
 }
 </code></pre>
 <p>At minimum: unique name, clear description, input/output schema, error semantics, side-effect declaration, permissions and timeout, and an idempotency/retry policy.</p>
+<h3 id="an-mcp-call-trace">An MCP call trace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Initialize</td>
+<td>Client connects; versions/capabilities exchanged</td>
+<td>Compatibility</td>
+</tr>
+<tr>
+<td>2. Discover</td>
+<td><code>tools/list</code> / <code>resources/list</code></td>
+<td>Schema parseable</td>
+</tr>
+<tr>
+<td>3. Select</td>
+<td>Host/model selects a tool</td>
+<td>Routing/allowlist</td>
+</tr>
+<tr>
+<td>4. Call</td>
+<td><code>tools/call</code> + arguments</td>
+<td>Schema, permission, timeout</td>
+</tr>
+<tr>
+<td>5. Return</td>
+<td>Structured content/error</td>
+<td>Size and error semantics</td>
+</tr>
+<tr>
+<td>6. Audit</td>
+<td>Record trace/tool/result</td>
+<td>Traceable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="transport-and-deployment">Transport and deployment</h3>
+<p>stdio for local child-process servers (beware stdout pollution); Streamable HTTP/SSE for remote/multi-client (auth, SSRF, bind address); local HTTP must bind loopback by default. Remote servers need authentication, authorization and rate limits; never put secrets in model context.</p>
+<h3 id="lifecycle-and-capability-negotiation">Lifecycle and capability negotiation</h3>
+<p>Confirm protocol version and capabilities at initialization; refresh cached tool/resource lists; version-check schema changes; define reconnect/state recovery; distinguish notifications from requests.</p>
+<h3 id="security-threat-model">Security threat model</h3>
+<p>Tool poisoning, confused deputy, credential passthrough, SSRF/internal access, local server exposure, and output injection. Defend with description review/signing, per-request authorization, least privilege, host-only secrets, egress allowlists, loopback binding and data/instruction separation.</p>
+<h3 id="many-tool-routing">Many-tool routing</h3>
+<p>Group by domain/permission, retrieve candidates instead of sending all schemas, write “when not to use” descriptions, parallelize reads but gate writes, and log selection/failures.</p>
+<h3 id="failure-modes-and-metrics">Failure modes and metrics</h3>
+<p>stdout log pollution, version/schema incompatibility, duplicate/blurry tool names, oversized output, duplicate writes and public exposure. Track selection accuracy, call success, p95, schema-parse/error rate, injection blocks and connection availability.</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters-en/21-mcp-and-tool-protocols-poster.jpg" aria-label="MCP boundary"><source src="../assets/media/diagrams/chapters-en/21-mcp-and-tool-protocols.mp4" type="video/mp4"><img alt="MCP boundary" src="../assets/media/diagrams/chapters-en/21-mcp-and-tool-protocols.gif" loading="lazy" decoding="async"></video></p>
 <p><em>Figure: M×N integration collapses into an M+N protocol boundary; Host talks to Client, and Server exposes Tools, Resources and Prompts.</em></p>
 <h2 id="references">References</h2>
@@ -239,6 +293,8 @@ Stage prompt -&gt; MCP Prompt
 4. <strong>Trade-offs</strong>: MCP improves reuse and governance but adds protocol, version, permission, and audit complexity. With many tools, route/group them; do not put hundreds of descriptions in context. Never put secrets in model context; writes need approval and idempotency.</p>
 <p><strong>Follow-up</strong>: Is MCP always better than function calling?<br />
 <strong>Answer</strong>: No. For a single app with a few tools, direct function calling is simpler; use MCP when multiple Hosts need reusable tools with process and permission boundaries.</p>
+<p><strong>Follow-up 2: Why can't a stdio server just use <code>console.log</code>?</strong><br />
+<strong>Answer</strong>: stdio uses stdout for JSON-RPC frames; logs pollute the protocol stream and break parsing. Send logs to stderr or files, and keep protocol output separate from debug output.</p>
 <blockquote>
 <p>Full index: <a href="interview-questions.html">Interview questions</a>.</p>
 </blockquote>

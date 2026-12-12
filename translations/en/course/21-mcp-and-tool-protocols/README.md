@@ -4,6 +4,8 @@
 
 - What problem does MCP solve, and how is it different from plain function calling?
 - What are Host, Client, Server, Tool, Resource and Prompt?
+- What is the lifecycle and capability negotiation of an MCP call?
+- How do you choose stdio vs HTTP, and where are the security boundaries?
 - How far is this project's tool interface from MCP?
 
 ## Core concepts
@@ -63,6 +65,37 @@ MCP does not replace function calling: the model still chooses a tool and argume
 ```
 
 At minimum: unique name, clear description, input/output schema, error semantics, side-effect declaration, permissions and timeout, and an idempotency/retry policy.
+
+### An MCP call trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Initialize | Client connects; versions/capabilities exchanged | Compatibility |
+| 2. Discover | `tools/list` / `resources/list` | Schema parseable |
+| 3. Select | Host/model selects a tool | Routing/allowlist |
+| 4. Call | `tools/call` + arguments | Schema, permission, timeout |
+| 5. Return | Structured content/error | Size and error semantics |
+| 6. Audit | Record trace/tool/result | Traceable |
+
+### Transport and deployment
+
+stdio for local child-process servers (beware stdout pollution); Streamable HTTP/SSE for remote/multi-client (auth, SSRF, bind address); local HTTP must bind loopback by default. Remote servers need authentication, authorization and rate limits; never put secrets in model context.
+
+### Lifecycle and capability negotiation
+
+Confirm protocol version and capabilities at initialization; refresh cached tool/resource lists; version-check schema changes; define reconnect/state recovery; distinguish notifications from requests.
+
+### Security threat model
+
+Tool poisoning, confused deputy, credential passthrough, SSRF/internal access, local server exposure, and output injection. Defend with description review/signing, per-request authorization, least privilege, host-only secrets, egress allowlists, loopback binding and data/instruction separation.
+
+### Many-tool routing
+
+Group by domain/permission, retrieve candidates instead of sending all schemas, write “when not to use” descriptions, parallelize reads but gate writes, and log selection/failures.
+
+### Failure modes and metrics
+
+stdout log pollution, version/schema incompatibility, duplicate/blurry tool names, oversized output, duplicate writes and public exposure. Track selection accuracy, call success, p95, schema-parse/error rate, injection blocks and connection availability.
 
 ![MCP boundary](../../../../assets/media/diagrams/chapters-en/21-mcp-and-tool-protocols.gif)
 
@@ -141,6 +174,9 @@ Safety boundary: do not expose real-client input automation, do not put account 
 
 **Follow-up**: Is MCP always better than function calling?  
 **Answer**: No. For a single app with a few tools, direct function calling is simpler; use MCP when multiple Hosts need reusable tools with process and permission boundaries.
+
+**Follow-up 2: Why can't a stdio server just use `console.log`?**  
+**Answer**: stdio uses stdout for JSON-RPC frames; logs pollute the protocol stream and break parsing. Send logs to stderr or files, and keep protocol output separate from debug output.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
