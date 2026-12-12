@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>05 游戏 Agent fixture · DSH Agent Course</title>
-<meta name="description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 本项目如何从对局数据走到建议？ 概念与问题 真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。 更安全">
+<meta name="description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 仿真到底验证什么、不验证什么？ 一条回放从录制到报告经过哪些步骤？ 如何防止仿真误连真实客户端？ 概念与问题 真实">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html">
 <link rel="alternate" hreflang="zh-CN" href="https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DSH Agent Course">
 <meta property="og:type" content="article">
 <meta property="og:title" content="05 游戏 Agent fixture · DSH Agent Course">
-<meta property="og:description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 本项目如何从对局数据走到建议？ 概念与问题 真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。 更安全">
+<meta property="og:description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 仿真到底验证什么、不验证什么？ 一条回放从录制到报告经过哪些步骤？ 如何防止仿真误连真实客户端？ 概念与问题 真实">
 <meta property="og:url" content="https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html">
 <meta property="og:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="05 游戏 Agent fixture · DSH Agent Course">
-<meta name="twitter:description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 本项目如何从对局数据走到建议？ 概念与问题 真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。 更安全">
+<meta name="twitter:description" content="安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 仿真到底验证什么、不验证什么？ 一条回放从录制到报告经过哪些步骤？ 如何防止仿真误连真实客户端？ 概念与问题 真实">
 <meta name="twitter:image" content="https://yuancao1996.github.io/dsh-agent-course/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "05 游戏 Agent fixture", "description": "安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 本项目如何从对局数据走到建议？ 概念与问题 真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。 更安全", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "05 游戏 Agent fixture", "description": "安全边界：本章只讨论 fixture + 假 LCU/Live API ，不连接真实客户端。 本章要回答什么 游戏 Agent 的观察、决策、执行闭环是什么？ 为什么要先做仿真，而不是直接接真实客户端？ 仿真到底验证什么、不验证什么？ 一条回放从录制到报告经过哪些步骤？ 如何防止仿真误连真实客户端？ 概念与问题 真实", "url": "https://yuancao1996.github.io/dsh-agent-course/chapters/05-game-agent-fixture.html", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "isPartOf": {"@type": "Course", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "provider": {"@type": "Organization", "name": "DSH Agent Course", "url": "https://yuancao1996.github.io/dsh-agent-course/"}, "author": {"@type": "Person", "name": "YuanCao1996", "url": "https://github.com/YuanCao1996"}, "sameAs": "https://github.com/YuanCao1996/dsh-agent-course"}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
@@ -41,7 +41,9 @@
 <ul>
 <li>游戏 Agent 的观察、决策、执行闭环是什么？</li>
 <li>为什么要先做仿真，而不是直接接真实客户端？</li>
-<li>本项目如何从对局数据走到建议？</li>
+<li>仿真到底验证什么、不验证什么？</li>
+<li>一条回放从录制到报告经过哪些步骤？</li>
+<li>如何防止仿真误连真实客户端？</li>
 </ul>
 <h2 id="_2">概念与问题</h2>
 <p>真实 LoL 对局不可重复、变化快，自动操作还有账号和合规风险。<br />
@@ -133,6 +135,191 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 <p>这些工具只做本地开发调试，不进产品包，也不操作真实客户端。</p>
 <p><video class="diagram-video" autoplay loop muted playsinline preload="metadata" poster="../assets/media/diagrams/chapters/05-game-agent-fixture-poster.jpg" aria-label="游戏 Agent 仿真：录制、假 API 与 fixture"><source src="../assets/media/diagrams/chapters/05-game-agent-fixture.mp4" type="video/mp4"><img alt="游戏 Agent 仿真：录制、假 API 与 fixture" src="../assets/media/diagrams/chapters/05-game-agent-fixture.gif" loading="lazy" decoding="async"></video></p>
 <p><em>图：录制、假 LCU/Live、fixture 与 collector 的隔离回路；真实客户端在运行时拒绝启动仿真。</em></p>
+<h3 id="trace">一条回放 trace</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生什么</th>
+<th>产物/检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 录制</td>
+<td><code>record-match.mjs</code> 记录 LCU/Live 时间线与截图</td>
+<td><code>timeline.jsonl</code>、时间戳、事件类型</td>
+</tr>
+<tr>
+<td>2. 启动隔离</td>
+<td>检查真实客户端不存在；启动假 LCU/Live 和 fixture</td>
+<td>端口 2999 可用、无真实进程</td>
+</tr>
+<tr>
+<td>3. 回放</td>
+<td>假客户端按时间线推进状态</td>
+<td>事件顺序、时钟、重复次数</td>
+</tr>
+<tr>
+<td>4. 跑真实逻辑</td>
+<td>真实 <code>collector</code> / <code>main</code> / overlay 消费假数据</td>
+<td>断言 <code>offer/pick/phase</code>、截图</td>
+</tr>
+<tr>
+<td>5. 报告</td>
+<td>生成通过/失败、截图差异、耗时</td>
+<td>可复现报告，不是一句“看起来正常”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键是“真实产品逻辑不改”</strong>：只替换数据源和窗口，不替换被测的 collector/plan/overlay。</p>
+<h3 id="_11">仿真测试矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>固定什么</th>
+<th>能证明什么</th>
+<th>不能证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单元测试</td>
+<td>输入/输出</td>
+<td>纯函数、解析、归一化</td>
+<td>真实时序、UI</td>
+</tr>
+<tr>
+<td>契约测试</td>
+<td>假 API 响应</td>
+<td>接口字段、错误处理</td>
+<td>模型质量</td>
+</tr>
+<tr>
+<td>回放测试</td>
+<td>时间线 + 假客户端</td>
+<td>采集、阶段、去重、建议生成</td>
+<td>真实对局胜率</td>
+</tr>
+<tr>
+<td>UI/截图回归</td>
+<td>固定窗口/帧</td>
+<td>悬浮窗渲染、OCR 区域</td>
+<td>真实分辨率/性能</td>
+</tr>
+<tr>
+<td>真机小流量</td>
+<td>真实客户端</td>
+<td>真实环境适配</td>
+<td>可重复性、安全性</td>
+</tr>
+</tbody>
+</table>
+<p>越往下越接近真实，但越难复现；不要用上层结果冒充下层结论。</p>
+<h3 id="_12">仿真安全门</h3>
+<p>启动前至少检查：</p>
+<ul>
+<li><strong>真实客户端不在运行</strong>；否则假 Live 的 2999 端口会冲突，也可能误读真实数据；</li>
+<li><strong>fixture 在前台</strong>；否则截图/OCR 抓到的是桌面或其他窗口；</li>
+<li><strong>仿真工具不进产品包</strong>；发布物里不能出现 <code>fake-client</code>、<code>fixture</code>、自动操作脚本；</li>
+<li><strong>不执行真实键鼠</strong>；fixture 内的动作只影响受控窗口；</li>
+<li><strong>日志脱敏</strong>；录制的玩家名、聊天、截图按隐私要求处理。</li>
+</ul>
+<p>这五条不是“最佳实践”，是仿真不越界的底线。</p>
+<h3 id="_13">可重复性的四个控制</h3>
+<table>
+<thead>
+<tr>
+<th>控制</th>
+<th>做法</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时钟</td>
+<td>固定时间步/虚拟时钟，不用 <code>Date.now()</code> 直接驱动</td>
+<td>同一时间线每次一致</td>
+</tr>
+<tr>
+<td>随机</td>
+<td>固定 seed；模型用固定回复或录制回放</td>
+<td>排除随机波动</td>
+</tr>
+<tr>
+<td>帧</td>
+<td>按帧/事件推进，不按真实墙钟</td>
+<td>可暂停、可单步</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>timeline 哈希 + fixture 版本</td>
+<td>确认两次跑的是同一实验</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">常见失败模式</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回放缺玩家</td>
+<td>Live <code>allPlayers</code> 只有本人</td>
+<td>录制时检查数据完整性</td>
+</tr>
+<tr>
+<td>端口冲突</td>
+<td>假 Live 启动失败</td>
+<td>先检测/关闭真实客户端</td>
+</tr>
+<tr>
+<td>窗口失焦</td>
+<td>OCR 抓到桌面</td>
+<td>前台检查 + 失败重试/中止</td>
+</tr>
+<tr>
+<td>动画干扰</td>
+<td><code>card-watch</code> 读到 hover/选中态</td>
+<td>冻结帧、高亮隔离、按稳定帧采样</td>
+</tr>
+<tr>
+<td>时钟漂移</td>
+<td>事件顺序对不上</td>
+<td>虚拟时钟/时间线排序</td>
+</tr>
+<tr>
+<td>旧 timeline</td>
+<td>代码已变，回放仍用旧数据</td>
+<td>记录版本/哈希，升级后重录</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_15">仿真指标</h3>
+<ul>
+<li>回放确定性：同一 timeline 连续跑 N 次结果一致率；</li>
+<li>断言通过率：<code>offer/pick/phase</code> 与预期一致的比例；</li>
+<li>OCR/识别稳定性：同一帧多次识别的一致率；</li>
+<li>flake rate：无代码改动却偶发失败的比例；</li>
+<li>覆盖率：录到的阶段/事件类型是否覆盖主要分支；</li>
+<li>回放耗时：一次全链路跑多久。</li>
+</ul>
+<h3 id="sim2real-gap">sim2real gap</h3>
+<p>仿真通过不代表真实可用。典型差距：</p>
+<ul>
+<li>真实客户端版本/字段变化；</li>
+<li>分辨率、DPI、窗口模式变化；</li>
+<li>真实网络延迟、模型延迟、并发；</li>
+<li>玩家行为与录制分布不同；</li>
+<li>反作弊/合规边界。</li>
+</ul>
+<p>所以仿真报告要写清“验证了哪一层”，线上还要小流量验证。相关讨论见第 18 章。</p>
 <h2 id="lumine-2">相关工作：Lumine 2</h2>
 <p>Lumine 2（2026-11）展示了端到端“像素 → 键鼠”的通用游戏 Agent：720p/5Hz 观察、30Hz 动作、SASH 双时间尺度记忆，在完整 AAA 游戏上做长程评测。</p>
 <p>它和本项目的选择相反：Lumine 2 直接操作真实游戏，而金宝只做建议，并把操作限制在 fixture。把它作为“能力上限与安全边界”的对照案例，而不是可照搬的实现。</p>
@@ -140,7 +327,7 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 <li><a href="https://yuancao1996.github.io/dsh-agent-course/lumine2-case-study.html">Lumine 2 案例拆解</a></li>
 <li>技术报告：https://arxiv.org/abs/2612.02332</li>
 </ul>
-<h2 id="_11">踩过的坑</h2>
+<h2 id="_16">踩过的坑</h2>
 <ul>
 <li>自定义/人机局的 Live <code>allPlayers</code> 可能只有本人，导致回放没有敌方数据。</li>
 <li>假 Live 占用 2999，与真实对局冲突；仿真前必须关闭真实客户端。</li>
@@ -173,10 +360,12 @@ run-full.mjs         假客户端 + fixture + 真实 main/overlay
 </ol>
 <p><strong>面试官追问</strong>：为什么不直接连真实客户端测？<br />
 <strong>答</strong>：不可重复、有账号/合规风险，而且真实操作会越过安全边界；fixture 是工程选择，不是能力妥协。</p>
+<p><strong>追问 2：回放通过就能说明线上有效吗？</strong><br />
+<strong>答</strong>：不能。回放只证明固定输入下的接口、时序和回归；真实版本、分辨率、网络、玩家分布都可能不同。要写清仿真覆盖到哪一层，并保留线上小流量验证。</p>
 <blockquote>
 <p>完整题目与来源：<a href="../interview-questions.html">面试题索引</a>。</p>
 </blockquote>
-<h2 id="_12">小结</h2>
+<h2 id="_17">小结</h2>
 <p>游戏 Agent 的难点不是“让模型说一句建议”，而是<strong>稳定的数据采集 + 可复现的仿真 + 可验证的动作/评测闭环</strong>。</p><div class="prevnext-row"><a class="prevnext prev" href="04-tool-use-and-react.html">← 04 工具调用与 ReAct</a><a class="prevnext next" href="06-context-engineering.html">06 上下文工程 →</a></div>
 </article>
 <footer class="footer">

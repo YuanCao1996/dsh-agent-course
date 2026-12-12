@@ -6,7 +6,9 @@
 
 - What are the observation, decision and execution loops of a game agent?
 - Why use simulation before connecting a real client?
-- How does Jinbao go from match data to advice?
+- What does simulation prove, and what does it not prove?
+- What steps does a replay take from recording to report?
+- How do you prevent simulation from touching a real client?
 
 ## Core concepts
 
@@ -33,6 +35,63 @@ run-full.mjs      fake client + fixture + real main/overlay
 ![Game agent fixture](../../../../assets/media/diagrams/chapters-en/05-game-agent-fixture.gif)
 
 *Figure: Record → fake LCU/Live → fixture → collector inside the local simulation boundary; a running real client aborts the run.*
+
+### A replay trace
+
+| Stage | What happens | Artifact/check |
+|---|---|---|
+| 1. Record | `record-match.mjs` records LCU/Live timeline and frames | `timeline.jsonl`, timestamps, event types |
+| 2. Isolate | Check no real client; start fake LCU/Live and fixture | Port 2999 free, no real process |
+| 3. Replay | Fake client advances state from the timeline | Event order, clock, repeat count |
+| 4. Run real logic | Real collector/main/overlay consume fake data | Assert `offer/pick/phase`, screenshots |
+| 5. Report | Pass/fail, screenshot diff, latency | Reproducible report, not “looks fine” |
+
+The key is **replacing data sources, not product logic**: the collector/plan/overlay under test stay real.
+
+### Simulation test matrix
+
+| Layer | What is fixed | Proves | Does not prove |
+|---|---|---|---|
+| Unit | Inputs/outputs | Pure functions, parsing, normalization | Real timing, UI |
+| Contract | Fake API responses | Fields, error handling | Model quality |
+| Replay | Timeline + fake client | Collection, stages, dedupe, advice | Real win rate |
+| UI/screenshot | Fixed window/frames | Overlay rendering, OCR regions | Real resolution/performance |
+| Live canary | Real client | Real-environment adaptation | Reproducibility, safety |
+
+The lower you go, the closer to reality but the harder to reproduce. Do not pass off one layer's result as another's.
+
+### Safety gates
+
+Before starting:
+
+- **No real client running**; port 2999 conflicts and real data may leak in.
+- **Fixture is foreground**; otherwise OCR captures the desktop or another window.
+- **Simulation tooling is not in the product package**; no `fake-client`, `fixture`, or automation scripts in releases.
+- **No real keyboard/mouse input**; fixture actions affect only the controlled window.
+- **Logs are redacted**; player names, chat and screenshots follow privacy rules.
+
+These are not “best practices”; they are the boundary of simulation.
+
+### Four reproducibility controls
+
+| Control | Practice | Purpose |
+|---|---|---|
+| Clock | Fixed timestep/virtual clock, not raw `Date.now()` | Same timeline every run |
+| Random | Fixed seed; fixed model replies or recorded replay | Remove random variance |
+| Frames | Step by frame/event, not wall clock | Pause and single-step |
+| Input | Timeline hash + fixture version | Confirm the same experiment |
+
+### Common failure modes
+
+Missing players in `allPlayers`, port conflicts, lost foreground, hover/selection animation confusing card OCR, clock drift, stale timelines. Each needs a preflight check or a recorded-version guard.
+
+### Simulation metrics
+
+Replay determinism, assertion pass rate, OCR stability, flake rate, coverage of stages/event types, and full-run latency.
+
+### The sim2real gap
+
+Passing replay does not mean real-world validity: client versions/fields, resolution/DPI/window mode, network/model latency, player distribution, anti-cheat/compliance can all differ. State which layer the report covers; validate with a live canary. See Chapter 18.
 
 ## References
 
@@ -106,6 +165,9 @@ It makes the opposite choice from this project: Lumine 2 operates a real game, w
 
 **Follow-up**: Why not test against the real client?  
 **Answer**: It is not reproducible, has account/compliance risk, and real input crosses the safety boundary. The fixture is an engineering choice, not a capability compromise.
+
+**Follow-up 2: Does passing replay prove the online system works?**  
+**Answer**: No. Replay proves interfaces, timing and regression under fixed input. Client versions, resolution, network, player distribution and compliance can differ. State the coverage and keep a live canary.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 

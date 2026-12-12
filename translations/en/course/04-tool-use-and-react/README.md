@@ -3,7 +3,9 @@
 ## What this chapter answers
 
 - How should a tool's input/output contract be designed?
-- How are observations fed back to the model?
+- How are observations fed back, and how do you prevent the model from “writing” them?
+- What do you do when the model picks the wrong tool, passes bad arguments, or the tool fails?
+- How should parallel calls, read/write dependencies and idempotency be designed?
 - Why do tool calls need stop conditions and safety boundaries?
 
 ## Core concepts
@@ -31,6 +33,60 @@ sequenceDiagram
 ![ReAct and tool contract](../../../../assets/media/diagrams/chapters-en/04-tool-use-and-react.gif)
 
 *Figure: Thought and action are separated by the tool contract; Observation is a real tool result.*
+
+### A complete tool-call trace
+
+| Stage | What happens | Engineering check |
+|---|---|---|
+| 1. Proposal | Model emits `name + arguments` | Is the tool in the registry? Is the JSON parseable? |
+| 2. Validation | Schema, required fields, enums, ranges, permissions | Return a structured error; do not execute side effects |
+| 3. Execution | Timeout, retry, idempotency key, concurrency | Reads may parallelize; writes serialize or become idempotent |
+| 4. Observation | Real result, error code, truncation flag, source | Never model-written; truncate or page oversized output |
+| 5. Next step | Model continues or stops | Stop on repeated failure, no progress, or budget exhaustion |
+
+A common bug is wrapping a failed tool call as “done for you.” **Failure must be fed back as failure**, otherwise the model continues on a false fact.
+
+### Tool contract checklist
+
+| Field | Question | Anti-pattern |
+|---|---|---|
+| `name` | Unique, readable, action-oriented | `do_stuff` |
+| `description` | When to use / not use / boundaries | “Queries information” |
+| `input schema` | Types, required, enums, ranges, formats | Arguments in free text |
+| `output schema` | Success/failure structure and error codes | A single string |
+| `timeout` | When is it failed, and what then? | Wait forever |
+| `idempotency` | Can retry duplicate a purchase/broadcast? | No idempotency key |
+| `permissions` | Who can call it, on which resources? | Tool decides its own permission |
+| `return policy` | Which fields reach the model vs logs only | Secrets/raw privacy in context |
+
+### Four rules for observations
+
+1. **Real**: only from tool execution, never host/model invention.
+2. **Structured**: success/failure, error code, retryability, source and timestamp.
+3. **Bounded**: truncate, page or summarize long output and mark `truncated`.
+4. **Traceable**: key claims point back to tool name, arguments and returned snippet.
+
+### Wrong tool, bad arguments, tool errors
+
+| Problem | First move | Do not |
+|---|---|---|
+| Wrong tool | Tighten descriptions, route tools, shrink candidates | Only add “choose correctly” |
+| Missing/bad args | Schema validation with field-level errors | Silently fill defaults |
+| Timeout | Timeout, retry/degrade, tell the model “unavailable” | Retry forever |
+| Empty result | Separate “no result” from “call failed” | Invent a result |
+| Duplicate side effect | Idempotency key, dedupe, serialize writes | Auto-retry non-idempotent writes |
+| Untrusted output | Treat as data, check injection, isolate | Treat tool output as system instructions |
+
+### Reads, parallelism and idempotency
+
+- Multiple **read-only** tools can run in parallel, but respect backend limits and result-merge order.
+- Writes either serialize or use idempotency keys to avoid duplicate effects on retry.
+- Dependent calls must not be parallelized; build/check the dependency DAG first.
+- Return order is not causality; the model should not assemble facts by “who returned first.”
+
+### Tool-call metrics
+
+Tool-selection accuracy, schema pass rate, tool success/error rate, retry/degrade rate, p95 call latency, duplicate-side-effect rate, observation truncation rate. Always read them with task success: a successful call is not a successful task.
 
 ## References
 
@@ -92,6 +148,9 @@ Jinbao exposes structured coaching capabilities instead of arbitrary mouse coord
 
 **Follow-up**: What if the model invents a tool?  
 **Answer**: The executor only accepts the registry; unknown tools are blocked. Schema and descriptions reduce hallucination, but never assume 100% correctness.
+
+**Follow-up 2: What if tool output is untrusted?**  
+**Answer**: Treat tool output as **data**, not instructions. Separate system instructions, user input and tool output; gate high-risk side effects through host permissions/approval; bound length, check injection and mark provenance.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
