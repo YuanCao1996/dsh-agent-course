@@ -3,7 +3,8 @@
 ## What this chapter answers
 
 - How do we verify a plugin still works after packaging?
-- How are versions, compatibility and file lists managed?
+- Which assets should a release contain, and how is integrity checked?
+- How are versions, compatibility, upgrades and rollback managed?
 - Why do development directories and packed bundles behave differently?
 
 ## Core concepts
@@ -28,6 +29,38 @@ flowchart LR
 ![Plugin release](../../../../assets/media/diagrams/chapters-en/15-plugin-testing-release.gif)
 
 *Figure: Release chain from a clean worktree to new-session verification and rollback; application/warnings decide what is live.*
+
+### A release trace
+
+| Stage | What happens | Check |
+|---|---|---|
+| 1. Clean build | Build from clean worktree/fixed deps | No WIP; reproducible |
+| 2. Pack | Full/app/patch assets | `files` complete |
+| 3. Integrity | checksum, signature, manifest | Matches the release |
+| 4. Install | Clean profile/environment | No residue; right version |
+| 5. New session | Host/Client load; smoke test | Capability works |
+| 6. Restart | Package replacement path | Change is live |
+| 7. Rollback | Revert to previous version | Data/config compatible |
+
+### Release asset matrix
+
+Full package (runtime + app + assets), app-layer package (business code/assets), patch package (diff), manifest/checksum/signature, and release notes. Shipping only the main package and missing app/patch assets is a common incident.
+
+### Reproducible build
+
+Pin Node/pnpm/dependencies and lockfile; build from a clean worktree; record commit, version and build time; make artifact hashes recomputable; never fetch unpinned versions during build.
+
+### Version and compatibility
+
+Use semantic versioning; state the supported DSH runtime/Cordis range; document breaking changes and migration; check tag/registry conflicts before release; state whether a restart is required.
+
+### Upgrade and rollback
+
+Check old-config migration, old-data compatibility, downgrade safety, retained previous artifacts/signatures/manifests, and recovery from an interrupted install. Rollback means **a verified previous artifact**, not “publish another version.”
+
+### Failure modes and metrics
+
+Missing files, version conflicts, signature/manifest mismatch, subset-only tests, install logs treated as acceptance, and no rollback asset. Track reproducible-build rate, install success, new-session activation, upgrade/rollback success, 24h error rate and rollback time.
 
 ## References
 
@@ -86,6 +119,9 @@ Jinbao has a separate release pipeline:
 
 **Follow-up**: Why do dev and packaged behavior differ?  
 **Answer**: File lists, dependencies, Client modules, asset paths, signing, and permissions can differ; test the packaged artifact, not only the source tree.
+
+**Follow-up 2: What if the installer signature/manifest does not match?**  
+**Answer**: Do not bypass the check. Regenerate the manifest/checksum, sign with the correct key, and re-verify install plus new session in a clean environment; keep the previous rollback artifact and determine whether the mismatch came from build, transport, or cache.
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
