@@ -209,7 +209,7 @@ flowchart LR
 
 - **评测不是只有总分**：状态 148 帧 / 2,960 次、HUD 20 例 / 400 次、强化 118 例 / 2,360 次、英雄 7 例 / 49 称号、决策 10 情境 / 50 回答 + 150 裁判票；另补 LoL SR 20 帧状态。按能力域读，不拼“统一总榜”。
 - **裁判也会错**：R9 给 20 条回答做 100 个作者参考标签（AI 单标注、in-sample、4 情境，**不是独立人工金标**）后，3 位 LLM 裁判的多数准确率从 90% 升到 92%，但 unsafe 多数仍只有 65%；三裁判 unsafe 一致率反而从 70% 降到 40%。**不要把一个 LLM 裁判当 oracle**；先稳定口径、做人工双评与 held-out，再扩大规模。
-- **失败要能定位**：328 个 [Case Study 逐例](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) 可直接看原图、真值、10 模型 × 2 轮输出与裁判票；例如 R7 状态 148 修正版去掉了 R6 的重复帧，HUD 的 `kda.d` 是最弱字段，LoL SR 的纯 jungle 仍是 0。**不要把“补了状态样本”说成“野区已覆盖”。**
+- **失败要能定位**：328 个 [Case Study 逐例](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) 可直接看原图、真值、10 模型 × 2 轮输出与裁判票；例如 R7 状态 148 修正版去掉了 R6 的重复帧，HUD 的 `kda.d` 是最弱字段，LoL SR 的纯刷野仍是 0。**不要把“补了状态样本”说成“野区已覆盖”。**
 
 读法建议：先看[全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/)的“现在什么还有效”，再进 [R9 报告](https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) 核对边界，最后用 Case Study 定位具体错题。
 
