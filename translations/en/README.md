@@ -18,6 +18,17 @@ This is the English edition of the Chinese course. It is a **reading course**:
 - every chapter includes references, high-star open-source projects, project implementation notes, pitfalls, and code/diagrams/tables;
 - every chapter ends with an **interview question** and a **research extension** paper, connecting theory, project evidence, and open problems.
 
+## Evaluation archive: how well does Jinbao actually see the game?
+
+The “evaluation” chapters are not just theory: Jinbao publishes the **game-understanding benchmark** — datasets, labels, prompts, raw model outputs and scripts. You can inspect *where* models fail on real game frames instead of reading a single aggregate score.
+
+- **Round 9 (latest)**: decision-judge calibration — 20 author-reviewed answers / 100 labels; 3 LLM judges baseline vs calibrated (majority accuracy 90→92%, but majority unsafe accuracy is still only 65% and inter-judge unsafe agreement drops 70→40%); plus a 20-frame LoL Summoner's Rift state addendum.
+- **Latest valid by capability**: state 148 frames (R7 corrected; the duplicated frame from R6's 149 first version was removed) · augment 118 · HUD 20 · heroes 7 / 49 titles · equipment 5 · decision 10 scenarios + R9 calibration · LoL SR 20 frames.
+- **328 case studies**: image, ground truth, 10 models × 2 passes, judge votes; filter by task, sort by difficulty, open any case. The [R7 corrected 148-frame state explorer](https://yuancao1996.github.io/dsh-game-jinbao/case-study/#state) has been rebuilt.
+- **Boundaries**: not a single leaderboard; R8 decision is uncalibrated; R9 author labels are from one AI annotator, in-sample, 4 scenarios — **not independent human gold**; pure LoL SR jungle is 0.
+
+[All-rounds overview](https://yuancao1996.github.io/dsh-game-jinbao/) · [Case Study hub (328 cases)](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [R9 dashboard](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [R9 report](https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md)
+
 ## Chapters
 
 | Chapter | Topic |

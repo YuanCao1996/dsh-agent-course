@@ -156,6 +156,16 @@ That is closer to real game-agent evaluation, but expensive and hard to reproduc
 
 > Full index: [Interview questions](../../appendices/interview-questions.md).
 
+## Case study: lay the ruler open too
+
+This chapter argues that LLM-as-judge is biased and must be calibrated against human labels. A public, reproducible example is Jinbao's [game-understanding benchmark](https://yuancao1996.github.io/dsh-game-jinbao/) (R6 → R9): instead of one accuracy number, it publishes datasets, labels, prompts, raw outputs from 10 models, judge votes and failure cases.
+
+- **Evaluation is more than a total score**: state 148 frames / 2,960 calls, HUD 20 / 400, augment 118 / 2,360, heroes 7 / 49 titles, decision 10 scenarios / 50 answers + 150 judge votes, plus a 20-frame LoL SR state addendum. Read by capability; there is no meaningful single cross-task leaderboard.
+- **Judges err too**: in R9, 100 author-reference labels (single AI annotator, in-sample, 4 scenarios — **not independent human gold**) lifted the judges' majority accuracy from 90% to 92%, but majority unsafe accuracy stayed at 65% and unsafe agreement dropped from 70% to 40%. Do not treat a single LLM judge as an oracle; stabilise definitions with human double-labeling and held-out checks before scaling.
+- **Failures must be locatable**: the 328 [case studies](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) expose image, ground truth, 10 models × 2 passes and judge votes. For example, R7's corrected state set removes the duplicated R6 frame, `kda.d` is the weakest HUD field, and pure LoL SR jungle remains 0. Do not report “more state samples” as “jungle is covered.”
+
+Suggested reading order: the “latest valid” table in the [all-rounds overview](https://yuancao1996.github.io/dsh-game-jinbao/), then the [R9 report](https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) for boundaries, then the case studies to inspect concrete failures.
+
 ## Summary
 
 Evaluate in layers: function correctness, pipeline reproducibility, screenshot regression and production observability.
