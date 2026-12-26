@@ -41,6 +41,17 @@
 读章节 → 看参考文献 → 对照本项目源码 → 记录问题 → 自己写代码
 ```
 
+## 评测档案：金宝看得多准？
+
+课程里的“评测”不是纸上谈兵：金宝把**游戏理解评测**的数据集、标签、提示词、模型原始输出与脚本都公开了。你可以直接看模型在真实游戏画面上**错在哪**，而不是只看一个总分。
+
+- **最新 Round 9**：决策评审校准——20 条作者参考 / 100 标签；3 位 LLM 裁判基线 vs 校准（多数准确率 90%→92%，但 unsafe 多数仍只有 65%、一致率反而 70%→40%）；附 LoL SR 20 帧状态补充。
+- **按能力域**：状态 148 帧（R7 修正版，已去重 R6 重复帧）· 强化 118 例 · HUD 20 例 · 英雄 7 例 / 49 称号 · 装备 5 例 · 决策 10 情境 + R9 校准 · LoL SR 20 帧。
+- **328 个 Case Study 逐例**：原图、真值、10 模型 × 2 轮预测、裁判票，筛选与按难度排序都能点开看；[R7 状态 148 修正版逐图](https://yuancao1996.github.io/dsh-game-jinbao/case-study/#state) 已重建。
+- **边界**：不是统一总分榜；R8 决策未人工校准；R9 作者参考是 AI 单标注、in-sample、4 情境，**不是独立人工金标**；LoL SR **纯 jungle 0**。
+
+[🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 R9 看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 R9 报告](https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md)
+
 ## 课程目录
 
 | 章节 | 内容 | 状态 |
